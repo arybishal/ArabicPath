@@ -158,7 +158,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     val handler = Handler(Looper.getMainLooper())
     val history = mutableListOf<String>(); var scrollView: ScrollView? = null
     val scrollPos = mutableMapOf<String, Int>(); var navigatingBack = false
-    val appVersion = "0.2.7"
+    val appVersion = "0.2.8"
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
 
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -169,7 +169,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (edge != 0) setStroke(dp(2), edge)
     }
     fun tv(text: String, size: Float = 15f, bold: Boolean = false, color: Int = INK): TextView = TextView(this).apply {
-        this.text = text; textSize = size * 0.85f; setTextColor(color)
+        this.text = text; textSize = size * 0.78f; setTextColor(color)
         typeface = if (bold && size >= 16f) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         setLineSpacing(0f, 1.15f)
     }
@@ -313,7 +313,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             else -> learnScreen()
         }
         scroll.post { scroll.scrollTo(0, scrollPos[s] ?: 0) }
-        root.addView(bottomNav(), FrameLayout.LayoutParams(-1, dp(64)).apply {
+        root.addView(bottomNav(), FrameLayout.LayoutParams(-1, dp(58)).apply {
             gravity = Gravity.BOTTOM; leftMargin = dp(16); rightMargin = dp(16); bottomMargin = dp(12) })
     }
     fun goBack() {
@@ -334,10 +334,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val icon = ImageView(this).apply {
                 setImageResource(resources.getIdentifier(icons[i], "drawable", packageName))
                 setColorFilter(if (sel) INK else WHITE); contentDescription = pair.second }
-            circle.addView(icon, FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER))
-            col.addView(circle, LinearLayout.LayoutParams(dp(40), dp(40)))
+            circle.addView(icon, FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
+            col.addView(circle, LinearLayout.LayoutParams(dp(34), dp(34)))
             col.addView(tv(pair.second, 11f, true, WHITE).apply { gravity = Gravity.CENTER })
-            nav.addView(col, LinearLayout.LayoutParams(0, dp(52), 1f))
+            nav.addView(col, LinearLayout.LayoutParams(0, dp(46), 1f))
         }
         return nav
     }
@@ -369,7 +369,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, tv("Unit 1 · Survival path", 15.3f, true, GREENDARK), 20)
         val screenW = resources.displayMetrics.widthPixels - dp(40)
         val offsetDp = listOf(0, -70, 40, -70, 40, -70, 40, -70, 40, -70)
-        val rowH = dp(92); val nodeSize = dp(64)
+        val rowH = dp(78); val nodeSize = dp(54)
         val points = LESSONS.indices.map { i -> Pair(screenW / 2f + dp(offsetDp[i]), (i * rowH + nodeSize / 2).toFloat()) }
         val path = FrameLayout(this)
         path.addView(PathLineView(this, points), FrameLayout.LayoutParams(-1, rowH * LESSONS.size))
@@ -389,9 +389,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 leftMargin = (screenW / 2 + dp(offsetDp[i]) - nodeSize / 2); topMargin = i * rowH })
             val labelCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             labelCol.addView(tv(lesson.title, 18.8f, !locked, if (locked) MUTED else INK).apply {
-                maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
+                maxLines = 2 })
             labelCol.addView(tv("Lesson ${i + 1} · 5 phrases", 15.3f, false, MUTED).apply {
-                maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
+                maxLines = 2 })
             val nodeCx = screenW / 2 + dp(offsetDp[i])
             var labelLeft = if (offsetDp[i] <= 0) nodeCx + nodeSize / 2 + dp(14) else dp(0)
             var labelW = if (offsetDp[i] <= 0) screenW - labelLeft else nodeCx - nodeSize / 2 - dp(14)
@@ -409,7 +409,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
     fun progressHeader() {
         val r = row()
-        r.addView(btn("✕", WHITE, MUTED, 40) { goBack() }, LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(12) })
+        r.addView(btn("✕", WHITE, MUTED, 40) { goBack() }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { rightMargin = dp(12) })
         val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = LESSONS[lessonIdx].items.size; progress = itemIdx
             progressTintList = android.content.res.ColorStateList.valueOf(GREEN) }
@@ -1039,9 +1039,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         col.addView(btn("Download now", GREEN, WHITE, 56) { d.dismiss(); downloadUpdate(apkUrl) }, lp(16))
         val r = row()
         r.addView(btn("Download later", WHITE, INK, 52) { d.dismiss() },
-            LinearLayout.LayoutParams(0, dp(52), 1f).apply { rightMargin = dp(8) })
+            LinearLayout.LayoutParams(0, dp(46), 1f).apply { rightMargin = dp(8) })
         r.addView(btn("Skip this version", BORDER, INK, 52) {
-            store.put("skipVersion", tag); save(); d.dismiss() }, LinearLayout.LayoutParams(0, dp(52), 1f))
+            store.put("skipVersion", tag); save(); d.dismiss() }, LinearLayout.LayoutParams(0, dp(46), 1f))
         col.addView(r, lp(10)); d.setContentView(col)
         d.window?.setLayout((resources.displayMetrics.widthPixels * 0.92).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
         d.show()
