@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "target": 5000,
  "words": [
   {
@@ -881,6 +881,3126 @@
    "ne": "फोन गर्नु",
    "ar": "يتصل",
    "roman": "Yattasil"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥚",
+   "en": "Egg",
+   "ne": "अण्डा",
+   "ar": "بيض",
+   "roman": "bayd"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍗",
+   "en": "Chicken",
+   "ne": "कुखुरा",
+   "ar": "دجاج",
+   "roman": "dajaj"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥩",
+   "en": "Meat",
+   "ne": "मासु",
+   "ar": "لحم",
+   "roman": "lahm"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🐟",
+   "en": "Fish",
+   "ne": "माछा",
+   "ar": "سمك",
+   "roman": "samak"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥦",
+   "en": "Vegetable",
+   "ne": "तरकारी",
+   "ar": "خضار",
+   "roman": "khudar"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍎",
+   "en": "Fruit",
+   "ne": "फल",
+   "ar": "فاكهة",
+   "roman": "fakiha"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🧂",
+   "en": "Salt",
+   "ne": "नुन",
+   "ar": "ملح",
+   "roman": "milh"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍬",
+   "en": "Sugar",
+   "ne": "चिनी",
+   "ar": "سكر",
+   "roman": "sukkar"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🫒",
+   "en": "Oil",
+   "ne": "तेल",
+   "ar": "زيت",
+   "roman": "zayt"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🌾",
+   "en": "Flour",
+   "ne": "पिठो",
+   "ar": "دقيق",
+   "roman": "daqiq"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🧈",
+   "en": "Butter",
+   "ne": "मक्खन",
+   "ar": "زبدة",
+   "roman": "zubda"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🧀",
+   "en": "Cheese",
+   "ne": "चिज",
+   "ar": "جبن",
+   "roman": "jubn"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥣",
+   "en": "Yogurt",
+   "ne": "दही",
+   "ar": "لبن",
+   "roman": "laban"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍯",
+   "en": "Honey",
+   "ne": "मह",
+   "ar": "عسل",
+   "roman": "asal"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍲",
+   "en": "Soup",
+   "ne": "सुप",
+   "ar": "شوربة",
+   "roman": "shurba"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥪",
+   "en": "Sandwich",
+   "ne": "स्यान्डविच",
+   "ar": "ساندويش",
+   "roman": "sandwish"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍕",
+   "en": "Pizza",
+   "ne": "पिज्जा",
+   "ar": "بيتزا",
+   "roman": "bitza"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍔",
+   "en": "Burger",
+   "ne": "बर्गर",
+   "ar": "برجر",
+   "roman": "burgar"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍜",
+   "en": "Noodles",
+   "ne": "चाउचाउ",
+   "ar": "نودلز",
+   "roman": "nudilz"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥞",
+   "en": "Breakfast",
+   "ne": "बिहानको खाना",
+   "ar": "فطور",
+   "roman": "futur"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥘",
+   "en": "Lunch",
+   "ne": "दिउँसोको खाना",
+   "ar": "غداء",
+   "roman": "ghada"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍛",
+   "en": "Dinner",
+   "ne": "बेलुकाको खाना",
+   "ar": "عشاء",
+   "roman": "asha"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "👩‍🍳",
+   "en": "Kitchen",
+   "ne": "भान्सा",
+   "ar": "مطبخ",
+   "roman": "matbakh"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍽️",
+   "en": "Plate",
+   "ne": "थाल",
+   "ar": "صحن",
+   "roman": "sahn"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥄",
+   "en": "Spoon",
+   "ne": "चम्चा",
+   "ar": "ملعقة",
+   "roman": "milaqa"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍴",
+   "en": "Fork",
+   "ne": "काँटा",
+   "ar": "شوكة",
+   "roman": "shawka"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🔪",
+   "en": "Knife",
+   "ne": "चक्कु",
+   "ar": "سكين",
+   "roman": "sikkin"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "☕",
+   "en": "Cup",
+   "ne": "कप",
+   "ar": "كوب",
+   "roman": "kub"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥛",
+   "en": "Glass",
+   "ne": "गिलास",
+   "ar": "كأس",
+   "roman": "kas"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍶",
+   "en": "Bottle",
+   "ne": "बोतल",
+   "ar": "قارورة",
+   "roman": "qarura"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🫕",
+   "en": "Pot",
+   "ne": "भाँडो",
+   "ar": "قدر",
+   "roman": "qidr"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍳",
+   "en": "Pan",
+   "ne": "तावा",
+   "ar": "مقلاة",
+   "roman": "miqlat"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🧊",
+   "en": "Fridge",
+   "ne": "फ्रिज",
+   "ar": "ثلاجة",
+   "roman": "thallaja"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🔥",
+   "en": "Stove",
+   "ne": "चुलो",
+   "ar": "موقد",
+   "roman": "mawqid"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "♨️",
+   "en": "Oven",
+   "ne": "ओभन",
+   "ar": "فرن",
+   "roman": "furn"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍭",
+   "en": "Sweet",
+   "ne": "गुलियो",
+   "ar": "حلو",
+   "roman": "hilw"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "😋",
+   "en": "Hungry",
+   "ne": "भोक लागेको",
+   "ar": "جائع",
+   "roman": "ja'i"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "👤",
+   "en": "Head",
+   "ne": "टाउको",
+   "ar": "رأس",
+   "roman": "ras"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "👁️",
+   "en": "Eye",
+   "ne": "आँखा",
+   "ar": "عين",
+   "roman": "ayn"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "👂",
+   "en": "Ear",
+   "ne": "कान",
+   "ar": "أذن",
+   "roman": "udhn"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "👃",
+   "en": "Nose",
+   "ne": "नाक",
+   "ar": "أنف",
+   "roman": "anf"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "👄",
+   "en": "Mouth",
+   "ne": "मुख",
+   "ar": "فم",
+   "roman": "fam"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🦷",
+   "en": "Tooth",
+   "ne": "दाँत",
+   "ar": "سن",
+   "roman": "sinn"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "👅",
+   "en": "Tongue",
+   "ne": "जिब्रो",
+   "ar": "لسان",
+   "roman": "lisan"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "💇",
+   "en": "Hair",
+   "ne": "कपाल",
+   "ar": "شعر",
+   "roman": "sha'r"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "😀",
+   "en": "Face",
+   "ne": "अनुहार",
+   "ar": "وجه",
+   "roman": "wajh"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🧣",
+   "en": "Neck",
+   "ne": "घाँटी",
+   "ar": "رقبة",
+   "roman": "raqaba"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🤷",
+   "en": "Shoulder",
+   "ne": "काँध",
+   "ar": "كتف",
+   "roman": "katif"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "💪",
+   "en": "Arm",
+   "ne": "बाहु",
+   "ar": "ذراع",
+   "roman": "dhira"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "✋",
+   "en": "Hand",
+   "ne": "हात",
+   "ar": "يد",
+   "roman": "yad"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "☝️",
+   "en": "Finger",
+   "ne": "औँला",
+   "ar": "إصبع",
+   "roman": "isba"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🫁",
+   "en": "Chest",
+   "ne": "छाती",
+   "ar": "صدر",
+   "roman": "sadr"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🔙",
+   "en": "Back",
+   "ne": "ढाड",
+   "ar": "ظهر",
+   "roman": "zahr"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🫃",
+   "en": "Stomach",
+   "ne": "पेट",
+   "ar": "بطن",
+   "roman": "batn"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🦶",
+   "en": "Foot",
+   "ne": "पाइतला",
+   "ar": "قدم",
+   "roman": "qadam"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🦿",
+   "en": "Knee",
+   "ne": "घुँडा",
+   "ar": "ركبة",
+   "roman": "rukba"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "❤️",
+   "en": "Heart",
+   "ne": "मुटु",
+   "ar": "قلب",
+   "roman": "qalb"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🩸",
+   "en": "Blood",
+   "ne": "रगत",
+   "ar": "دم",
+   "roman": "dam"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🦴",
+   "en": "Bone",
+   "ne": "हड्डी",
+   "ar": "عظم",
+   "roman": "azm"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🧴",
+   "en": "Skin",
+   "ne": "छाला",
+   "ar": "جلد",
+   "roman": "jild"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "😖",
+   "en": "Pain",
+   "ne": "दुखाइ",
+   "ar": "ألم",
+   "roman": "alam"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🌡️",
+   "en": "Fever",
+   "ne": "ज्वरो",
+   "ar": "حمى",
+   "roman": "humma"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🤧",
+   "en": "Cough",
+   "ne": "खोकी",
+   "ar": "سعال",
+   "roman": "su'al"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🤕",
+   "en": "Headache",
+   "ne": "टाउको दुखाइ",
+   "ar": "صداع",
+   "roman": "suda"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "💊",
+   "en": "Medicine",
+   "ne": "औषधि",
+   "ar": "دواء",
+   "roman": "dawa"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "👨‍⚕️",
+   "en": "Doctor",
+   "ne": "डाक्टर",
+   "ar": "طبيب",
+   "roman": "tabib"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "👩‍⚕️",
+   "en": "Nurse",
+   "ne": "नर्स",
+   "ar": "ممرضة",
+   "roman": "mumarrida"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🛌",
+   "en": "Patient",
+   "ne": "बिरामी",
+   "ar": "مريض",
+   "roman": "marid"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🏥",
+   "en": "Pharmacy",
+   "ne": "औषधि पसल",
+   "ar": "صيدلية",
+   "roman": "saydaliyya"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🩹",
+   "en": "Bandage",
+   "ne": "पट्टी",
+   "ar": "ضمادة",
+   "roman": "damada"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "💉",
+   "en": "Injection",
+   "ne": "सुई",
+   "ar": "حقنة",
+   "roman": "huqna"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "😷",
+   "en": "Sick",
+   "ne": "अस्वस्थ",
+   "ar": "تعبان",
+   "roman": "ta'ban"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "😩",
+   "en": "Tired",
+   "ne": "थाकेको",
+   "ar": "متعب",
+   "roman": "mut'ab"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🌱",
+   "en": "Healthy",
+   "ne": "स्वस्थ",
+   "ar": "صحي",
+   "roman": "sihhi"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🏃",
+   "en": "Exercise",
+   "ne": "व्यायाम",
+   "ar": "رياضة",
+   "roman": "riyada"
+  },
+  {
+   "category": "Clothes",
+   "icon": "👗",
+   "en": "Dress",
+   "ne": "फ्रक",
+   "ar": "فستان",
+   "roman": "fustan"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🩱",
+   "en": "Skirt",
+   "ne": "स्कर्ट",
+   "ar": "تنورة",
+   "roman": "tannura"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🧥",
+   "en": "Jacket",
+   "ne": "ज्याकेट",
+   "ar": "جاكيت",
+   "roman": "jakit"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🧥",
+   "en": "Coat",
+   "ne": "कोट",
+   "ar": "معطف",
+   "roman": "mi'taf"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🎩",
+   "en": "Hat",
+   "ne": "टोपी",
+   "ar": "قبعة",
+   "roman": "qubba'a"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🧢",
+   "en": "Cap",
+   "ne": "क्याप",
+   "ar": "كاب",
+   "roman": "kab"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🧤",
+   "en": "Gloves",
+   "ne": "पन्जा",
+   "ar": "قفازات",
+   "roman": "quffazat"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🧦",
+   "en": "Socks",
+   "ne": "मोजा",
+   "ar": "جوارب",
+   "roman": "jawarib"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🩲",
+   "en": "Underwear",
+   "ne": "भित्री लुगा",
+   "ar": "ملابس داخلية",
+   "roman": "malabis dakhiliyya"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🪢",
+   "en": "Belt",
+   "ne": "बेल्ट",
+   "ar": "حزام",
+   "roman": "hizam"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🧣",
+   "en": "Scarf",
+   "ne": "स्कार्फ",
+   "ar": "وشاح",
+   "roman": "wishah"
+  },
+  {
+   "category": "Clothes",
+   "icon": "⚫",
+   "en": "Abaya",
+   "ne": "अबाया",
+   "ar": "عباية",
+   "roman": "abaya"
+  },
+  {
+   "category": "Clothes",
+   "icon": "👳",
+   "en": "Thobe",
+   "ne": "थोब",
+   "ar": "ثوب",
+   "roman": "thawb"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🧕",
+   "en": "Hijab",
+   "ne": "हिजाब",
+   "ar": "حجاب",
+   "roman": "hijab"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🦺",
+   "en": "Uniform",
+   "ne": "युनिफर्म",
+   "ar": "زي موحد",
+   "roman": "ziyy muwahhad"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🤵",
+   "en": "Suit",
+   "ne": "सुट",
+   "ar": "بدلة",
+   "roman": "badla"
+  },
+  {
+   "category": "Clothes",
+   "icon": "👔",
+   "en": "Tie",
+   "ne": "टाई",
+   "ar": "ربطة عنق",
+   "roman": "rabtat unuq"
+  },
+  {
+   "category": "Clothes",
+   "icon": "⌚",
+   "en": "Watch",
+   "ne": "घडी",
+   "ar": "ساعة",
+   "roman": "sa'a"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🕶️",
+   "en": "Sunglasses",
+   "ne": "धूप चस्मा",
+   "ar": "نظارات شمسية",
+   "roman": "nazzarat shamsiyya"
+  },
+  {
+   "category": "Clothes",
+   "icon": "👛",
+   "en": "Wallet",
+   "ne": "वालेट",
+   "ar": "محفظة",
+   "roman": "mihfaza"
+  },
+  {
+   "category": "Home",
+   "icon": "🏠",
+   "en": "Room",
+   "ne": "कोठा",
+   "ar": "غرفة",
+   "roman": "ghurfa"
+  },
+  {
+   "category": "Home",
+   "icon": "📺",
+   "en": "Living room",
+   "ne": "बैठक कोठा",
+   "ar": "صالة",
+   "roman": "sala"
+  },
+  {
+   "category": "Home",
+   "icon": "🛏️",
+   "en": "Bedroom",
+   "ne": "सुत्ने कोठा",
+   "ar": "غرفة نوم",
+   "roman": "ghurfat nawm"
+  },
+  {
+   "category": "Home",
+   "icon": "🚿",
+   "en": "Bathroom",
+   "ne": "बाथरुम",
+   "ar": "حمام",
+   "roman": "hammam"
+  },
+  {
+   "category": "Home",
+   "icon": "🚽",
+   "en": "Toilet",
+   "ne": "शौचालय",
+   "ar": "مرحاض",
+   "roman": "mirhad"
+  },
+  {
+   "category": "Home",
+   "icon": "🪟",
+   "en": "Window",
+   "ne": "झ्याल",
+   "ar": "نافذة",
+   "roman": "nafidha"
+  },
+  {
+   "category": "Home",
+   "icon": "🧱",
+   "en": "Wall",
+   "ne": "भित्ता",
+   "ar": "جدار",
+   "roman": "jidar"
+  },
+  {
+   "category": "Home",
+   "icon": "🟫",
+   "en": "Floor",
+   "ne": "भुइँ",
+   "ar": "أرضية",
+   "roman": "ardiyya"
+  },
+  {
+   "category": "Home",
+   "icon": "🏡",
+   "en": "Roof",
+   "ne": "छत",
+   "ar": "سطح",
+   "roman": "sath"
+  },
+  {
+   "category": "Home",
+   "icon": "🪜",
+   "en": "Stairs",
+   "ne": "भर्याङ",
+   "ar": "درج",
+   "roman": "daraj"
+  },
+  {
+   "category": "Home",
+   "icon": "🪑",
+   "en": "Table",
+   "ne": "टेबल",
+   "ar": "طاولة",
+   "roman": "tawila"
+  },
+  {
+   "category": "Home",
+   "icon": "💺",
+   "en": "Chair",
+   "ne": "कुर्सी",
+   "ar": "كرسي",
+   "roman": "kursi"
+  },
+  {
+   "category": "Home",
+   "icon": "🛋️",
+   "en": "Sofa",
+   "ne": "सोफा",
+   "ar": "كنبة",
+   "roman": "kanaba"
+  },
+  {
+   "category": "Home",
+   "icon": "💡",
+   "en": "Lamp",
+   "ne": "बत्ती",
+   "ar": "مصباح",
+   "roman": "misbah"
+  },
+  {
+   "category": "Home",
+   "icon": "🌀",
+   "en": "Fan",
+   "ne": "पङ्खा",
+   "ar": "مروحة",
+   "roman": "mirwaha"
+  },
+  {
+   "category": "Home",
+   "icon": "❄️",
+   "en": "Air conditioner",
+   "ne": "एसी",
+   "ar": "مكيف",
+   "roman": "mukayyif"
+  },
+  {
+   "category": "Home",
+   "icon": "🪞",
+   "en": "Mirror",
+   "ne": "ऐना",
+   "ar": "مرآة",
+   "roman": "mir'a"
+  },
+  {
+   "category": "Home",
+   "icon": "🧖",
+   "en": "Towel",
+   "ne": "तौलिया",
+   "ar": "منشفة",
+   "roman": "minshafa"
+  },
+  {
+   "category": "Home",
+   "icon": "🛌",
+   "en": "Blanket",
+   "ne": "कम्बल",
+   "ar": "بطانية",
+   "roman": "battaniyya"
+  },
+  {
+   "category": "Home",
+   "icon": "☁️",
+   "en": "Pillow",
+   "ne": "सिरानी",
+   "ar": "وسادة",
+   "roman": "wisada"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🤝",
+   "en": "Meeting",
+   "ne": "बैठक",
+   "ar": "اجتماع",
+   "roman": "ijtimaa'"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "💰",
+   "en": "Salary",
+   "ne": "तलब",
+   "ar": "راتب",
+   "roman": "raatib"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "📄",
+   "en": "Contract",
+   "ne": "सम्झौता",
+   "ar": "عقد",
+   "roman": "'aqd"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "💼",
+   "en": "Job",
+   "ne": "जागिर",
+   "ar": "وظيفة",
+   "roman": "wazeefa"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "👷",
+   "en": "Engineer",
+   "ne": "इन्जिनियर",
+   "ar": "مهندس",
+   "roman": "muhandis"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "👩‍🏫",
+   "en": "Teacher",
+   "ne": "शिक्षक",
+   "ar": "معلم",
+   "roman": "mu'allim"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🧑‍✈️",
+   "en": "Driver",
+   "ne": "चालक",
+   "ar": "سائق",
+   "roman": "saa'iq"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "👷‍♂️",
+   "en": "Worker",
+   "ne": "कामदार",
+   "ar": "عامل",
+   "roman": "'aamil"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🏭",
+   "en": "Company",
+   "ne": "कम्पनी",
+   "ar": "شركة",
+   "roman": "sharika"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🏗️",
+   "en": "Factory",
+   "ne": "कारखाना",
+   "ar": "مصنع",
+   "roman": "masna'"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🔨",
+   "en": "Hammer",
+   "ne": "हथौडा",
+   "ar": "مطرقة",
+   "roman": "mitraqa"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🪛",
+   "en": "Screwdriver",
+   "ne": "पेचकस",
+   "ar": "مفك",
+   "roman": "mifakk"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🛠️",
+   "en": "Drill",
+   "ne": "ड्रिल",
+   "ar": "مثقاب",
+   "roman": "mithqaab"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🪚",
+   "en": "Saw",
+   "ne": "आरा",
+   "ar": "منشار",
+   "roman": "minshaar"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "📌",
+   "en": "Nail",
+   "ne": "किला",
+   "ar": "مسمار",
+   "roman": "mismaar"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🔩",
+   "en": "Screw",
+   "ne": "पेच",
+   "ar": "برغي",
+   "roman": "burghi"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🔧",
+   "en": "Wrench",
+   "ne": "रेन्च",
+   "ar": "مفتاح ربط",
+   "roman": "miftaah rabt"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🗜️",
+   "en": "Pliers",
+   "ne": "प्लास",
+   "ar": "كماشة",
+   "roman": "kammaasha"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🪜",
+   "en": "Ladder",
+   "ne": "भर्‍याङ",
+   "ar": "سلم",
+   "roman": "sullam"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "⛑️",
+   "en": "Helmet",
+   "ne": "हेलमेट",
+   "ar": "خوذة",
+   "roman": "khawdha"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🥾",
+   "en": "Boots",
+   "ne": "बुट",
+   "ar": "حذاء عمل",
+   "roman": "hidhaa' 'amal"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "💻",
+   "en": "Computer",
+   "ne": "कम्प्युटर",
+   "ar": "حاسوب",
+   "roman": "haasoob"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🖨️",
+   "en": "Printer",
+   "ne": "प्रिन्टर",
+   "ar": "طابعة",
+   "roman": "taabi'a"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "📧",
+   "en": "Email",
+   "ne": "इमेल",
+   "ar": "بريد إلكتروني",
+   "roman": "bareed iliktrooni"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "📑",
+   "en": "Document",
+   "ne": "कागजात",
+   "ar": "وثيقة",
+   "roman": "watheeqa"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "✍️",
+   "en": "Signature",
+   "ne": "हस्ताक्षर",
+   "ar": "توقيع",
+   "roman": "tawqee'"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🔖",
+   "en": "Stamp",
+   "ne": "छाप",
+   "ar": "ختم",
+   "roman": "khatm"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🔒",
+   "en": "Lock",
+   "ne": "ताल्चा",
+   "ar": "قفل",
+   "roman": "qufl"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🧰",
+   "en": "Toolbox",
+   "ne": "औजार बाकस",
+   "ar": "صندوق أدوات",
+   "roman": "sundooq adawaat"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🪢",
+   "en": "Rope",
+   "ne": "डोरी",
+   "ar": "حبل",
+   "roman": "habl"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🪣",
+   "en": "Bucket",
+   "ne": "बाल्टिन",
+   "ar": "دلو",
+   "roman": "dalw"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "⛏️",
+   "en": "Shovel",
+   "ne": "बेल्चा",
+   "ar": "مجرفة",
+   "roman": "mijrafa"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🪓",
+   "en": "Axe",
+   "ne": "बन्चरो",
+   "ar": "فأس",
+   "roman": "fa's"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "✂️",
+   "en": "Scissors",
+   "ne": "कैँची",
+   "ar": "مقص",
+   "roman": "miqass"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "📏",
+   "en": "Tape Measure",
+   "ne": "नाप्ने टेप",
+   "ar": "شريط قياس",
+   "roman": "shareet qiyaas"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🎨",
+   "en": "Paint",
+   "ne": "रङ",
+   "ar": "دهان",
+   "roman": "dihaan"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🖌️",
+   "en": "Brush",
+   "ne": "ब्रस",
+   "ar": "فرشاة",
+   "roman": "furshaah"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🧱",
+   "en": "Cement",
+   "ne": "सिमेन्ट",
+   "ar": "أسمنت",
+   "roman": "asmant"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🧱",
+   "en": "Brick",
+   "ne": "इँटा",
+   "ar": "طوب",
+   "roman": "toob"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🪵",
+   "en": "Wood",
+   "ne": "काठ",
+   "ar": "خشب",
+   "roman": "khashab"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚗",
+   "en": "Car",
+   "ne": "गाडी",
+   "ar": "سيارة",
+   "roman": "sayyaara"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚆",
+   "en": "Train",
+   "ne": "रेल",
+   "ar": "قطار",
+   "roman": "qitaar"
+  },
+  {
+   "category": "Transport",
+   "icon": "✈️",
+   "en": "Airplane",
+   "ne": "हवाईजहाज",
+   "ar": "طائرة",
+   "roman": "taa'ira"
+  },
+  {
+   "category": "Transport",
+   "icon": "⛵",
+   "en": "Boat",
+   "ne": "डुङ्गा",
+   "ar": "قارب",
+   "roman": "qaarib"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚲",
+   "en": "Bicycle",
+   "ne": "साइकल",
+   "ar": "دراجة",
+   "roman": "darraaja"
+  },
+  {
+   "category": "Transport",
+   "icon": "🏍️",
+   "en": "Motorcycle",
+   "ne": "मोटरसाइकल",
+   "ar": "دراجة نارية",
+   "roman": "darraaja naariyya"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚚",
+   "en": "Truck",
+   "ne": "ट्रक",
+   "ar": "شاحنة",
+   "roman": "shaahina"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚉",
+   "en": "Station",
+   "ne": "स्टेसन",
+   "ar": "محطة",
+   "roman": "mahatta"
+  },
+  {
+   "category": "Transport",
+   "icon": "🎫",
+   "en": "Ticket",
+   "ne": "टिकट",
+   "ar": "تذكرة",
+   "roman": "tadhkara"
+  },
+  {
+   "category": "Transport",
+   "icon": "🛂",
+   "en": "Passport",
+   "ne": "राहदानी",
+   "ar": "جواز سفر",
+   "roman": "jawaaz safar"
+  },
+  {
+   "category": "Transport",
+   "icon": "🧳",
+   "en": "Luggage",
+   "ne": "सामान",
+   "ar": "أمتعة",
+   "roman": "amti'a"
+  },
+  {
+   "category": "Transport",
+   "icon": "🌉",
+   "en": "Bridge",
+   "ne": "पुल",
+   "ar": "جسر",
+   "roman": "jisr"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚦",
+   "en": "Traffic",
+   "ne": "ट्राफिक",
+   "ar": "مرور",
+   "roman": "muroor"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚥",
+   "en": "Traffic Light",
+   "ne": "ट्राफिक बत्ती",
+   "ar": "إشارة مرور",
+   "roman": "ishaarat muroor"
+  },
+  {
+   "category": "Transport",
+   "icon": "⛽",
+   "en": "Fuel",
+   "ne": "इन्धन",
+   "ar": "وقود",
+   "roman": "waqood"
+  },
+  {
+   "category": "Transport",
+   "icon": "🅿️",
+   "en": "Parking",
+   "ne": "पार्किङ",
+   "ar": "موقف سيارات",
+   "roman": "mawqif sayyaaraat"
+  },
+  {
+   "category": "Transport",
+   "icon": "💺",
+   "en": "Seat",
+   "ne": "सिट",
+   "ar": "مقعد",
+   "roman": "maq'ad"
+  },
+  {
+   "category": "Transport",
+   "icon": "🗺️",
+   "en": "Map",
+   "ne": "नक्सा",
+   "ar": "خريطة",
+   "roman": "khareeta"
+  },
+  {
+   "category": "Transport",
+   "icon": "🧭",
+   "en": "Journey",
+   "ne": "यात्रा",
+   "ar": "رحلة",
+   "roman": "rihla"
+  },
+  {
+   "category": "Transport",
+   "icon": "🛬",
+   "en": "Arrival",
+   "ne": "आगमन",
+   "ar": "وصول",
+   "roman": "wusool"
+  },
+  {
+   "category": "Transport",
+   "icon": "🛫",
+   "en": "Departure",
+   "ne": "प्रस्थान",
+   "ar": "مغادرة",
+   "roman": "mughaadara"
+  },
+  {
+   "category": "Transport",
+   "icon": "🛩️",
+   "en": "Flight",
+   "ne": "उडान",
+   "ar": "رحلة طيران",
+   "roman": "rihlat tayaraan"
+  },
+  {
+   "category": "Transport",
+   "icon": "⚓",
+   "en": "Port",
+   "ne": "बन्दरगाह",
+   "ar": "ميناء",
+   "roman": "meenaa'"
+  },
+  {
+   "category": "Transport",
+   "icon": "🛣️",
+   "en": "Highway",
+   "ne": "राजमार्ग",
+   "ar": "طريق سريع",
+   "roman": "tareeq saree'"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚸",
+   "en": "Intersection",
+   "ne": "चोक",
+   "ar": "تقاطع",
+   "roman": "taqaatu'"
+  },
+  {
+   "category": "Transport",
+   "icon": "🔄",
+   "en": "Roundabout",
+   "ne": "गोलचक्कर",
+   "ar": "دوار",
+   "roman": "dawwaar"
+  },
+  {
+   "category": "Transport",
+   "icon": "🏎️",
+   "en": "Speed",
+   "ne": "गति",
+   "ar": "سرعة",
+   "roman": "sur'a"
+  },
+  {
+   "category": "Transport",
+   "icon": "🛞",
+   "en": "Wheel",
+   "ne": "पाङ्ग्रा",
+   "ar": "عجلة",
+   "roman": "'ajala"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "📆",
+   "en": "Day",
+   "ne": "दिन",
+   "ar": "يوم",
+   "roman": "yawm"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "🗓️",
+   "en": "Week",
+   "ne": "हप्ता",
+   "ar": "أسبوع",
+   "roman": "usboo'"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "📅",
+   "en": "Month",
+   "ne": "महिना",
+   "ar": "شهر",
+   "roman": "shahr"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "🎂",
+   "en": "Year",
+   "ne": "वर्ष",
+   "ar": "سنة",
+   "roman": "sana"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "📌",
+   "en": "Today",
+   "ne": "आज",
+   "ar": "اليوم",
+   "roman": "al-yawm"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "➡️",
+   "en": "Tomorrow",
+   "ne": "भोलि",
+   "ar": "غدا",
+   "roman": "ghadan"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "⬅️",
+   "en": "Yesterday",
+   "ne": "हिजो",
+   "ar": "أمس",
+   "roman": "ams"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "1️⃣",
+   "en": "Monday",
+   "ne": "सोमबार",
+   "ar": "الاثنين",
+   "roman": "al-ithnayn"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "2️⃣",
+   "en": "Tuesday",
+   "ne": "मङ्गलबार",
+   "ar": "الثلاثاء",
+   "roman": "ath-thulaathaa'"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "3️⃣",
+   "en": "Wednesday",
+   "ne": "बुधबार",
+   "ar": "الأربعاء",
+   "roman": "al-arbi'aa'"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "4️⃣",
+   "en": "Thursday",
+   "ne": "बिहीबार",
+   "ar": "الخميس",
+   "roman": "al-khamees"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "5️⃣",
+   "en": "Friday",
+   "ne": "शुक्रबार",
+   "ar": "الجمعة",
+   "roman": "al-jum'a"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "6️⃣",
+   "en": "Saturday",
+   "ne": "शनिबार",
+   "ar": "السبت",
+   "roman": "as-sabt"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "7️⃣",
+   "en": "Sunday",
+   "ne": "आइतबार",
+   "ar": "الأحد",
+   "roman": "al-ahad"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "⏱️",
+   "en": "Minute",
+   "ne": "मिनेट",
+   "ar": "دقيقة",
+   "roman": "daqeeqa"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "⏲️",
+   "en": "Second",
+   "ne": "सेकेन्ड",
+   "ar": "ثانية",
+   "roman": "thaaniya"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "🌤️",
+   "en": "Afternoon",
+   "ne": "दिउँसो",
+   "ar": "بعد الظهر",
+   "roman": "ba'd adh-dhuhr"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "🌆",
+   "en": "Evening",
+   "ne": "साँझ",
+   "ar": "مساء",
+   "roman": "masaa'"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "🌙",
+   "en": "Midnight",
+   "ne": "मध्यरात",
+   "ar": "منتصف الليل",
+   "roman": "muntasaf al-layl"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "☀️",
+   "en": "Noon",
+   "ne": "मध्यदिन",
+   "ar": "الظهر",
+   "roman": "adh-dhuhr"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "🎉",
+   "en": "Weekend",
+   "ne": "सप्ताहन्त",
+   "ar": "عطلة نهاية الأسبوع",
+   "roman": "'utlat nihaayat al-usboo'"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "🏖️",
+   "en": "Holiday",
+   "ne": "बिदा",
+   "ar": "عطلة",
+   "roman": "'utla"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "📅",
+   "en": "Date",
+   "ne": "मिति",
+   "ar": "تاريخ",
+   "roman": "taareekh"
+  },
+  {
+   "category": "Time & Days",
+   "icon": "🗓️",
+   "en": "Calendar",
+   "ne": "पात्रो",
+   "ar": "تقويم",
+   "roman": "taqweem"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌦️",
+   "en": "Weather",
+   "ne": "मौसम",
+   "ar": "طقس",
+   "roman": "taqs"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "☁️",
+   "en": "Cloud",
+   "ne": "बादल",
+   "ar": "سحابة",
+   "roman": "sahaaba"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "💨",
+   "en": "Wind",
+   "ne": "हावा",
+   "ar": "رياح",
+   "roman": "riyaah"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "⛈️",
+   "en": "Storm",
+   "ne": "आँधी",
+   "ar": "عاصفة",
+   "roman": "'aasifa"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "❄️",
+   "en": "Snow",
+   "ne": "हिउँ",
+   "ar": "ثلج",
+   "roman": "thalj"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🧊",
+   "en": "Ice",
+   "ne": "बरफ",
+   "ar": "جليد",
+   "roman": "jaleed"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌫️",
+   "en": "Fog",
+   "ne": "कुहिरो",
+   "ar": "ضباب",
+   "roman": "dabaab"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "⚡",
+   "en": "Lightning",
+   "ne": "बिजुली",
+   "ar": "برق",
+   "roman": "barq"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌩️",
+   "en": "Thunder",
+   "ne": "गर्जन",
+   "ar": "رعد",
+   "roman": "ra'd"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌊",
+   "en": "Sea",
+   "ne": "समुद्र",
+   "ar": "بحر",
+   "roman": "bahr"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🏞️",
+   "en": "River",
+   "ne": "नदी",
+   "ar": "نهر",
+   "roman": "nahr"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "⛰️",
+   "en": "Mountain",
+   "ne": "पहाड",
+   "ar": "جبل",
+   "roman": "jabal"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🏜️",
+   "en": "Desert",
+   "ne": "मरुभूमि",
+   "ar": "صحراء",
+   "roman": "sahraa'"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌳",
+   "en": "Tree",
+   "ne": "रुख",
+   "ar": "شجرة",
+   "roman": "shajara"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌸",
+   "en": "Flower",
+   "ne": "फूल",
+   "ar": "زهرة",
+   "roman": "zahra"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌿",
+   "en": "Grass",
+   "ne": "घाँस",
+   "ar": "عشب",
+   "roman": "'ushb"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🏖️",
+   "en": "Sand",
+   "ne": "बालुवा",
+   "ar": "رمل",
+   "roman": "raml"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌌",
+   "en": "Sky",
+   "ne": "आकाश",
+   "ar": "سماء",
+   "roman": "samaa'"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌙",
+   "en": "Moon",
+   "ne": "चन्द्रमा",
+   "ar": "قمر",
+   "roman": "qamar"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "⭐",
+   "en": "Star",
+   "ne": "तारा",
+   "ar": "نجم",
+   "roman": "najm"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌍",
+   "en": "Earth",
+   "ne": "पृथ्वी",
+   "ar": "أرض",
+   "roman": "ard"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🔥",
+   "en": "Fire",
+   "ne": "आगो",
+   "ar": "نار",
+   "roman": "naar"
+  },
+  {
+   "category": "Weather & Nature",
+   "icon": "🌬️",
+   "en": "Air",
+   "ne": "हावा",
+   "ar": "هواء",
+   "roman": "hawaa'"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🏃",
+   "en": "Run",
+   "ne": "दौडनु",
+   "ar": "يركض",
+   "roman": "yirkud"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🚶",
+   "en": "Walk",
+   "ne": "हिँड्नु",
+   "ar": "يمشي",
+   "roman": "yimshi"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🪑",
+   "en": "Sit",
+   "ne": "बस्नु",
+   "ar": "يقعد",
+   "roman": "yig'ad"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🧍",
+   "en": "Stand",
+   "ne": "उभिनु",
+   "ar": "يوقف",
+   "roman": "yiwgaf"
+  },
+  {
+   "category": "Verbs",
+   "icon": "📖",
+   "en": "Read",
+   "ne": "पढ्नु",
+   "ar": "يقرا",
+   "roman": "yigra"
+  },
+  {
+   "category": "Verbs",
+   "icon": "✍️",
+   "en": "Write",
+   "ne": "लेख्नु",
+   "ar": "يكتب",
+   "roman": "yiktib"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🎓",
+   "en": "Learn",
+   "ne": "सिक्नु",
+   "ar": "يتعلم",
+   "roman": "yit'allam"
+  },
+  {
+   "category": "Verbs",
+   "icon": "👩‍🏫",
+   "en": "Teach",
+   "ne": "सिकाउनु",
+   "ar": "يعلم",
+   "roman": "yi'allim"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🚗",
+   "en": "Drive",
+   "ne": "गाडी चलाउनु",
+   "ar": "يسوق",
+   "roman": "yisug"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🔓",
+   "en": "Open",
+   "ne": "खोल्नु",
+   "ar": "يفتح",
+   "roman": "yiftah"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🔒",
+   "en": "Close",
+   "ne": "बन्द गर्नु",
+   "ar": "يسكر",
+   "roman": "yisakkir"
+  },
+  {
+   "category": "Verbs",
+   "icon": "▶️",
+   "en": "Start",
+   "ne": "सुरु गर्नु",
+   "ar": "يبدا",
+   "roman": "yibda"
+  },
+  {
+   "category": "Verbs",
+   "icon": "⏹️",
+   "en": "Stop",
+   "ne": "रोक्नु",
+   "ar": "ينهي",
+   "roman": "yinhi"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🎁",
+   "en": "Give",
+   "ne": "दिनु",
+   "ar": "يعطي",
+   "roman": "ya'ti"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🤲",
+   "en": "Take",
+   "ne": "लिनु",
+   "ar": "ياخذ",
+   "roman": "yaakhudh"
+  },
+  {
+   "category": "Verbs",
+   "icon": "📤",
+   "en": "Send",
+   "ne": "पठाउनु",
+   "ar": "يرسل",
+   "roman": "yirsil"
+  },
+  {
+   "category": "Verbs",
+   "icon": "📥",
+   "en": "Receive",
+   "ne": "पाउनु",
+   "ar": "يستلم",
+   "roman": "yistilim"
+  },
+  {
+   "category": "Verbs",
+   "icon": "❓",
+   "en": "Ask",
+   "ne": "सोध्नु",
+   "ar": "يسال",
+   "roman": "yis'al"
+  },
+  {
+   "category": "Verbs",
+   "icon": "💬",
+   "en": "Answer",
+   "ne": "जवाफ दिनु",
+   "ar": "يجاوب",
+   "roman": "yijaawib"
+  },
+  {
+   "category": "Verbs",
+   "icon": "💭",
+   "en": "Think",
+   "ne": "सोच्नु",
+   "ar": "يفكر",
+   "roman": "yifakkir"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🧠",
+   "en": "Know",
+   "ne": "थाहा पाउनु",
+   "ar": "يعرف",
+   "roman": "ya'rif"
+  },
+  {
+   "category": "Verbs",
+   "icon": "💡",
+   "en": "Understand",
+   "ne": "बुझ्नु",
+   "ar": "يفهم",
+   "roman": "yifham"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🙋",
+   "en": "Want",
+   "ne": "चाहनु",
+   "ar": "يبغي",
+   "roman": "yibgha"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🆘",
+   "en": "Need",
+   "ne": "चाहिनु",
+   "ar": "يحتاج",
+   "roman": "yihtaaj"
+  },
+  {
+   "category": "Verbs",
+   "icon": "👍",
+   "en": "Like",
+   "ne": "मन पराउनु",
+   "ar": "يحب الشي",
+   "roman": "yihibb ish-shay"
+  },
+  {
+   "category": "Verbs",
+   "icon": "👎",
+   "en": "Hate",
+   "ne": "घृणा गर्नु",
+   "ar": "يكره",
+   "roman": "yikrah"
+  },
+  {
+   "category": "Verbs",
+   "icon": "😊",
+   "en": "Smile",
+   "ne": "मुस्कुराउनु",
+   "ar": "يبتسم",
+   "roman": "yibtisim"
+  },
+  {
+   "category": "Verbs",
+   "icon": "😂",
+   "en": "Laugh",
+   "ne": "हाँस्नु",
+   "ar": "يضحك",
+   "roman": "yidhak"
+  },
+  {
+   "category": "Verbs",
+   "icon": "😢",
+   "en": "Cry",
+   "ne": "रुनु",
+   "ar": "يبكي",
+   "roman": "yibki"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🎤",
+   "en": "Sing",
+   "ne": "गाउनु",
+   "ar": "يغني",
+   "roman": "yighanni"
+  },
+  {
+   "category": "Verbs",
+   "icon": "💃",
+   "en": "Dance",
+   "ne": "नाच्नु",
+   "ar": "يرقص",
+   "roman": "yirqus"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🎮",
+   "en": "Play",
+   "ne": "खेल्नु",
+   "ar": "يلعب",
+   "roman": "yil'ab"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🍳",
+   "en": "Cook",
+   "ne": "खाना पकाउनु",
+   "ar": "يطبخ",
+   "roman": "yitbukh"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🧹",
+   "en": "Clean",
+   "ne": "सफा गर्नु",
+   "ar": "ينظف",
+   "roman": "yinazzif"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🧼",
+   "en": "Wash",
+   "ne": "धुनु",
+   "ar": "يغسل",
+   "roman": "yighsil"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🕌",
+   "en": "Pray",
+   "ne": "प्रार्थना गर्नु",
+   "ar": "يصلي",
+   "roman": "yisalli"
+  },
+  {
+   "category": "Verbs",
+   "icon": "✈️",
+   "en": "Travel",
+   "ne": "यात्रा गर्नु",
+   "ar": "يسافر",
+   "roman": "yisaafir"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🛬",
+   "en": "Arrive",
+   "ne": "आइपुग्नु",
+   "ar": "يوصل",
+   "roman": "yiwassil"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🚪",
+   "en": "Leave",
+   "ne": "छोडेर जानु",
+   "ar": "يترك",
+   "roman": "yitrik"
+  },
+  {
+   "category": "Verbs",
+   "icon": "↩️",
+   "en": "Return",
+   "ne": "फर्कनु",
+   "ar": "يرجع",
+   "roman": "yirja'"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🏠",
+   "en": "Stay",
+   "ne": "बसिरहनु",
+   "ar": "يبقى",
+   "roman": "yibga"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🌱",
+   "en": "Live",
+   "ne": "बाँच्नु",
+   "ar": "يعيش",
+   "roman": "yi'ish"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🤝",
+   "en": "Meet",
+   "ne": "भेट्नु",
+   "ar": "يقابل",
+   "roman": "yigaabil"
+  },
+  {
+   "category": "Verbs",
+   "icon": "👋",
+   "en": "Visit",
+   "ne": "भेट्न जानु",
+   "ar": "يزور",
+   "roman": "yizuur"
+  },
+  {
+   "category": "Verbs",
+   "icon": "📌",
+   "en": "Remember",
+   "ne": "सम्झनु",
+   "ar": "يتذكر",
+   "roman": "yitdhakkar"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🤔",
+   "en": "Forget",
+   "ne": "बिर्सनु",
+   "ar": "ينسى",
+   "roman": "yinsa"
+  },
+  {
+   "category": "Verbs",
+   "icon": "💪",
+   "en": "Try",
+   "ne": "कोसिस गर्नु",
+   "ar": "يحاول",
+   "roman": "yihaawil"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🔍",
+   "en": "Find",
+   "ne": "भेट्टाउनु",
+   "ar": "يلقى",
+   "roman": "yilga"
+  },
+  {
+   "category": "Verbs",
+   "icon": "📉",
+   "en": "Lose",
+   "ne": "हार्नु",
+   "ar": "يخسر",
+   "roman": "yikhsar"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🏆",
+   "en": "Win",
+   "ne": "जित्नु",
+   "ar": "يفوز",
+   "roman": "yifuuz"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🐘",
+   "en": "Big",
+   "ne": "ठूलो",
+   "ar": "كبير",
+   "roman": "kabiir"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🐜",
+   "en": "Small",
+   "ne": "सानो",
+   "ar": "صغير",
+   "roman": "saghiir"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "✅",
+   "en": "Good",
+   "ne": "राम्रो",
+   "ar": "زين",
+   "roman": "zayn"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "❌",
+   "en": "Bad",
+   "ne": "नराम्रो",
+   "ar": "مو زين",
+   "roman": "muu zayn"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "✨",
+   "en": "New",
+   "ne": "नयाँ",
+   "ar": "جديد",
+   "roman": "jadiid"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🕰️",
+   "en": "Old",
+   "ne": "पुरानो",
+   "ar": "قديم",
+   "roman": "qadiim"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "⚡",
+   "en": "Fast",
+   "ne": "छिटो",
+   "ar": "سريع",
+   "roman": "sarii'"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🐢",
+   "en": "Slow",
+   "ne": "ढिलो",
+   "ar": "بطيء",
+   "roman": "batii'"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "😌",
+   "en": "Easy",
+   "ne": "सजिलो",
+   "ar": "سهل",
+   "roman": "sahil"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🧗",
+   "en": "Difficult",
+   "ne": "गाह्रो",
+   "ar": "صعب",
+   "roman": "sa'b"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "😄",
+   "en": "Happy",
+   "ne": "खुसी",
+   "ar": "مبسوط",
+   "roman": "mabsuut"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "😞",
+   "en": "Sad",
+   "ne": "दुःखी",
+   "ar": "حزين",
+   "roman": "haziin"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "😠",
+   "en": "Angry",
+   "ne": "रिसाएको",
+   "ar": "معصب",
+   "roman": "mu'assib"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🥤",
+   "en": "Thirsty",
+   "ne": "तिर्खाएको",
+   "ar": "عطشان",
+   "roman": "'atshaan"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🌸",
+   "en": "Beautiful",
+   "ne": "सुन्दर",
+   "ar": "جميل",
+   "roman": "jamiil"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "👹",
+   "en": "Ugly",
+   "ne": "कुरूप",
+   "ar": "قبيح",
+   "roman": "qabiih"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🗑️",
+   "en": "Dirty",
+   "ne": "फोहोर",
+   "ar": "وسخ",
+   "roman": "wasikh"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "💎",
+   "en": "Expensive",
+   "ne": "महँगो",
+   "ar": "غالي",
+   "roman": "ghaali"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🪙",
+   "en": "Cheap",
+   "ne": "सस्तो",
+   "ar": "رخيص",
+   "roman": "rakhiis"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "💰",
+   "en": "Rich",
+   "ne": "धनी",
+   "ar": "غني",
+   "roman": "ghani"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🪹",
+   "en": "Poor",
+   "ne": "गरिब",
+   "ar": "فقير",
+   "roman": "faqiir"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🦁",
+   "en": "Strong",
+   "ne": "बलियो",
+   "ar": "قوي",
+   "roman": "qawi"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🪶",
+   "en": "Weak",
+   "ne": "कमजोर",
+   "ar": "ضعيف",
+   "roman": "da'iif"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🦒",
+   "en": "Tall",
+   "ne": "अग्लो",
+   "ar": "طويل القامة",
+   "roman": "tawiil il-qaama"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "📏",
+   "en": "Short",
+   "ne": "होचो",
+   "ar": "قصير",
+   "roman": "qasiir"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "📐",
+   "en": "Long",
+   "ne": "लामो",
+   "ar": "طويل",
+   "roman": "tawiil"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🏋️",
+   "en": "Heavy",
+   "ne": "गह्रौं",
+   "ar": "ثقيل",
+   "roman": "thagiil"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🎈",
+   "en": "Light",
+   "ne": "हल्का",
+   "ar": "خفيف",
+   "roman": "khafiif"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🫙",
+   "en": "Full",
+   "ne": "भरिएको",
+   "ar": "مليان",
+   "roman": "malyaan"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🕳️",
+   "en": "Empty",
+   "ne": "खाली",
+   "ar": "فارغ",
+   "roman": "faarigh"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🧒",
+   "en": "Young",
+   "ne": "जवान",
+   "ar": "شاب",
+   "roman": "shaab"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "⏰",
+   "en": "Busy",
+   "ne": "व्यस्त",
+   "ar": "مشغول",
+   "roman": "mashghuul"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🆓",
+   "en": "Free",
+   "ne": "फुर्सदिलो",
+   "ar": "فاضي",
+   "roman": "faadi"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🛡️",
+   "en": "Safe",
+   "ne": "सुरक्षित",
+   "ar": "آمن",
+   "roman": "aamin"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "⚠️",
+   "en": "Dangerous",
+   "ne": "खतरनाक",
+   "ar": "خطير",
+   "roman": "khatiir"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "⭐",
+   "en": "Important",
+   "ne": "महत्त्वपूर्ण",
+   "ar": "مهم",
+   "roman": "muhimm"
+  },
+  {
+   "category": "Places",
+   "icon": "🏢",
+   "en": "Apartment",
+   "ne": "अपार्टमेन्ट",
+   "ar": "شقة",
+   "roman": "shagga"
+  },
+  {
+   "category": "Places",
+   "icon": "🍴",
+   "en": "Restaurant",
+   "ne": "रेस्टुरेन्ट",
+   "ar": "مطعم",
+   "roman": "mat'am"
+  },
+  {
+   "category": "Places",
+   "icon": "☕",
+   "en": "Café",
+   "ne": "क्याफे",
+   "ar": "كافيه",
+   "roman": "kaafayh"
+  },
+  {
+   "category": "Places",
+   "icon": "🛒",
+   "en": "Supermarket",
+   "ne": "सुपरमार्केट",
+   "ar": "سوبر ماركت",
+   "roman": "suubar maarkit"
+  },
+  {
+   "category": "Places",
+   "icon": "🌳",
+   "en": "Park",
+   "ne": "उद्यान",
+   "ar": "حديقة عامة",
+   "roman": "hadiiga 'aamma"
+  },
+  {
+   "category": "Places",
+   "icon": "🌻",
+   "en": "Garden",
+   "ne": "बगैँचा",
+   "ar": "حديقة",
+   "roman": "hadiiga"
+  },
+  {
+   "category": "Places",
+   "icon": "🏝️",
+   "en": "Island",
+   "ne": "टापु",
+   "ar": "جزيرة",
+   "roman": "jaziira"
+  },
+  {
+   "category": "Places",
+   "icon": "🏘️",
+   "en": "Village",
+   "ne": "गाउँ",
+   "ar": "قرية",
+   "roman": "qarya"
+  },
+  {
+   "category": "Places",
+   "icon": "🚜",
+   "en": "Farm",
+   "ne": "खेतबारी",
+   "ar": "مزرعة",
+   "roman": "mazra'a"
+  },
+  {
+   "category": "People & Family",
+   "icon": "🤵",
+   "en": "Husband",
+   "ne": "श्रीमान्",
+   "ar": "زوج",
+   "roman": "zawj"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👰",
+   "en": "Wife",
+   "ne": "श्रीमती",
+   "ar": "زوجة",
+   "roman": "zawja"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👦",
+   "en": "Son",
+   "ne": "छोरा",
+   "ar": "ولد",
+   "roman": "walad"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👧",
+   "en": "Daughter",
+   "ne": "छोरी",
+   "ar": "بنت",
+   "roman": "bint"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👶",
+   "en": "Baby",
+   "ne": "शिशु",
+   "ar": "بيبي",
+   "roman": "baybi"
+  },
+  {
+   "category": "People & Family",
+   "icon": "🧑",
+   "en": "Boy",
+   "ne": "केटा",
+   "ar": "صبي",
+   "roman": "sabi"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👩",
+   "en": "Girl",
+   "ne": "केटी",
+   "ar": "بنية",
+   "roman": "binayya"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👴",
+   "en": "Grandfather",
+   "ne": "हजुरबुबा",
+   "ar": "جد",
+   "roman": "jadd"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👵",
+   "en": "Grandmother",
+   "ne": "हजुरआमा",
+   "ar": "جدة",
+   "roman": "jadda"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👨",
+   "en": "Uncle",
+   "ne": "काका",
+   "ar": "عم",
+   "roman": "'amm"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👩‍🦰",
+   "en": "Aunt",
+   "ne": "काकी",
+   "ar": "عمة",
+   "roman": "'amma"
+  },
+  {
+   "category": "People & Family",
+   "icon": "🧑‍🤝‍🧑",
+   "en": "Cousin",
+   "ne": "दाजुभाइ/दिदीबहिनी",
+   "ar": "ولد العم",
+   "roman": "walad il-'amm"
+  },
+  {
+   "category": "People & Family",
+   "icon": "🏘️",
+   "en": "Neighbor",
+   "ne": "छिमेकी",
+   "ar": "جار",
+   "roman": "jaar"
+  },
+  {
+   "category": "People & Family",
+   "icon": "🙏",
+   "en": "Guest",
+   "ne": "पाहुना",
+   "ar": "ضيف",
+   "roman": "dayf"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍲",
+   "en": "Lentils",
+   "ne": "दाल",
+   "ar": "عدس",
+   "roman": "Adas"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥬",
+   "en": "Spinach",
+   "ne": "पालुङ्गो",
+   "ar": "سبانخ",
+   "roman": "Sabanikh"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🍰",
+   "en": "Cake",
+   "ne": "केक",
+   "ar": "كعكة",
+   "roman": "Ka'ka"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🧃",
+   "en": "Juice",
+   "ne": "जुस",
+   "ar": "عصير",
+   "roman": "Asir"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🥣",
+   "en": "Bowl",
+   "ne": "कचौरा",
+   "ar": "وعاء",
+   "roman": "Wi'a"
+  },
+  {
+   "category": "Food & Kitchen",
+   "icon": "🫚",
+   "en": "Ginger",
+   "ne": "अदुवा",
+   "ar": "زنجبيل",
+   "roman": "Zanjabil"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "💪",
+   "en": "Elbow",
+   "ne": "कुहिनो",
+   "ar": "كوع",
+   "roman": "Ku'"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "⌚",
+   "en": "Wrist",
+   "ne": "नाडी",
+   "ar": "معصم",
+   "roman": "Mi'sam"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🦶",
+   "en": "Ankle",
+   "ne": "गोलीगाँठो",
+   "ar": "كاحل",
+   "roman": "Kahil"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🧠",
+   "en": "Brain",
+   "ne": "मस्तिष्क",
+   "ar": "دماغ",
+   "roman": "Dimagh"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🫀",
+   "en": "Liver",
+   "ne": "कलेजो",
+   "ar": "كبد",
+   "roman": "Kabid"
+  },
+  {
+   "category": "Body & Health",
+   "icon": "🤧",
+   "en": "Allergy",
+   "ne": "एलर्जी",
+   "ar": "حساسية",
+   "roman": "Hasasiyya"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🏗️",
+   "en": "Crane",
+   "ne": "क्रेन",
+   "ar": "رافعة",
+   "roman": "Rafi'a"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "⚡",
+   "en": "Generator",
+   "ne": "जेनेरेटर",
+   "ar": "مولد",
+   "roman": "Muwallid"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "😷",
+   "en": "Mask",
+   "ne": "मास्क",
+   "ar": "قناع",
+   "roman": "Qina'"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🔥",
+   "en": "Welding",
+   "ne": "वेल्डिङ",
+   "ar": "لحام",
+   "roman": "Liham"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🛠️",
+   "en": "Pipe",
+   "ne": "पाइप",
+   "ar": "أنبوب",
+   "roman": "Unbub"
+  },
+  {
+   "category": "Work & Tools",
+   "icon": "🔌",
+   "en": "Wire",
+   "ne": "तार",
+   "ar": "سلك",
+   "roman": "Silk"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚇",
+   "en": "Metro",
+   "ne": "मेट्रो",
+   "ar": "مترو",
+   "roman": "Metro"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚁",
+   "en": "Helicopter",
+   "ne": "हेलिकप्टर",
+   "ar": "مروحية",
+   "roman": "Mirwahiyya"
+  },
+  {
+   "category": "Transport",
+   "icon": "🚑",
+   "en": "Ambulance",
+   "ne": "एम्बुलेन्स",
+   "ar": "إسعاف",
+   "roman": "Is'af"
+  },
+  {
+   "category": "Transport",
+   "icon": "🛞",
+   "en": "Tire",
+   "ne": "टायर",
+   "ar": "إطار",
+   "roman": "Itar"
+  },
+  {
+   "category": "Transport",
+   "icon": "⚙️",
+   "en": "Engine",
+   "ne": "इन्जिन",
+   "ar": "محرك",
+   "roman": "Muharrik"
+  },
+  {
+   "category": "Transport",
+   "icon": "🛑",
+   "en": "Brake",
+   "ne": "ब्रेक",
+   "ar": "فرامل",
+   "roman": "Faramel"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🦁",
+   "en": "Brave",
+   "ne": "बहादुर",
+   "ar": "شجاع",
+   "roman": "Shuja'"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "💛",
+   "en": "Kind",
+   "ne": "दयालु",
+   "ar": "لطيف",
+   "roman": "Latif"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🤝",
+   "en": "Honest",
+   "ne": "इमानदार",
+   "ar": "صادق",
+   "roman": "Sadiq"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "⚠️",
+   "en": "Careful",
+   "ne": "सावधान",
+   "ar": "حذر",
+   "roman": "Hadhir"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "✅",
+   "en": "Ready",
+   "ne": "तयार",
+   "ar": "جاهز",
+   "roman": "Jahiz"
+  },
+  {
+   "category": "Adjectives",
+   "icon": "🟰",
+   "en": "Same",
+   "ne": "उही",
+   "ar": "نفس",
+   "roman": "Nafs"
+  },
+  {
+   "category": "Places",
+   "icon": "📚",
+   "en": "Library",
+   "ne": "पुस्तकालय",
+   "ar": "مكتبة",
+   "roman": "Maktaba"
+  },
+  {
+   "category": "Places",
+   "icon": "🏛️",
+   "en": "Museum",
+   "ne": "संग्रहालय",
+   "ar": "متحف",
+   "roman": "Mathaf"
+  },
+  {
+   "category": "Places",
+   "icon": "🏢",
+   "en": "Embassy",
+   "ne": "दूतावास",
+   "ar": "سفارة",
+   "roman": "Safara"
+  },
+  {
+   "category": "Places",
+   "icon": "📮",
+   "en": "Post office",
+   "ne": "हुलाक कार्यालय",
+   "ar": "مكتب البريد",
+   "roman": "Maktab al-barid"
+  },
+  {
+   "category": "Places",
+   "icon": "🏋️",
+   "en": "Gym",
+   "ne": "जिम",
+   "ar": "صالة رياضية",
+   "roman": "Sala riyadiyya"
+  },
+  {
+   "category": "Places",
+   "icon": "🏟️",
+   "en": "Stadium",
+   "ne": "रङ्गशाला",
+   "ar": "ملعب",
+   "roman": "Mal'ab"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👦",
+   "en": "Grandson",
+   "ne": "नाति",
+   "ar": "حفيد",
+   "roman": "Hafid"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👧",
+   "en": "Granddaughter",
+   "ne": "नातिनी",
+   "ar": "حفيدة",
+   "roman": "Hafida"
+  },
+  {
+   "category": "People & Family",
+   "icon": "🧒",
+   "en": "Nephew",
+   "ne": "भतिजा",
+   "ar": "ابن الأخ",
+   "roman": "Ibn al-akh"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👧",
+   "en": "Niece",
+   "ne": "भतिजी",
+   "ar": "ابنة الأخ",
+   "roman": "Ibnat al-akh"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👯",
+   "en": "Twins",
+   "ne": "जुम्ल्याहा",
+   "ar": "توأم",
+   "roman": "Taw'am"
+  },
+  {
+   "category": "Home",
+   "icon": "🪟",
+   "en": "Curtain",
+   "ne": "पर्दा",
+   "ar": "ستارة",
+   "roman": "Sitara"
+  },
+  {
+   "category": "Home",
+   "icon": "🧶",
+   "en": "Carpet",
+   "ne": "गलैंचा",
+   "ar": "سجادة",
+   "roman": "Sajjada"
+  },
+  {
+   "category": "Home",
+   "icon": "🚿",
+   "en": "Shower",
+   "ne": "सावर",
+   "ar": "دش",
+   "roman": "Dush"
+  },
+  {
+   "category": "Home",
+   "icon": "🌇",
+   "en": "Balcony",
+   "ne": "बाल्कनी",
+   "ar": "شرفة",
+   "roman": "Shurfa"
+  },
+  {
+   "category": "Home",
+   "icon": "🧺",
+   "en": "Washing machine",
+   "ne": "लुगा धुने मेसिन",
+   "ar": "غسالة",
+   "roman": "Ghassala"
+  },
+  {
+   "category": "Home",
+   "icon": "🔥",
+   "en": "Heater",
+   "ne": "हिटर",
+   "ar": "مدفأة",
+   "roman": "Midfa'a"
+  },
+  {
+   "category": "Clothes",
+   "icon": "👕",
+   "en": "Pajamas",
+   "ne": "पाइजामा",
+   "ar": "بيجامة",
+   "roman": "Bijama"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🩳",
+   "en": "Shorts",
+   "ne": "हाफ पाइन्ट",
+   "ar": "شورت",
+   "roman": "Short"
+  },
+  {
+   "category": "Clothes",
+   "icon": "🩴",
+   "en": "Sandals",
+   "ne": "चप्पल",
+   "ar": "صندل",
+   "roman": "Sandal"
+  },
+  {
+   "category": "Clothes",
+   "icon": "👖",
+   "en": "Pocket",
+   "ne": "खल्ती",
+   "ar": "جيب",
+   "roman": "Jayb"
   }
  ]
 }

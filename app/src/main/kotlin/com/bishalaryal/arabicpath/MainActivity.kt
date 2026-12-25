@@ -170,7 +170,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     val handler = Handler(Looper.getMainLooper())
     val history = mutableListOf<String>(); var scrollView: ScrollView? = null
     val scrollPos = mutableMapOf<String, Int>(); var navigatingBack = false
-    val appVersion = "0.2.9"
+    val appVersion = "0.3.0"
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
 
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
