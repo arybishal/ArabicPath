@@ -44,9 +44,12 @@ val YELLOW = Color.parseColor("#FFC53D"); val ORANGE = Color.parseColor("#FF963C
 val RED = Color.parseColor("#FF5A5F"); val TEAL = Color.parseColor("#2BB3B0")
 val SAND = Color.parseColor("#F2C98C"); val WHITE = Color.WHITE
 
-data class Phrase(val ar: String, val roman: String, val ne: String, val tip: String = "")
+data class Phrase(val ar: String, val roman: String, val ne: String, val tip: String = "", val neSpeak: String = "")
+data class AudioStep(val text: String, val lang: String, val pitch: Float, val gapAfter: Long, val itemIdx: Int, val status: String)
 data class Lesson(val title: String, val unit: String, val items: List<Phrase>)
 
+val NUMBER_CATS = listOf("1–100" to "1-100", "101–200" to "101-200", "201–300" to "201-300",
+    "301–400" to "301-400", "401–500" to "401-500", "Big · 1,000 & 10,000" to "big")
 val LESSONS = listOf(
     Lesson("Greetings & Basics", "Unit 1 · Survival", listOf(
         Phrase("مرحبا", "Marhaba", "नमस्ते / Hello", "'Mar' soft, then 'haba'."),
@@ -167,10 +170,15 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     var lessonIdx = 0; var itemIdx = 0; var selected = -1; var answered = false
     var speakScore = -1; var favFilter = "All"; var vocabCat = "All"; var vocabQuery = ""
     var audioLesson = 0; var audioItem = 0; var audioRepeat = 0; var audioPlaying = false; var handsFree = true
+    var repeatCount = 3; var numberCat = 0; var audioPaused = false; var audioSteps: List<AudioStep> = emptyList()
+    var audioStepIdx = 0; var audioGen = 0; var activeAudioKey = ""; var currentTtsId = ""; var nepaliWarned = false
+    var pausedBundled = false; var waitingGap = false; val rowPlayBtns = mutableMapOf<String, Button>()
+    var statusTv: TextView? = null; var arTv: TextView? = null; var subTv: TextView? = null
+    var countTv: TextView? = null; var progBar: ProgressBar? = null; var mainPlayBtn: Button? = null
     val handler = Handler(Looper.getMainLooper())
     val history = mutableListOf<String>(); var scrollView: ScrollView? = null
     val scrollPos = mutableMapOf<String, Int>(); var navigatingBack = false
-    val appVersion = "0.3.0"
+    val appVersion = "0.4.0"
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
 
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -201,7 +209,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         contentDescription = text
         val lower = text.lowercase()
         val iconName = when {
-            lower.contains("play") || lower.contains("listen") -> "ic_m_play"
+            lower.contains("play") || lower.contains("listen") || lower.contains("resume") -> "ic_m_play"
             lower.contains("pause") -> "ic_m_pause"
             lower.contains("audio") || lower.contains("hands-free") -> "ic_m_headphones"
             lower.contains("vocabulary") -> "ic_m_book"
@@ -231,7 +239,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun toast(msg: String) { Toast.makeText(this, msg, Toast.LENGTH_LONG).show() }
 
     override fun onCreate(b: Bundle?) {
-        super.onCreate(b); load()
+        super.onCreate(b); load(); repeatCount = store.optInt("repeatCount", 3).coerceIn(2, 3)
         root = FrameLayout(this); root.setBackgroundColor(WHITE); setContentView(root)
         root.setOnApplyWindowInsetsListener { v, insets ->
             v.setPadding(0, insets.systemWindowInsetTop, 0, insets.systemWindowInsetBottom); insets }
@@ -252,12 +260,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             tts?.setSpeechRate(0.75f)
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(id: String?) {}
-                override fun onError(id: String?) { audioNext() }
-                override fun onDone(id: String?) { if (id == "audio") handler.postDelayed({ audioNext() }, if (handsFree) 3000 else 600) }
+                override fun onError(id: String?) { if (id == currentTtsId) scheduleNextStep(audioGen, 300) }
+                override fun onDone(id: String?) { if (id == currentTtsId) scheduleNextStep(audioGen, audioSteps.getOrNull(audioStepIdx)?.gapAfter ?: 600) }
             })
         }
     }
-    override fun onDestroy() { tts?.shutdown(); handler.removeCallbacksAndMessages(null); super.onDestroy() }
+    override fun onDestroy() { stopAudio(); tts?.shutdown(); handler.removeCallbacksAndMessages(null); super.onDestroy() }
 
     fun load() {
         val f = File(filesDir, "store.json")
@@ -285,33 +293,153 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         return d.joinToString("") { "%02x".format(it) }.substring(0, 16)
     }
     fun speakArabic(text: String, id: String = "word") {
-        // 1) Bundled offline audio first: lessons, vocabulary, numbers, roleplay need no internet and no TTS voice.
-        try {
-            val afd = assets.openFd("audio/" + md5Hex(text) + ".mp3")
-            bundledPlayer?.release()
-            val mp = MediaPlayer(); bundledPlayer = mp
-            mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length); afd.close()
-            if (id == "audio" && audioLesson <= -2) {
-                val speaker = audioItems().getOrNull(audioItem)?.tip ?: ""
-                mp.playbackParams = mp.playbackParams.setPitch(if (speaker == "You") 1.12f else 0.88f)
+        startSteps(listOf(AudioStep(text, "ar", 1.0f, 0, -1, "Playing Arabic")), "single")
+    }
+    fun nepaliText(p: Phrase): String =
+        (if (p.neSpeak.isNotEmpty()) p.neSpeak else p.ne).substringBefore(" /").trim()
+    fun itemSteps(p: Phrase, idx: Int, pitch: Float = 1.0f, withTranslation: Boolean = true): List<AudioStep> {
+        val steps = mutableListOf<AudioStep>()
+        for (r in 1..repeatCount)
+            steps.add(AudioStep(p.ar, "ar", pitch, if (r < repeatCount) 700 else 900, idx, "Arabic $r of $repeatCount"))
+        if (withTranslation)
+            steps.add(AudioStep(nepaliText(p), "ne", 1.0f, if (handsFree) 1200 else 700, idx, "Nepali translation"))
+        return steps
+    }
+    fun selectionKey() = "sel:$audioLesson:$numberCat"
+    fun fullSteps(fromItem: Int): List<AudioStep> {
+        val items = audioItems(); if (items.isEmpty()) return emptyList()
+        val start = fromItem.coerceIn(0, items.size - 1)
+        if (audioLesson <= -2) {
+            // Conversation: two speakers play the whole Arabic dialogue 2-3 times, then Nepali translation.
+            val steps = mutableListOf<AudioStep>()
+            for (r in 1..repeatCount) for ((i, p) in items.withIndex())
+                steps.add(AudioStep(p.ar, "ar", if (p.tip == "You") 1.12f else 0.88f,
+                    if (i < items.size - 1) 550 else 900, i, "Conversation Arabic $r of $repeatCount · ${p.tip}"))
+            for ((i, p) in items.withIndex())
+                steps.add(AudioStep(nepaliText(p), "ne", 1.0f, 700, i, "Nepali translation · ${p.tip}"))
+            return steps
+        }
+        if (!handsFree) return itemSteps(items[start], start)
+        return (start until items.size).flatMap { itemSteps(items[it], it) }
+    }
+    fun startSteps(steps: List<AudioStep>, key: String) {
+        if (steps.isEmpty()) return
+        audioGen++; try { bundledPlayer?.release() } catch (e: Exception) {}; bundledPlayer = null
+        try { tts?.stop() } catch (e: Exception) {}
+        audioSteps = steps; audioStepIdx = 0; activeAudioKey = key
+        audioPlaying = true; audioPaused = false; pausedBundled = false
+        playStep()
+    }
+    fun playStep() {
+        waitingGap = false
+        if (audioStepIdx >= audioSteps.size) { finishAudio(); return }
+        val step = audioSteps[audioStepIdx]; val gen = audioGen
+        if (step.itemIdx >= 0) audioItem = step.itemIdx
+        updateAudioUi(step.status)
+        if (step.lang == "ar") {
+            try {
+                val afd = assets.openFd("audio/" + md5Hex(step.text) + ".mp3")
+                val mp = MediaPlayer(); bundledPlayer = mp; pausedBundled = false
+                mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length); afd.close()
+                if (step.pitch != 1.0f) mp.playbackParams = mp.playbackParams.setPitch(step.pitch)
+                mp.setOnCompletionListener {
+                    try { it.release() } catch (e: Exception) {}
+                    if (bundledPlayer === it) bundledPlayer = null
+                    scheduleNextStep(gen, step.gapAfter)
+                }
+                mp.setOnErrorListener { _, _, _ -> scheduleNextStep(gen, 300); true }
+                mp.prepare(); mp.start(); return
+            } catch (e: Exception) { /* no bundled file: phone Arabic voice below, labelled in UI */ }
+        }
+        // Phone voice: Nepali translation always, Arabic only where no bundled file exists.
+        val locale = if (step.lang == "ne") Locale("ne", "NP") else Locale("ar", "AE")
+        val r = tts?.setLanguage(locale) ?: TextToSpeech.ERROR
+        if (!ttsReady || r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+            if (step.lang == "ne" && !nepaliWarned) { nepaliWarned = true
+                toast("Nepali voice not installed on this phone, so translation is shown as text only. Install Nepali TTS in phone Settings to hear it.") }
+            if (step.lang == "ar") toast("Arabic voice not ready on this phone for this item.")
+            scheduleNextStep(gen, 400); return
+        }
+        tts?.setPitch(step.pitch); tts?.setSpeechRate(if (step.lang == "ne") 0.9f else 0.75f)
+        currentTtsId = "step-$gen-$audioStepIdx"
+        tts?.speak(step.text, TextToSpeech.QUEUE_FLUSH, null, currentTtsId)
+    }
+    fun scheduleNextStep(gen: Int, gap: Long) {
+        if (gen == audioGen) waitingGap = true
+        handler.postDelayed({
+            if (gen == audioGen && audioPlaying && !audioPaused) { audioStepIdx++; playStep() }
+        }, gap)
+    }
+    fun finishAudio() {
+        val wasSelection = activeAudioKey.startsWith("sel:")
+        audioPlaying = false; audioPaused = false; activeAudioKey = ""; pausedBundled = false
+        updateAudioUi("Finished")
+        if (wasSelection && handsFree && audioLesson >= 0 && audioLesson < LESSONS.size - 1) {
+            audioLesson++; audioItem = 0
+            if (screen == "audio") show("audio")
+            startSteps(fullSteps(0), selectionKey())
+        } else if (wasSelection) toast("Audio finished. Great work!")
+    }
+    fun pauseAudio() {
+        if (!audioPlaying || audioPaused) return
+        audioPaused = true
+        val mp = bundledPlayer
+        if (mp != null) { try { if (mp.isPlaying) { mp.pause(); pausedBundled = true } } catch (e: Exception) {} }
+        if (!pausedBundled) { audioGen++; try { tts?.stop() } catch (e: Exception) {}
+            if (waitingGap) { audioStepIdx++; waitingGap = false } }
+        updateAudioUi("Paused")
+    }
+    fun resumeAudio() {
+        if (!audioPlaying || !audioPaused) return
+        audioPaused = false
+        val mp = bundledPlayer
+        if (pausedBundled && mp != null) {
+            pausedBundled = false
+            try { mp.start(); updateAudioUi(audioSteps.getOrNull(audioStepIdx)?.status ?: "Playing"); return }
+            catch (e: Exception) { bundledPlayer = null }
+        }
+        playStep()
+    }
+    fun stopAudio() {
+        audioGen++; audioPlaying = false; audioPaused = false; activeAudioKey = ""; pausedBundled = false
+        try { bundledPlayer?.release() } catch (e: Exception) {}; bundledPlayer = null
+        try { tts?.stop() } catch (e: Exception) {}
+        updateAudioUi("Stopped")
+    }
+    fun toggleSteps(steps: () -> List<AudioStep>, key: String) {
+        if (audioPlaying && activeAudioKey == key) { if (audioPaused) resumeAudio() else pauseAudio() }
+        else startSteps(steps(), key)
+    }
+    fun togglePhraseRow(p: Phrase, key: String, withTranslation: Boolean = true) =
+        toggleSteps({ itemSteps(p, -1, 1.0f, withTranslation) }, key)
+    fun playPauseLabel(key: String): String = when {
+        audioPlaying && activeAudioKey == key && !audioPaused -> "Pause"
+        audioPlaying && activeAudioKey == key && audioPaused -> "Resume"
+        else -> "Play" }
+    fun updateAudioUi(status: String? = null) {
+        runOnUiThread {
+            if (status != null) statusTv?.text = status
+            mainPlayBtn?.let { b ->
+                val label = playPauseLabel(selectionKey()); b.text = label
+                b.setCompoundDrawables(materialIcon(if (label == "Pause") "ic_m_pause" else "ic_m_play", WHITE), null, null, null) }
+            for ((key, b) in rowPlayBtns) {
+                val label = playPauseLabel(key); b.text = label
+                b.setCompoundDrawables(materialIcon(if (label == "Pause") "ic_m_pause" else "ic_m_play", WHITE), null, null, null)
             }
-            mp.setOnCompletionListener {
-                it.release(); if (bundledPlayer === it) bundledPlayer = null
-                if (id == "audio" && audioPlaying && handsFree)
-                    Handler(Looper.getMainLooper()).postDelayed({ audioNext() }, 3000)
+            if (screen == "audio") {
+                val items = audioItems(); val p = items.getOrNull(audioItem.coerceIn(0, maxOf(0, items.size - 1)))
+                if (p != null) {
+                    arTv?.text = p.ar
+                    subTv?.text = (if (p.tip.isNotEmpty()) p.tip + " · " else "") + "${p.roman} · ${p.ne}"
+                    countTv?.text = "${audioItem + 1} of ${items.size}"
+                    progBar?.max = items.size; progBar?.progress = audioItem + 1
+                }
             }
-            mp.prepare(); mp.start(); return
-        } catch (e: Exception) { /* fall through to device TTS */ }
-        // 2) Device Arabic TTS (offline voice preferred at init) for new AI lines.
-        if (!ttsReady) { toast("Arabic voice not ready on this phone. Install Arabic TTS voice in phone Settings."); return }
-        if (id == "audio" && audioLesson <= -2) {
-            val speaker = audioItems().getOrNull(audioItem)?.tip ?: ""
-            tts?.setPitch(if (speaker == "You") 1.15f else 0.85f)
-        } else tts?.setPitch(1.0f)
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
+        }
     }
 
     fun show(s: String) {
+        rowPlayBtns.clear(); statusTv = null; arTv = null; subTv = null; countTv = null; progBar = null; mainPlayBtn = null
         scrollView?.let { scrollPos[screen] = it.scrollY }
         if (!navigatingBack && s != screen && history.lastOrNull() != screen) history.add(screen)
         navigatingBack = false; screen = s; root.removeAllViews()
@@ -452,8 +580,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         card.addView(tv(p.ar, 65.9f, true).apply { gravity = Gravity.CENTER; setLineSpacing(dp(16).toFloat(), 1f); includeFontPadding = true }, lp(0))
         card.addView(tv(p.roman, 20f, true, GREENDARK).apply { gravity = Gravity.CENTER }, lp(8))
         val listenRow = row()
-        listenRow.addView(btn("Listen", GREEN, WHITE, 48) { speakArabic(p.ar) },
-            LinearLayout.LayoutParams(dp(150), dp(48)))
+        val listenKey = "lesson:$lessonIdx:$itemIdx"
+        val listenBtn = btn(playPauseLabel(listenKey), GREEN, WHITE, 48) {
+            togglePhraseRow(p, listenKey, withTranslation = false) }
+        rowPlayBtns[listenKey] = listenBtn
+        listenRow.addView(listenBtn, LinearLayout.LayoutParams(dp(150), dp(48)))
         card.addView(listenRow, lp(12))
         add(content, cardFrame, 20); cardFrame.layoutParams = LinearLayout.LayoutParams(-1, dp(190))
         val options = mutableListOf(p.ne)
@@ -506,7 +637,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         r.addView(bubble, LinearLayout.LayoutParams(0, -2, 1f))
         add(content, r, 16)
         add(content, tv("${p.ne}", 16f, true).apply { gravity = Gravity.CENTER }, 14)
-        add(content, btn("▶  Listen first", GREEN, WHITE, 52) { speakArabic(p.ar) }, 14)
+        val speakKey = "speak:$lessonIdx:$itemIdx"
+        val speakBtn = btn(playPauseLabel(speakKey), GREEN, WHITE, 52) {
+            togglePhraseRow(p, speakKey, withTranslation = false) }
+        rowPlayBtns[speakKey] = speakBtn
+        add(content, speakBtn, 14)
         if (speakScore >= 0) {
             val ring = tv("$speakScore%\n${if (speakScore >= 80) "Great try!" else if (speakScore >= 50) "Good, keep going" else "Try again slowly"}",
                 26f, true, GREENDARK).apply { gravity = Gravity.CENTER; background = bg(GREENSOFT, 999) }
@@ -593,80 +728,131 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         return try {
             val arr = JSONObject(assets.open("numbers.json").bufferedReader().readText()).optJSONArray("numbers") ?: JSONArray()
-            (0 until arr.length()).map { val o = arr.getJSONObject(it)
-                Phrase(o.optString("ar"), o.optString("roman"), "${o.optInt("n")} · ${o.optString("ne")} · ${o.optString("en")}") }
+            val cat = NUMBER_CATS[numberCat].second
+            (0 until arr.length()).map { arr.getJSONObject(it) }
+                .filter { it.optString("cat") == cat }
+                .map { o -> Phrase(o.optString("ar"), o.optString("roman"),
+                    "${o.optInt("n")} · ${o.optString("ne")} · ${o.optString("en")}", "", o.optString("ne")) }
         } catch (e: Exception) { emptyList() }
     }
     fun audioTitle(): String = when {
         audioLesson >= 0 -> "Lesson ${audioLesson + 1} · ${LESSONS[audioLesson].title}"
-        audioLesson == -1 -> "Numbers 0–100"
+        audioLesson == -1 -> "Numbers ${NUMBER_CATS[numberCat].first}"
         else -> roleplayScenes().getOrNull(-audioLesson - 2)?.let { it.optString("icon") + " " + it.optString("title") } ?: "Conversation" }
+    fun pickerRow(parent: LinearLayout, label: String, selected: Boolean, key: String,
+                  select: () -> Unit, play: () -> Unit) {
+        val r = row(); r.background = bg(if (selected) GREENSOFT else WHITE, 16)
+        r.setPadding(dp(12), dp(6), dp(6), dp(6))
+        val labelTv = tv(label, 14f, selected).apply { setOnClickListener { select() } }
+        r.addView(labelTv, LinearLayout.LayoutParams(0, -2, 1f))
+        val b = btn(playPauseLabel(key), GREEN, WHITE, 44) { play() }
+        rowPlayBtns[key] = b
+        r.addView(b, LinearLayout.LayoutParams(dp(104), dp(44)))
+        parent.addView(r, lp(8))
+    }
     fun audioScreen() {
         add(content, tv("Audio Class", 26f, true))
-        add(content, tv("Earphone only · No clicking needed", 13f, false, MUTED), 4)
-        val toggle = card(GREENSOFT, 20, 16); val tr = row()
+        add(content, tv("Arabic $repeatCount times · short gap · then Nepali translation", 13f, false, MUTED), 4)
+        val note = card(GREENSOFT, 16, 12)
+        note.addView(tv("Honest audio: Arabic uses the offline voice inside the app (new numbers above 100 use your phone Arabic voice). Nepali translation uses your phone Nepali voice — if it is silent, install Nepali TTS in phone Settings; the translation text is always shown.", 12f, false, MUTED))
+        add(content, note, 12)
+        val repRow = row()
+        repRow.addView(tv("Arabic repeat:", 14f, true), LinearLayout.LayoutParams(0, -2, 1f))
+        for (n in listOf(2, 3)) {
+            repRow.addView(btn("$n times", if (repeatCount == n) GREEN else WHITE, if (repeatCount == n) WHITE else INK, 44) {
+                repeatCount = n; store.put("repeatCount", n); save(); show("audio") },
+                LinearLayout.LayoutParams(dp(96), dp(44)).apply { leftMargin = dp(8) })
+        }
+        add(content, repRow, 14)
+        val toggle = card(WHITE, 20, 16); val tr = row()
         val tc = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         tc.addView(tv("Hands-free mode", 15f, true))
-        tc.addView(tv("Listen, repeat in the pause, auto-next", 12f, false, MUTED))
+        tc.addView(tv("Auto-next after the Nepali translation", 12f, false, MUTED))
         tr.addView(tc, LinearLayout.LayoutParams(0, -2, 1f))
         tr.addView(Switch(this).apply { isChecked = handsFree; contentDescription = "Hands-free mode"
             setOnCheckedChangeListener { _, v -> handsFree = v } })
-        toggle.addView(tr); add(content, toggle, 16)
+        toggle.addView(tr); add(content, toggle, 12)
         val items = audioItems(); val p = items[audioItem.coerceIn(0, maxOf(0, items.size - 1))]
         val wrap = row(); wrap.gravity = Gravity.CENTER
-        wrap.addView(MascotView(this), LinearLayout.LayoutParams(dp(150), dp(150)))
-        add(content, wrap, 22)
-        add(content, tv(audioTitle(), 20f, true).apply { gravity = Gravity.CENTER }, 16)
-        add(content, tv(p.ar, 36f, true).apply { gravity = Gravity.CENTER }, 10)
-        add(content, tv((if (p.tip.isNotEmpty()) p.tip + " · " else "") + "${p.roman} · ${p.ne}", 14f, false, MUTED).apply { gravity = Gravity.CENTER }, 6)
-        val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+        wrap.addView(MascotView(this), LinearLayout.LayoutParams(dp(110), dp(110)))
+        add(content, wrap, 14)
+        add(content, tv(audioTitle(), 20f, true).apply { gravity = Gravity.CENTER }, 8)
+        arTv = tv(p.ar, 36f, true).apply { gravity = Gravity.CENTER }; add(content, arTv!!, 8)
+        subTv = tv((if (p.tip.isNotEmpty()) p.tip + " · " else "") + "${p.roman} · ${p.ne}", 14f, false, MUTED)
+            .apply { gravity = Gravity.CENTER }; add(content, subTv!!, 6)
+        progBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = items.size; progress = audioItem + 1
             progressTintList = android.content.res.ColorStateList.valueOf(GREEN) }
-        add(content, bar, 18)
-        add(content, tv("${audioItem + 1} of ${items.size}", 12f, false, MUTED).apply { gravity = Gravity.CENTER }, 6)
+        add(content, progBar!!, 14)
+        countTv = tv("${audioItem + 1} of ${items.size}", 12f, false, MUTED).apply { gravity = Gravity.CENTER }
+        add(content, countTv!!, 6)
+        statusTv = tv(when { audioPlaying && audioPaused -> "Paused"; audioPlaying -> "Playing"; else -> "Tap Play, or Play on any row below" },
+            13f, true, GREENDARK).apply { gravity = Gravity.CENTER }
+        add(content, statusTv!!, 8)
         val controls = row(); controls.gravity = Gravity.CENTER
-        controls.addView(btn("⏮", WHITE, INK, 64) { audioItem = maxOf(0, audioItem - 1); show("audio") },
-            LinearLayout.LayoutParams(dp(72), dp(64)).apply { rightMargin = dp(14) })
-        controls.addView(btn(if (audioPlaying) "⏸" else "▶", GREEN, WHITE, 84) {
-            if (audioPlaying) { audioPlaying = false; tts?.stop(); show("audio") }
-            else { audioPlaying = true; show("audio"); speakArabic(p.ar, "audio") }
-        }, LinearLayout.LayoutParams(dp(96), dp(84)).apply { rightMargin = dp(14) })
-        controls.addView(btn("⏭", WHITE, INK, 64) { audioNext(manual = true) },
-            LinearLayout.LayoutParams(dp(72), dp(64)))
-        add(content, controls, 20)
-        add(content, tv(if (handsFree) "Auto-next ON · Repeat pause 3s" else "Auto-next fast",
-            13f, true, GREENDARK).apply { gravity = Gravity.CENTER; background = bg(WHITE, 999) }, 16)
-        val picker = card(WHITE, 20, 16); picker.addView(tv("Choose lesson", 15f, true))
-        picker.addView(btn("🔢 Numbers 0–100 · slow repeat", if (audioLesson == -1) GREENSOFT else WHITE, INK, 48) {
-            audioLesson = -1; audioItem = 0; audioRepeat = 0; audioPlaying = false; show("audio") }, lp(8))
-        for ((si, scene) in roleplayScenes().withIndex()) {
-            picker.addView(btn("${scene.optString("icon")} Conversation · ${scene.optString("title")}",
-                if (audioLesson == -si - 2) GREENSOFT else WHITE, INK, 48) {
-                audioLesson = -si - 2; audioItem = 0; audioRepeat = 0; audioPlaying = false; show("audio") }, lp(8))
+        controls.addView(btn("Prev", WHITE, INK, 56) {
+            val was = audioPlaying && !audioPaused; stopAudio()
+            audioItem = maxOf(0, audioItem - 1); show("audio")
+            if (was) startSteps(fullSteps(audioItem), selectionKey()) },
+            LinearLayout.LayoutParams(dp(84), dp(56)).apply { rightMargin = dp(12) })
+        mainPlayBtn = btn(playPauseLabel(selectionKey()), GREEN, WHITE, 64) {
+            toggleSteps({ fullSteps(audioItem) }, selectionKey()) }
+        controls.addView(mainPlayBtn!!, LinearLayout.LayoutParams(dp(140), dp(64)).apply { rightMargin = dp(12) })
+        controls.addView(btn("Next", WHITE, INK, 56) {
+            val was = audioPlaying && !audioPaused; stopAudio()
+            audioItem = minOf(items.size - 1, audioItem + 1); show("audio")
+            if (was) startSteps(fullSteps(audioItem), selectionKey()) },
+            LinearLayout.LayoutParams(dp(84), dp(56)))
+        add(content, controls, 14)
+        add(content, tv("Pause is exact for in-app Arabic; a phone-voice line restarts that line on Resume.", 11f, false, MUTED)
+            .apply { gravity = Gravity.CENTER }, 8)
+        val picker = card(WHITE, 20, 16)
+        picker.addView(tv("Numbers", 16f, true))
+        for ((ci, cat) in NUMBER_CATS.withIndex()) {
+            val key = "sel:-1:$ci"
+            pickerRow(picker, "Numbers ${cat.first}", audioLesson == -1 && numberCat == ci, key,
+                { stopAudio(); audioLesson = -1; numberCat = ci; audioItem = 0; show("audio") },
+                { if (!(audioLesson == -1 && numberCat == ci)) { audioLesson = -1; numberCat = ci; audioItem = 0; show("audio") }
+                  toggleSteps({ fullSteps(0) }, key) })
         }
+        picker.addView(tv("Conversations · two speakers, then translation", 16f, true), lp(16))
+        for ((si, scene) in roleplayScenes().withIndex()) {
+            val key = "sel:${-si - 2}:$numberCat"
+            pickerRow(picker, "${scene.optString("icon")} ${scene.optString("title")}", audioLesson == -si - 2, key,
+                { stopAudio(); audioLesson = -si - 2; audioItem = 0; show("audio") },
+                { if (audioLesson != -si - 2) { audioLesson = -si - 2; audioItem = 0; show("audio") }
+                  toggleSteps({ fullSteps(0) }, key) })
+        }
+        picker.addView(tv("Lessons", 16f, true), lp(16))
         for ((i, l) in LESSONS.withIndex()) {
-            picker.addView(btn("${i + 1}. ${l.title}", if (i == audioLesson) GREENSOFT else WHITE, INK, 48) {
-                audioLesson = i; audioItem = 0; audioPlaying = false; show("audio") }, lp(8))
+            val key = "sel:$i:$numberCat"
+            pickerRow(picker, "${i + 1}. ${l.title}", i == audioLesson, key,
+                { stopAudio(); audioLesson = i; audioItem = 0; show("audio") },
+                { if (audioLesson != i) { audioLesson = i; audioItem = 0; show("audio") }
+                  toggleSteps({ fullSteps(0) }, key) })
         }
         add(content, picker, 18)
-    }
-    fun audioNext(manual: Boolean = false) {
-        if (!audioPlaying && !manual) return
-        val items = audioItems()
-        if (!manual && audioLesson < 0 && audioRepeat == 0) {
-            audioRepeat = 1
-            runOnUiThread { if (audioPlaying) speakArabic(items[audioItem].ar, "audio") }
-            return
+        val rowsCard = card(WHITE, 20, 16)
+        rowsCard.addView(tv("${audioTitle()} · rows", 16f, true))
+        rowsCard.addView(tv("Play on a row: Arabic $repeatCount times, then Nepali. Pause on the same row.", 12f, false, MUTED), lp(4))
+        for ((i, item) in items.withIndex()) {
+            val key = "item:$audioLesson:$numberCat:$i"
+            val r = row(); r.setPadding(0, dp(8), 0, dp(8))
+            val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            if (item.tip.isNotEmpty()) col.addView(tv(item.tip, 11f, true, GREENDARK))
+            col.addView(tv(item.ar, 20f, true))
+            col.addView(tv("${item.roman} · ${item.ne}", 12f, false, MUTED))
+            r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
+            val pitch = if (audioLesson <= -2) (if (item.tip == "You") 1.12f else 0.88f) else 1.0f
+            val b = btn(playPauseLabel(key), GREEN, WHITE, 44) {
+                audioItem = i; toggleSteps({ itemSteps(item, i, pitch) }, key) }
+            rowPlayBtns[key] = b
+            r.addView(b, LinearLayout.LayoutParams(dp(104), dp(44)))
+            rowsCard.addView(r)
         }
-        audioRepeat = 0
-        if (audioItem < items.size - 1) audioItem++
-        else if (audioLesson >= 0 && audioLesson < LESSONS.size - 1) { audioLesson++; audioItem = 0 }
-        else { audioPlaying = false; runOnUiThread { toast("Audio class finished. Great work!"); if (screen == "audio") show("audio") }; return }
-        runOnUiThread {
-            if (screen == "audio") show("audio")
-            if (audioPlaying) speakArabic(audioItems()[audioItem].ar, "audio")
-        }
+        add(content, rowsCard, 18)
     }
+
     fun loadVocab(): List<JSONObject> {
         return try {
             val text = assets.open("vocab.json").bufferedReader().readText()
@@ -709,8 +895,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             col.addView(tv("${w.optString("roman")} · ${w.optString("en")} · ${w.optString("ne")}", 12f, false, MUTED))
             col.addView(tv(w.optString("category"), 11f, true, GREENDARK))
             r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
-            r.addView(btn("▶", GREEN, WHITE, 44) { speakArabic(w.optString("ar")) },
-                LinearLayout.LayoutParams(dp(44), dp(44)).apply { rightMargin = dp(6) })
+            val vKey = "vocab:" + w.optString("ar")
+            val vBtn = btn(playPauseLabel(vKey), GREEN, WHITE, 44) {
+                togglePhraseRow(Phrase(w.optString("ar"), w.optString("roman"), w.optString("ne")), vKey) }
+            rowPlayBtns[vKey] = vBtn
+            r.addView(vBtn, LinearLayout.LayoutParams(dp(104), dp(44)).apply { rightMargin = dp(6) })
             r.addView(favHeart("vocab:" + w.optString("ar")), LinearLayout.LayoutParams(dp(44), dp(44)))
             c.addView(r); add(content, c, 10)
         }
@@ -963,8 +1152,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         } else {
             for ((li, ii, p) in filtered.sortedWith(compareBy({ it.first }, { it.second }))) {
                 val c = card(WHITE, 20, 16); val r = row()
-                r.addView(btn("▶", GREEN, WHITE, 52) { speakArabic(p.ar) },
-                    LinearLayout.LayoutParams(dp(52), dp(52)).apply { rightMargin = dp(12) })
+                val fKey = "fav:$li:$ii"
+                val fBtn = btn(playPauseLabel(fKey), GREEN, WHITE, 52) { togglePhraseRow(p, fKey) }
+                rowPlayBtns[fKey] = fBtn
+                r.addView(fBtn, LinearLayout.LayoutParams(dp(104), dp(52)).apply { rightMargin = dp(12) })
                 val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
                 col.addView(tv(p.ar, 26f, true))
                 col.addView(tv("${p.roman} · ${p.ne}", 13f, false, MUTED))
@@ -972,10 +1163,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 r.addView(favHeart("$li:$ii"), LinearLayout.LayoutParams(dp(52), dp(52)))
                 c.addView(r); add(content, c, 12)
             }
-            add(content, btn("PLAY ALL FAVOURITES", GREEN, WHITE) {
-                if (filtered.isNotEmpty()) { audioLesson = filtered[0].first; audioItem = filtered[0].second
-                    audioPlaying = true; show("audio"); speakArabic(filtered[0].third.ar, "audio") }
-            }, 18)
+            val allBtn = btn(playPauseLabel("favall"), GREEN, WHITE) {
+                toggleSteps({ filtered.flatMap { itemSteps(it.third, -1) } }, "favall") }
+            rowPlayBtns["favall"] = allBtn
+            add(content, allBtn, 18)
         }
     }
     fun moreScreen() {

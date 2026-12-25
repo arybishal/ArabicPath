@@ -1,712 +1,4029 @@
 {
- "version": 1,
+ "version": 2,
  "numbers": [
   {
    "n": 0,
    "ar": "صفر",
    "roman": "Sifr",
    "ne": "शून्य",
-   "en": "Zero"
+   "en": "Zero",
+   "cat": "0"
   },
   {
    "n": 1,
    "ar": "واحد",
    "roman": "Wahid",
    "ne": "एक",
-   "en": "One"
+   "en": "One",
+   "cat": "1-100"
   },
   {
    "n": 2,
    "ar": "اثنان",
    "roman": "Ithnan",
    "ne": "दुई",
-   "en": "Two"
+   "en": "Two",
+   "cat": "1-100"
   },
   {
    "n": 3,
    "ar": "ثلاثة",
    "roman": "Thalatha",
    "ne": "तीन",
-   "en": "Three"
+   "en": "Three",
+   "cat": "1-100"
   },
   {
    "n": 4,
    "ar": "أربعة",
    "roman": "Arba'a",
    "ne": "चार",
-   "en": "Four"
+   "en": "Four",
+   "cat": "1-100"
   },
   {
    "n": 5,
    "ar": "خمسة",
    "roman": "Khamsa",
    "ne": "पाँच",
-   "en": "Five"
+   "en": "Five",
+   "cat": "1-100"
   },
   {
    "n": 6,
    "ar": "ستة",
    "roman": "Sitta",
    "ne": "छ",
-   "en": "Six"
+   "en": "Six",
+   "cat": "1-100"
   },
   {
    "n": 7,
    "ar": "سبعة",
    "roman": "Sab'a",
    "ne": "सात",
-   "en": "Seven"
+   "en": "Seven",
+   "cat": "1-100"
   },
   {
    "n": 8,
    "ar": "ثمانية",
    "roman": "Thamaniya",
    "ne": "आठ",
-   "en": "Eight"
+   "en": "Eight",
+   "cat": "1-100"
   },
   {
    "n": 9,
    "ar": "تسعة",
    "roman": "Tis'a",
    "ne": "नौ",
-   "en": "Nine"
+   "en": "Nine",
+   "cat": "1-100"
   },
   {
    "n": 10,
    "ar": "عشرة",
    "roman": "Ashara",
    "ne": "दश",
-   "en": "Ten"
+   "en": "Ten",
+   "cat": "1-100"
   },
   {
    "n": 11,
    "ar": "أحد عشر",
    "roman": "Ahada ashar",
    "ne": "एघार",
-   "en": "Eleven"
+   "en": "Eleven",
+   "cat": "1-100"
   },
   {
    "n": 12,
    "ar": "اثنا عشر",
    "roman": "Ithna ashar",
    "ne": "बाह्र",
-   "en": "Twelve"
+   "en": "Twelve",
+   "cat": "1-100"
   },
   {
    "n": 13,
    "ar": "ثلاثة عشر",
    "roman": "Thalathata ashar",
    "ne": "तेह्र",
-   "en": "Thirteen"
+   "en": "Thirteen",
+   "cat": "1-100"
   },
   {
    "n": 14,
    "ar": "أربعة عشر",
    "roman": "Arba'ata ashar",
    "ne": "चौध",
-   "en": "Fourteen"
+   "en": "Fourteen",
+   "cat": "1-100"
   },
   {
    "n": 15,
    "ar": "خمسة عشر",
    "roman": "Khamsata ashar",
    "ne": "पन्ध्र",
-   "en": "Fifteen"
+   "en": "Fifteen",
+   "cat": "1-100"
   },
   {
    "n": 16,
    "ar": "ستة عشر",
    "roman": "Sittata ashar",
    "ne": "सोह्र",
-   "en": "Sixteen"
+   "en": "Sixteen",
+   "cat": "1-100"
   },
   {
    "n": 17,
    "ar": "سبعة عشر",
    "roman": "Sab'ata ashar",
    "ne": "सत्र",
-   "en": "Seventeen"
+   "en": "Seventeen",
+   "cat": "1-100"
   },
   {
    "n": 18,
    "ar": "ثمانية عشر",
    "roman": "Thamaniyata ashar",
    "ne": "अठार",
-   "en": "Eighteen"
+   "en": "Eighteen",
+   "cat": "1-100"
   },
   {
    "n": 19,
    "ar": "تسعة عشر",
    "roman": "Tis'ata ashar",
    "ne": "उन्नाइस",
-   "en": "Nineteen"
+   "en": "Nineteen",
+   "cat": "1-100"
   },
   {
    "n": 20,
    "ar": "عشرون",
    "roman": "Ishrun",
    "ne": "बीस",
-   "en": "Twenty"
+   "en": "Twenty",
+   "cat": "1-100"
   },
   {
    "n": 21,
    "ar": "واحد وعشرون",
    "roman": "Wahid wa-ishrun",
    "ne": "एक्काइस",
-   "en": "Twenty-one"
+   "en": "Twenty-one",
+   "cat": "1-100"
   },
   {
    "n": 22,
    "ar": "اثنان وعشرون",
    "roman": "Ithnan wa-ishrun",
    "ne": "बाइस",
-   "en": "Twenty-two"
+   "en": "Twenty-two",
+   "cat": "1-100"
   },
   {
    "n": 23,
    "ar": "ثلاثة وعشرون",
    "roman": "Thalatha wa-ishrun",
    "ne": "तेइस",
-   "en": "Twenty-three"
+   "en": "Twenty-three",
+   "cat": "1-100"
   },
   {
    "n": 24,
    "ar": "أربعة وعشرون",
    "roman": "Arba'a wa-ishrun",
    "ne": "चौबीस",
-   "en": "Twenty-four"
+   "en": "Twenty-four",
+   "cat": "1-100"
   },
   {
    "n": 25,
    "ar": "خمسة وعشرون",
    "roman": "Khamsa wa-ishrun",
    "ne": "पच्चीस",
-   "en": "Twenty-five"
+   "en": "Twenty-five",
+   "cat": "1-100"
   },
   {
    "n": 26,
    "ar": "ستة وعشرون",
    "roman": "Sitta wa-ishrun",
    "ne": "छब्बीस",
-   "en": "Twenty-six"
+   "en": "Twenty-six",
+   "cat": "1-100"
   },
   {
    "n": 27,
    "ar": "سبعة وعشرون",
    "roman": "Sab'a wa-ishrun",
    "ne": "सत्ताइस",
-   "en": "Twenty-seven"
+   "en": "Twenty-seven",
+   "cat": "1-100"
   },
   {
    "n": 28,
    "ar": "ثمانية وعشرون",
    "roman": "Thamaniya wa-ishrun",
    "ne": "अट्ठाइस",
-   "en": "Twenty-eight"
+   "en": "Twenty-eight",
+   "cat": "1-100"
   },
   {
    "n": 29,
    "ar": "تسعة وعشرون",
    "roman": "Tis'a wa-ishrun",
    "ne": "उनन्तीस",
-   "en": "Twenty-nine"
+   "en": "Twenty-nine",
+   "cat": "1-100"
   },
   {
    "n": 30,
    "ar": "ثلاثون",
    "roman": "Thalathun",
    "ne": "तीस",
-   "en": "Thirty"
+   "en": "Thirty",
+   "cat": "1-100"
   },
   {
    "n": 31,
    "ar": "واحد وثلاثون",
    "roman": "Wahid wa-thalathun",
    "ne": "एकतीस",
-   "en": "Thirty-one"
+   "en": "Thirty-one",
+   "cat": "1-100"
   },
   {
    "n": 32,
    "ar": "اثنان وثلاثون",
    "roman": "Ithnan wa-thalathun",
    "ne": "बत्तीस",
-   "en": "Thirty-two"
+   "en": "Thirty-two",
+   "cat": "1-100"
   },
   {
    "n": 33,
    "ar": "ثلاثة وثلاثون",
    "roman": "Thalatha wa-thalathun",
    "ne": "तेत्तीस",
-   "en": "Thirty-three"
+   "en": "Thirty-three",
+   "cat": "1-100"
   },
   {
    "n": 34,
    "ar": "أربعة وثلاثون",
    "roman": "Arba'a wa-thalathun",
    "ne": "चौतीस",
-   "en": "Thirty-four"
+   "en": "Thirty-four",
+   "cat": "1-100"
   },
   {
    "n": 35,
    "ar": "خمسة وثلاثون",
    "roman": "Khamsa wa-thalathun",
    "ne": "पैँतीस",
-   "en": "Thirty-five"
+   "en": "Thirty-five",
+   "cat": "1-100"
   },
   {
    "n": 36,
    "ar": "ستة وثلاثون",
    "roman": "Sitta wa-thalathun",
    "ne": "छत्तीस",
-   "en": "Thirty-six"
+   "en": "Thirty-six",
+   "cat": "1-100"
   },
   {
    "n": 37,
    "ar": "سبعة وثلاثون",
    "roman": "Sab'a wa-thalathun",
    "ne": "सैँतीस",
-   "en": "Thirty-seven"
+   "en": "Thirty-seven",
+   "cat": "1-100"
   },
   {
    "n": 38,
    "ar": "ثمانية وثلاثون",
    "roman": "Thamaniya wa-thalathun",
    "ne": "अठतीस",
-   "en": "Thirty-eight"
+   "en": "Thirty-eight",
+   "cat": "1-100"
   },
   {
    "n": 39,
    "ar": "تسعة وثلاثون",
    "roman": "Tis'a wa-thalathun",
    "ne": "उनन्चालीस",
-   "en": "Thirty-nine"
+   "en": "Thirty-nine",
+   "cat": "1-100"
   },
   {
    "n": 40,
    "ar": "أربعون",
    "roman": "Arba'un",
    "ne": "चालीस",
-   "en": "Forty"
+   "en": "Forty",
+   "cat": "1-100"
   },
   {
    "n": 41,
    "ar": "واحد وأربعون",
    "roman": "Wahid wa-arba'un",
    "ne": "एकचालीस",
-   "en": "Forty-one"
+   "en": "Forty-one",
+   "cat": "1-100"
   },
   {
    "n": 42,
    "ar": "اثنان وأربعون",
    "roman": "Ithnan wa-arba'un",
    "ne": "बयालीस",
-   "en": "Forty-two"
+   "en": "Forty-two",
+   "cat": "1-100"
   },
   {
    "n": 43,
    "ar": "ثلاثة وأربعون",
    "roman": "Thalatha wa-arba'un",
    "ne": "त्रिचालीस",
-   "en": "Forty-three"
+   "en": "Forty-three",
+   "cat": "1-100"
   },
   {
    "n": 44,
    "ar": "أربعة وأربعون",
    "roman": "Arba'a wa-arba'un",
    "ne": "चवालीस",
-   "en": "Forty-four"
+   "en": "Forty-four",
+   "cat": "1-100"
   },
   {
    "n": 45,
    "ar": "خمسة وأربعون",
    "roman": "Khamsa wa-arba'un",
    "ne": "पैँतालीस",
-   "en": "Forty-five"
+   "en": "Forty-five",
+   "cat": "1-100"
   },
   {
    "n": 46,
    "ar": "ستة وأربعون",
    "roman": "Sitta wa-arba'un",
    "ne": "छयालीस",
-   "en": "Forty-six"
+   "en": "Forty-six",
+   "cat": "1-100"
   },
   {
    "n": 47,
    "ar": "سبعة وأربعون",
    "roman": "Sab'a wa-arba'un",
    "ne": "सच्चालीस",
-   "en": "Forty-seven"
+   "en": "Forty-seven",
+   "cat": "1-100"
   },
   {
    "n": 48,
    "ar": "ثمانية وأربعون",
    "roman": "Thamaniya wa-arba'un",
    "ne": "अठचालीस",
-   "en": "Forty-eight"
+   "en": "Forty-eight",
+   "cat": "1-100"
   },
   {
    "n": 49,
    "ar": "تسعة وأربعون",
    "roman": "Tis'a wa-arba'un",
    "ne": "उनन्चास",
-   "en": "Forty-nine"
+   "en": "Forty-nine",
+   "cat": "1-100"
   },
   {
    "n": 50,
    "ar": "خمسون",
    "roman": "Khamsun",
    "ne": "पचास",
-   "en": "Fifty"
+   "en": "Fifty",
+   "cat": "1-100"
   },
   {
    "n": 51,
    "ar": "واحد وخمسون",
    "roman": "Wahid wa-khamsun",
    "ne": "एकाउन्न",
-   "en": "Fifty-one"
+   "en": "Fifty-one",
+   "cat": "1-100"
   },
   {
    "n": 52,
    "ar": "اثنان وخمسون",
    "roman": "Ithnan wa-khamsun",
    "ne": "बाउन्न",
-   "en": "Fifty-two"
+   "en": "Fifty-two",
+   "cat": "1-100"
   },
   {
    "n": 53,
    "ar": "ثلاثة وخمسون",
    "roman": "Thalatha wa-khamsun",
    "ne": "त्रिपन्न",
-   "en": "Fifty-three"
+   "en": "Fifty-three",
+   "cat": "1-100"
   },
   {
    "n": 54,
    "ar": "أربعة وخمسون",
    "roman": "Arba'a wa-khamsun",
    "ne": "चवन्न",
-   "en": "Fifty-four"
+   "en": "Fifty-four",
+   "cat": "1-100"
   },
   {
    "n": 55,
    "ar": "خمسة وخمسون",
    "roman": "Khamsa wa-khamsun",
    "ne": "पचपन्न",
-   "en": "Fifty-five"
+   "en": "Fifty-five",
+   "cat": "1-100"
   },
   {
    "n": 56,
    "ar": "ستة وخمسون",
    "roman": "Sitta wa-khamsun",
    "ne": "छपन्न",
-   "en": "Fifty-six"
+   "en": "Fifty-six",
+   "cat": "1-100"
   },
   {
    "n": 57,
    "ar": "سبعة وخمسون",
    "roman": "Sab'a wa-khamsun",
    "ne": "सन्ताउन्न",
-   "en": "Fifty-seven"
+   "en": "Fifty-seven",
+   "cat": "1-100"
   },
   {
    "n": 58,
    "ar": "ثمانية وخمسون",
    "roman": "Thamaniya wa-khamsun",
    "ne": "अन्ठाउन्न",
-   "en": "Fifty-eight"
+   "en": "Fifty-eight",
+   "cat": "1-100"
   },
   {
    "n": 59,
    "ar": "تسعة وخمسون",
    "roman": "Tis'a wa-khamsun",
    "ne": "उनन्साठी",
-   "en": "Fifty-nine"
+   "en": "Fifty-nine",
+   "cat": "1-100"
   },
   {
    "n": 60,
    "ar": "ستون",
    "roman": "Sittun",
    "ne": "साठी",
-   "en": "Sixty"
+   "en": "Sixty",
+   "cat": "1-100"
   },
   {
    "n": 61,
    "ar": "واحد وستون",
    "roman": "Wahid wa-sittun",
    "ne": "एकसठ्ठी",
-   "en": "Sixty-one"
+   "en": "Sixty-one",
+   "cat": "1-100"
   },
   {
    "n": 62,
    "ar": "اثنان وستون",
    "roman": "Ithnan wa-sittun",
    "ne": "बयसठ्ठी",
-   "en": "Sixty-two"
+   "en": "Sixty-two",
+   "cat": "1-100"
   },
   {
    "n": 63,
    "ar": "ثلاثة وستون",
    "roman": "Thalatha wa-sittun",
    "ne": "त्रिसठ्ठी",
-   "en": "Sixty-three"
+   "en": "Sixty-three",
+   "cat": "1-100"
   },
   {
    "n": 64,
    "ar": "أربعة وستون",
    "roman": "Arba'a wa-sittun",
    "ne": "चौंसठ्ठी",
-   "en": "Sixty-four"
+   "en": "Sixty-four",
+   "cat": "1-100"
   },
   {
    "n": 65,
    "ar": "خمسة وستون",
    "roman": "Khamsa wa-sittun",
    "ne": "पैंसठ्ठी",
-   "en": "Sixty-five"
+   "en": "Sixty-five",
+   "cat": "1-100"
   },
   {
    "n": 66,
    "ar": "ستة وستون",
    "roman": "Sitta wa-sittun",
    "ne": "छयसठ्ठी",
-   "en": "Sixty-six"
+   "en": "Sixty-six",
+   "cat": "1-100"
   },
   {
    "n": 67,
    "ar": "سبعة وستون",
    "roman": "Sab'a wa-sittun",
    "ne": "सतसठ्ठी",
-   "en": "Sixty-seven"
+   "en": "Sixty-seven",
+   "cat": "1-100"
   },
   {
    "n": 68,
    "ar": "ثمانية وستون",
    "roman": "Thamaniya wa-sittun",
    "ne": "अठसठ्ठी",
-   "en": "Sixty-eight"
+   "en": "Sixty-eight",
+   "cat": "1-100"
   },
   {
    "n": 69,
    "ar": "تسعة وستون",
    "roman": "Tis'a wa-sittun",
    "ne": "उनन्सत्तरी",
-   "en": "Sixty-nine"
+   "en": "Sixty-nine",
+   "cat": "1-100"
   },
   {
    "n": 70,
    "ar": "سبعون",
    "roman": "Sab'un",
    "ne": "सत्तरी",
-   "en": "Seventy"
+   "en": "Seventy",
+   "cat": "1-100"
   },
   {
    "n": 71,
    "ar": "واحد وسبعون",
    "roman": "Wahid wa-sab'un",
    "ne": "एकहत्तर",
-   "en": "Seventy-one"
+   "en": "Seventy-one",
+   "cat": "1-100"
   },
   {
    "n": 72,
    "ar": "اثنان وسبعون",
    "roman": "Ithnan wa-sab'un",
    "ne": "बहत्तर",
-   "en": "Seventy-two"
+   "en": "Seventy-two",
+   "cat": "1-100"
   },
   {
    "n": 73,
    "ar": "ثلاثة وسبعون",
    "roman": "Thalatha wa-sab'un",
    "ne": "त्रिहत्तर",
-   "en": "Seventy-three"
+   "en": "Seventy-three",
+   "cat": "1-100"
   },
   {
    "n": 74,
    "ar": "أربعة وسبعون",
    "roman": "Arba'a wa-sab'un",
    "ne": "चौहत्तर",
-   "en": "Seventy-four"
+   "en": "Seventy-four",
+   "cat": "1-100"
   },
   {
    "n": 75,
    "ar": "خمسة وسبعون",
    "roman": "Khamsa wa-sab'un",
    "ne": "पचहत्तर",
-   "en": "Seventy-five"
+   "en": "Seventy-five",
+   "cat": "1-100"
   },
   {
    "n": 76,
    "ar": "ستة وسبعون",
    "roman": "Sitta wa-sab'un",
    "ne": "छयहत्तर",
-   "en": "Seventy-six"
+   "en": "Seventy-six",
+   "cat": "1-100"
   },
   {
    "n": 77,
    "ar": "سبعة وسبعون",
    "roman": "Sab'a wa-sab'un",
    "ne": "सतहत्तर",
-   "en": "Seventy-seven"
+   "en": "Seventy-seven",
+   "cat": "1-100"
   },
   {
    "n": 78,
    "ar": "ثمانية وسبعون",
    "roman": "Thamaniya wa-sab'un",
    "ne": "अठहत्तर",
-   "en": "Seventy-eight"
+   "en": "Seventy-eight",
+   "cat": "1-100"
   },
   {
    "n": 79,
    "ar": "تسعة وسبعون",
    "roman": "Tis'a wa-sab'un",
    "ne": "उनासी",
-   "en": "Seventy-nine"
+   "en": "Seventy-nine",
+   "cat": "1-100"
   },
   {
    "n": 80,
    "ar": "ثمانون",
    "roman": "Thamanun",
    "ne": "असी",
-   "en": "Eighty"
+   "en": "Eighty",
+   "cat": "1-100"
   },
   {
    "n": 81,
    "ar": "واحد وثمانون",
    "roman": "Wahid wa-thamanun",
    "ne": "एकासी",
-   "en": "Eighty-one"
+   "en": "Eighty-one",
+   "cat": "1-100"
   },
   {
    "n": 82,
    "ar": "اثنان وثمانون",
    "roman": "Ithnan wa-thamanun",
    "ne": "बयासी",
-   "en": "Eighty-two"
+   "en": "Eighty-two",
+   "cat": "1-100"
   },
   {
    "n": 83,
    "ar": "ثلاثة وثمانون",
    "roman": "Thalatha wa-thamanun",
    "ne": "त्रियासी",
-   "en": "Eighty-three"
+   "en": "Eighty-three",
+   "cat": "1-100"
   },
   {
    "n": 84,
    "ar": "أربعة وثمانون",
    "roman": "Arba'a wa-thamanun",
    "ne": "चौरासी",
-   "en": "Eighty-four"
+   "en": "Eighty-four",
+   "cat": "1-100"
   },
   {
    "n": 85,
    "ar": "خمسة وثمانون",
    "roman": "Khamsa wa-thamanun",
    "ne": "पचासी",
-   "en": "Eighty-five"
+   "en": "Eighty-five",
+   "cat": "1-100"
   },
   {
    "n": 86,
    "ar": "ستة وثمانون",
    "roman": "Sitta wa-thamanun",
    "ne": "छयासी",
-   "en": "Eighty-six"
+   "en": "Eighty-six",
+   "cat": "1-100"
   },
   {
    "n": 87,
    "ar": "سبعة وثمانون",
    "roman": "Sab'a wa-thamanun",
    "ne": "सतासी",
-   "en": "Eighty-seven"
+   "en": "Eighty-seven",
+   "cat": "1-100"
   },
   {
    "n": 88,
    "ar": "ثمانية وثمانون",
    "roman": "Thamaniya wa-thamanun",
    "ne": "अठासी",
-   "en": "Eighty-eight"
+   "en": "Eighty-eight",
+   "cat": "1-100"
   },
   {
    "n": 89,
    "ar": "تسعة وثمانون",
    "roman": "Tis'a wa-thamanun",
    "ne": "उनान्नब्बे",
-   "en": "Eighty-nine"
+   "en": "Eighty-nine",
+   "cat": "1-100"
   },
   {
    "n": 90,
    "ar": "تسعون",
    "roman": "Tis'un",
    "ne": "नब्बे",
-   "en": "Ninety"
+   "en": "Ninety",
+   "cat": "1-100"
   },
   {
    "n": 91,
    "ar": "واحد وتسعون",
    "roman": "Wahid wa-tis'un",
    "ne": "एकान्नब्बे",
-   "en": "Ninety-one"
+   "en": "Ninety-one",
+   "cat": "1-100"
   },
   {
    "n": 92,
    "ar": "اثنان وتسعون",
    "roman": "Ithnan wa-tis'un",
    "ne": "बयान्नब्बे",
-   "en": "Ninety-two"
+   "en": "Ninety-two",
+   "cat": "1-100"
   },
   {
    "n": 93,
    "ar": "ثلاثة وتسعون",
    "roman": "Thalatha wa-tis'un",
    "ne": "त्रियान्नब्बे",
-   "en": "Ninety-three"
+   "en": "Ninety-three",
+   "cat": "1-100"
   },
   {
    "n": 94,
    "ar": "أربعة وتسعون",
    "roman": "Arba'a wa-tis'un",
    "ne": "चौरान्नब्बे",
-   "en": "Ninety-four"
+   "en": "Ninety-four",
+   "cat": "1-100"
   },
   {
    "n": 95,
    "ar": "خمسة وتسعون",
    "roman": "Khamsa wa-tis'un",
    "ne": "पन्चान्नब्बे",
-   "en": "Ninety-five"
+   "en": "Ninety-five",
+   "cat": "1-100"
   },
   {
    "n": 96,
    "ar": "ستة وتسعون",
    "roman": "Sitta wa-tis'un",
    "ne": "छयान्नब्बे",
-   "en": "Ninety-six"
+   "en": "Ninety-six",
+   "cat": "1-100"
   },
   {
    "n": 97,
    "ar": "سبعة وتسعون",
    "roman": "Sab'a wa-tis'un",
    "ne": "सन्तान्नब्बे",
-   "en": "Ninety-seven"
+   "en": "Ninety-seven",
+   "cat": "1-100"
   },
   {
    "n": 98,
    "ar": "ثمانية وتسعون",
    "roman": "Thamaniya wa-tis'un",
    "ne": "अन्ठान्नब्बे",
-   "en": "Ninety-eight"
+   "en": "Ninety-eight",
+   "cat": "1-100"
   },
   {
    "n": 99,
    "ar": "تسعة وتسعون",
    "roman": "Tis'a wa-tis'un",
    "ne": "उनान्सय",
-   "en": "Ninety-nine"
+   "en": "Ninety-nine",
+   "cat": "1-100"
   },
   {
    "n": 100,
    "ar": "مائة",
    "roman": "Mi'a",
    "ne": "सय",
-   "en": "One hundred"
+   "en": "One hundred",
+   "cat": "1-100"
+  },
+  {
+   "n": 101,
+   "ar": "مائة وواحد",
+   "roman": "Mi'a wa-wahid",
+   "ne": "एक सय एक",
+   "en": "One hundred one",
+   "cat": "101-200"
+  },
+  {
+   "n": 102,
+   "ar": "مائة واثنان",
+   "roman": "Mi'a wa-ithnan",
+   "ne": "एक सय दुई",
+   "en": "One hundred two",
+   "cat": "101-200"
+  },
+  {
+   "n": 103,
+   "ar": "مائة وثلاثة",
+   "roman": "Mi'a wa-thalatha",
+   "ne": "एक सय तीन",
+   "en": "One hundred three",
+   "cat": "101-200"
+  },
+  {
+   "n": 104,
+   "ar": "مائة وأربعة",
+   "roman": "Mi'a wa-arba'a",
+   "ne": "एक सय चार",
+   "en": "One hundred four",
+   "cat": "101-200"
+  },
+  {
+   "n": 105,
+   "ar": "مائة وخمسة",
+   "roman": "Mi'a wa-khamsa",
+   "ne": "एक सय पाँच",
+   "en": "One hundred five",
+   "cat": "101-200"
+  },
+  {
+   "n": 106,
+   "ar": "مائة وستة",
+   "roman": "Mi'a wa-sitta",
+   "ne": "एक सय छ",
+   "en": "One hundred six",
+   "cat": "101-200"
+  },
+  {
+   "n": 107,
+   "ar": "مائة وسبعة",
+   "roman": "Mi'a wa-sab'a",
+   "ne": "एक सय सात",
+   "en": "One hundred seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 108,
+   "ar": "مائة وثمانية",
+   "roman": "Mi'a wa-thamaniya",
+   "ne": "एक सय आठ",
+   "en": "One hundred eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 109,
+   "ar": "مائة وتسعة",
+   "roman": "Mi'a wa-tis'a",
+   "ne": "एक सय नौ",
+   "en": "One hundred nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 110,
+   "ar": "مائة وعشرة",
+   "roman": "Mi'a wa-ashara",
+   "ne": "एक सय दश",
+   "en": "One hundred ten",
+   "cat": "101-200"
+  },
+  {
+   "n": 111,
+   "ar": "مائة وأحد عشر",
+   "roman": "Mi'a wa-ahada ashar",
+   "ne": "एक सय एघार",
+   "en": "One hundred eleven",
+   "cat": "101-200"
+  },
+  {
+   "n": 112,
+   "ar": "مائة واثنا عشر",
+   "roman": "Mi'a wa-ithna ashar",
+   "ne": "एक सय बाह्र",
+   "en": "One hundred twelve",
+   "cat": "101-200"
+  },
+  {
+   "n": 113,
+   "ar": "مائة وثلاثة عشر",
+   "roman": "Mi'a wa-thalathata ashar",
+   "ne": "एक सय तेह्र",
+   "en": "One hundred thirteen",
+   "cat": "101-200"
+  },
+  {
+   "n": 114,
+   "ar": "مائة وأربعة عشر",
+   "roman": "Mi'a wa-arba'ata ashar",
+   "ne": "एक सय चौध",
+   "en": "One hundred fourteen",
+   "cat": "101-200"
+  },
+  {
+   "n": 115,
+   "ar": "مائة وخمسة عشر",
+   "roman": "Mi'a wa-khamsata ashar",
+   "ne": "एक सय पन्ध्र",
+   "en": "One hundred fifteen",
+   "cat": "101-200"
+  },
+  {
+   "n": 116,
+   "ar": "مائة وستة عشر",
+   "roman": "Mi'a wa-sittata ashar",
+   "ne": "एक सय सोह्र",
+   "en": "One hundred sixteen",
+   "cat": "101-200"
+  },
+  {
+   "n": 117,
+   "ar": "مائة وسبعة عشر",
+   "roman": "Mi'a wa-sab'ata ashar",
+   "ne": "एक सय सत्र",
+   "en": "One hundred seventeen",
+   "cat": "101-200"
+  },
+  {
+   "n": 118,
+   "ar": "مائة وثمانية عشر",
+   "roman": "Mi'a wa-thamaniyata ashar",
+   "ne": "एक सय अठार",
+   "en": "One hundred eighteen",
+   "cat": "101-200"
+  },
+  {
+   "n": 119,
+   "ar": "مائة وتسعة عشر",
+   "roman": "Mi'a wa-tis'ata ashar",
+   "ne": "एक सय उन्नाइस",
+   "en": "One hundred nineteen",
+   "cat": "101-200"
+  },
+  {
+   "n": 120,
+   "ar": "مائة وعشرون",
+   "roman": "Mi'a wa-ishrun",
+   "ne": "एक सय बीस",
+   "en": "One hundred twenty",
+   "cat": "101-200"
+  },
+  {
+   "n": 121,
+   "ar": "مائة وواحد وعشرون",
+   "roman": "Mi'a wa-wahid wa-ishrun",
+   "ne": "एक सय एक्काइस",
+   "en": "One hundred twenty-one",
+   "cat": "101-200"
+  },
+  {
+   "n": 122,
+   "ar": "مائة واثنان وعشرون",
+   "roman": "Mi'a wa-ithnan wa-ishrun",
+   "ne": "एक सय बाइस",
+   "en": "One hundred twenty-two",
+   "cat": "101-200"
+  },
+  {
+   "n": 123,
+   "ar": "مائة وثلاثة وعشرون",
+   "roman": "Mi'a wa-thalatha wa-ishrun",
+   "ne": "एक सय तेइस",
+   "en": "One hundred twenty-three",
+   "cat": "101-200"
+  },
+  {
+   "n": 124,
+   "ar": "مائة وأربعة وعشرون",
+   "roman": "Mi'a wa-arba'a wa-ishrun",
+   "ne": "एक सय चौबीस",
+   "en": "One hundred twenty-four",
+   "cat": "101-200"
+  },
+  {
+   "n": 125,
+   "ar": "مائة وخمسة وعشرون",
+   "roman": "Mi'a wa-khamsa wa-ishrun",
+   "ne": "एक सय पच्चीस",
+   "en": "One hundred twenty-five",
+   "cat": "101-200"
+  },
+  {
+   "n": 126,
+   "ar": "مائة وستة وعشرون",
+   "roman": "Mi'a wa-sitta wa-ishrun",
+   "ne": "एक सय छब्बीस",
+   "en": "One hundred twenty-six",
+   "cat": "101-200"
+  },
+  {
+   "n": 127,
+   "ar": "مائة وسبعة وعشرون",
+   "roman": "Mi'a wa-sab'a wa-ishrun",
+   "ne": "एक सय सत्ताइस",
+   "en": "One hundred twenty-seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 128,
+   "ar": "مائة وثمانية وعشرون",
+   "roman": "Mi'a wa-thamaniya wa-ishrun",
+   "ne": "एक सय अट्ठाइस",
+   "en": "One hundred twenty-eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 129,
+   "ar": "مائة وتسعة وعشرون",
+   "roman": "Mi'a wa-tis'a wa-ishrun",
+   "ne": "एक सय उनन्तीस",
+   "en": "One hundred twenty-nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 130,
+   "ar": "مائة وثلاثون",
+   "roman": "Mi'a wa-thalathun",
+   "ne": "एक सय तीस",
+   "en": "One hundred thirty",
+   "cat": "101-200"
+  },
+  {
+   "n": 131,
+   "ar": "مائة وواحد وثلاثون",
+   "roman": "Mi'a wa-wahid wa-thalathun",
+   "ne": "एक सय एकतीस",
+   "en": "One hundred thirty-one",
+   "cat": "101-200"
+  },
+  {
+   "n": 132,
+   "ar": "مائة واثنان وثلاثون",
+   "roman": "Mi'a wa-ithnan wa-thalathun",
+   "ne": "एक सय बत्तीस",
+   "en": "One hundred thirty-two",
+   "cat": "101-200"
+  },
+  {
+   "n": 133,
+   "ar": "مائة وثلاثة وثلاثون",
+   "roman": "Mi'a wa-thalatha wa-thalathun",
+   "ne": "एक सय तेत्तीस",
+   "en": "One hundred thirty-three",
+   "cat": "101-200"
+  },
+  {
+   "n": 134,
+   "ar": "مائة وأربعة وثلاثون",
+   "roman": "Mi'a wa-arba'a wa-thalathun",
+   "ne": "एक सय चौतीस",
+   "en": "One hundred thirty-four",
+   "cat": "101-200"
+  },
+  {
+   "n": 135,
+   "ar": "مائة وخمسة وثلاثون",
+   "roman": "Mi'a wa-khamsa wa-thalathun",
+   "ne": "एक सय पैँतीस",
+   "en": "One hundred thirty-five",
+   "cat": "101-200"
+  },
+  {
+   "n": 136,
+   "ar": "مائة وستة وثلاثون",
+   "roman": "Mi'a wa-sitta wa-thalathun",
+   "ne": "एक सय छत्तीस",
+   "en": "One hundred thirty-six",
+   "cat": "101-200"
+  },
+  {
+   "n": 137,
+   "ar": "مائة وسبعة وثلاثون",
+   "roman": "Mi'a wa-sab'a wa-thalathun",
+   "ne": "एक सय सैँतीस",
+   "en": "One hundred thirty-seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 138,
+   "ar": "مائة وثمانية وثلاثون",
+   "roman": "Mi'a wa-thamaniya wa-thalathun",
+   "ne": "एक सय अठतीस",
+   "en": "One hundred thirty-eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 139,
+   "ar": "مائة وتسعة وثلاثون",
+   "roman": "Mi'a wa-tis'a wa-thalathun",
+   "ne": "एक सय उनन्चालीस",
+   "en": "One hundred thirty-nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 140,
+   "ar": "مائة وأربعون",
+   "roman": "Mi'a wa-arba'un",
+   "ne": "एक सय चालीस",
+   "en": "One hundred forty",
+   "cat": "101-200"
+  },
+  {
+   "n": 141,
+   "ar": "مائة وواحد وأربعون",
+   "roman": "Mi'a wa-wahid wa-arba'un",
+   "ne": "एक सय एकचालीस",
+   "en": "One hundred forty-one",
+   "cat": "101-200"
+  },
+  {
+   "n": 142,
+   "ar": "مائة واثنان وأربعون",
+   "roman": "Mi'a wa-ithnan wa-arba'un",
+   "ne": "एक सय बयालीस",
+   "en": "One hundred forty-two",
+   "cat": "101-200"
+  },
+  {
+   "n": 143,
+   "ar": "مائة وثلاثة وأربعون",
+   "roman": "Mi'a wa-thalatha wa-arba'un",
+   "ne": "एक सय त्रिचालीस",
+   "en": "One hundred forty-three",
+   "cat": "101-200"
+  },
+  {
+   "n": 144,
+   "ar": "مائة وأربعة وأربعون",
+   "roman": "Mi'a wa-arba'a wa-arba'un",
+   "ne": "एक सय चवालीस",
+   "en": "One hundred forty-four",
+   "cat": "101-200"
+  },
+  {
+   "n": 145,
+   "ar": "مائة وخمسة وأربعون",
+   "roman": "Mi'a wa-khamsa wa-arba'un",
+   "ne": "एक सय पैँतालीस",
+   "en": "One hundred forty-five",
+   "cat": "101-200"
+  },
+  {
+   "n": 146,
+   "ar": "مائة وستة وأربعون",
+   "roman": "Mi'a wa-sitta wa-arba'un",
+   "ne": "एक सय छयालीस",
+   "en": "One hundred forty-six",
+   "cat": "101-200"
+  },
+  {
+   "n": 147,
+   "ar": "مائة وسبعة وأربعون",
+   "roman": "Mi'a wa-sab'a wa-arba'un",
+   "ne": "एक सय सच्चालीस",
+   "en": "One hundred forty-seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 148,
+   "ar": "مائة وثمانية وأربعون",
+   "roman": "Mi'a wa-thamaniya wa-arba'un",
+   "ne": "एक सय अठचालीस",
+   "en": "One hundred forty-eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 149,
+   "ar": "مائة وتسعة وأربعون",
+   "roman": "Mi'a wa-tis'a wa-arba'un",
+   "ne": "एक सय उनन्चास",
+   "en": "One hundred forty-nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 150,
+   "ar": "مائة وخمسون",
+   "roman": "Mi'a wa-khamsun",
+   "ne": "एक सय पचास",
+   "en": "One hundred fifty",
+   "cat": "101-200"
+  },
+  {
+   "n": 151,
+   "ar": "مائة وواحد وخمسون",
+   "roman": "Mi'a wa-wahid wa-khamsun",
+   "ne": "एक सय एकाउन्न",
+   "en": "One hundred fifty-one",
+   "cat": "101-200"
+  },
+  {
+   "n": 152,
+   "ar": "مائة واثنان وخمسون",
+   "roman": "Mi'a wa-ithnan wa-khamsun",
+   "ne": "एक सय बाउन्न",
+   "en": "One hundred fifty-two",
+   "cat": "101-200"
+  },
+  {
+   "n": 153,
+   "ar": "مائة وثلاثة وخمسون",
+   "roman": "Mi'a wa-thalatha wa-khamsun",
+   "ne": "एक सय त्रिपन्न",
+   "en": "One hundred fifty-three",
+   "cat": "101-200"
+  },
+  {
+   "n": 154,
+   "ar": "مائة وأربعة وخمسون",
+   "roman": "Mi'a wa-arba'a wa-khamsun",
+   "ne": "एक सय चवन्न",
+   "en": "One hundred fifty-four",
+   "cat": "101-200"
+  },
+  {
+   "n": 155,
+   "ar": "مائة وخمسة وخمسون",
+   "roman": "Mi'a wa-khamsa wa-khamsun",
+   "ne": "एक सय पचपन्न",
+   "en": "One hundred fifty-five",
+   "cat": "101-200"
+  },
+  {
+   "n": 156,
+   "ar": "مائة وستة وخمسون",
+   "roman": "Mi'a wa-sitta wa-khamsun",
+   "ne": "एक सय छपन्न",
+   "en": "One hundred fifty-six",
+   "cat": "101-200"
+  },
+  {
+   "n": 157,
+   "ar": "مائة وسبعة وخمسون",
+   "roman": "Mi'a wa-sab'a wa-khamsun",
+   "ne": "एक सय सन्ताउन्न",
+   "en": "One hundred fifty-seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 158,
+   "ar": "مائة وثمانية وخمسون",
+   "roman": "Mi'a wa-thamaniya wa-khamsun",
+   "ne": "एक सय अन्ठाउन्न",
+   "en": "One hundred fifty-eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 159,
+   "ar": "مائة وتسعة وخمسون",
+   "roman": "Mi'a wa-tis'a wa-khamsun",
+   "ne": "एक सय उनन्साठी",
+   "en": "One hundred fifty-nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 160,
+   "ar": "مائة وستون",
+   "roman": "Mi'a wa-sittun",
+   "ne": "एक सय साठी",
+   "en": "One hundred sixty",
+   "cat": "101-200"
+  },
+  {
+   "n": 161,
+   "ar": "مائة وواحد وستون",
+   "roman": "Mi'a wa-wahid wa-sittun",
+   "ne": "एक सय एकसठ्ठी",
+   "en": "One hundred sixty-one",
+   "cat": "101-200"
+  },
+  {
+   "n": 162,
+   "ar": "مائة واثنان وستون",
+   "roman": "Mi'a wa-ithnan wa-sittun",
+   "ne": "एक सय बयसठ्ठी",
+   "en": "One hundred sixty-two",
+   "cat": "101-200"
+  },
+  {
+   "n": 163,
+   "ar": "مائة وثلاثة وستون",
+   "roman": "Mi'a wa-thalatha wa-sittun",
+   "ne": "एक सय त्रिसठ्ठी",
+   "en": "One hundred sixty-three",
+   "cat": "101-200"
+  },
+  {
+   "n": 164,
+   "ar": "مائة وأربعة وستون",
+   "roman": "Mi'a wa-arba'a wa-sittun",
+   "ne": "एक सय चौंसठ्ठी",
+   "en": "One hundred sixty-four",
+   "cat": "101-200"
+  },
+  {
+   "n": 165,
+   "ar": "مائة وخمسة وستون",
+   "roman": "Mi'a wa-khamsa wa-sittun",
+   "ne": "एक सय पैंसठ्ठी",
+   "en": "One hundred sixty-five",
+   "cat": "101-200"
+  },
+  {
+   "n": 166,
+   "ar": "مائة وستة وستون",
+   "roman": "Mi'a wa-sitta wa-sittun",
+   "ne": "एक सय छयसठ्ठी",
+   "en": "One hundred sixty-six",
+   "cat": "101-200"
+  },
+  {
+   "n": 167,
+   "ar": "مائة وسبعة وستون",
+   "roman": "Mi'a wa-sab'a wa-sittun",
+   "ne": "एक सय सतसठ्ठी",
+   "en": "One hundred sixty-seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 168,
+   "ar": "مائة وثمانية وستون",
+   "roman": "Mi'a wa-thamaniya wa-sittun",
+   "ne": "एक सय अठसठ्ठी",
+   "en": "One hundred sixty-eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 169,
+   "ar": "مائة وتسعة وستون",
+   "roman": "Mi'a wa-tis'a wa-sittun",
+   "ne": "एक सय उनन्सत्तरी",
+   "en": "One hundred sixty-nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 170,
+   "ar": "مائة وسبعون",
+   "roman": "Mi'a wa-sab'un",
+   "ne": "एक सय सत्तरी",
+   "en": "One hundred seventy",
+   "cat": "101-200"
+  },
+  {
+   "n": 171,
+   "ar": "مائة وواحد وسبعون",
+   "roman": "Mi'a wa-wahid wa-sab'un",
+   "ne": "एक सय एकहत्तर",
+   "en": "One hundred seventy-one",
+   "cat": "101-200"
+  },
+  {
+   "n": 172,
+   "ar": "مائة واثنان وسبعون",
+   "roman": "Mi'a wa-ithnan wa-sab'un",
+   "ne": "एक सय बहत्तर",
+   "en": "One hundred seventy-two",
+   "cat": "101-200"
+  },
+  {
+   "n": 173,
+   "ar": "مائة وثلاثة وسبعون",
+   "roman": "Mi'a wa-thalatha wa-sab'un",
+   "ne": "एक सय त्रिहत्तर",
+   "en": "One hundred seventy-three",
+   "cat": "101-200"
+  },
+  {
+   "n": 174,
+   "ar": "مائة وأربعة وسبعون",
+   "roman": "Mi'a wa-arba'a wa-sab'un",
+   "ne": "एक सय चौहत्तर",
+   "en": "One hundred seventy-four",
+   "cat": "101-200"
+  },
+  {
+   "n": 175,
+   "ar": "مائة وخمسة وسبعون",
+   "roman": "Mi'a wa-khamsa wa-sab'un",
+   "ne": "एक सय पचहत्तर",
+   "en": "One hundred seventy-five",
+   "cat": "101-200"
+  },
+  {
+   "n": 176,
+   "ar": "مائة وستة وسبعون",
+   "roman": "Mi'a wa-sitta wa-sab'un",
+   "ne": "एक सय छयहत्तर",
+   "en": "One hundred seventy-six",
+   "cat": "101-200"
+  },
+  {
+   "n": 177,
+   "ar": "مائة وسبعة وسبعون",
+   "roman": "Mi'a wa-sab'a wa-sab'un",
+   "ne": "एक सय सतहत्तर",
+   "en": "One hundred seventy-seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 178,
+   "ar": "مائة وثمانية وسبعون",
+   "roman": "Mi'a wa-thamaniya wa-sab'un",
+   "ne": "एक सय अठहत्तर",
+   "en": "One hundred seventy-eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 179,
+   "ar": "مائة وتسعة وسبعون",
+   "roman": "Mi'a wa-tis'a wa-sab'un",
+   "ne": "एक सय उनासी",
+   "en": "One hundred seventy-nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 180,
+   "ar": "مائة وثمانون",
+   "roman": "Mi'a wa-thamanun",
+   "ne": "एक सय असी",
+   "en": "One hundred eighty",
+   "cat": "101-200"
+  },
+  {
+   "n": 181,
+   "ar": "مائة وواحد وثمانون",
+   "roman": "Mi'a wa-wahid wa-thamanun",
+   "ne": "एक सय एकासी",
+   "en": "One hundred eighty-one",
+   "cat": "101-200"
+  },
+  {
+   "n": 182,
+   "ar": "مائة واثنان وثمانون",
+   "roman": "Mi'a wa-ithnan wa-thamanun",
+   "ne": "एक सय बयासी",
+   "en": "One hundred eighty-two",
+   "cat": "101-200"
+  },
+  {
+   "n": 183,
+   "ar": "مائة وثلاثة وثمانون",
+   "roman": "Mi'a wa-thalatha wa-thamanun",
+   "ne": "एक सय त्रियासी",
+   "en": "One hundred eighty-three",
+   "cat": "101-200"
+  },
+  {
+   "n": 184,
+   "ar": "مائة وأربعة وثمانون",
+   "roman": "Mi'a wa-arba'a wa-thamanun",
+   "ne": "एक सय चौरासी",
+   "en": "One hundred eighty-four",
+   "cat": "101-200"
+  },
+  {
+   "n": 185,
+   "ar": "مائة وخمسة وثمانون",
+   "roman": "Mi'a wa-khamsa wa-thamanun",
+   "ne": "एक सय पचासी",
+   "en": "One hundred eighty-five",
+   "cat": "101-200"
+  },
+  {
+   "n": 186,
+   "ar": "مائة وستة وثمانون",
+   "roman": "Mi'a wa-sitta wa-thamanun",
+   "ne": "एक सय छयासी",
+   "en": "One hundred eighty-six",
+   "cat": "101-200"
+  },
+  {
+   "n": 187,
+   "ar": "مائة وسبعة وثمانون",
+   "roman": "Mi'a wa-sab'a wa-thamanun",
+   "ne": "एक सय सतासी",
+   "en": "One hundred eighty-seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 188,
+   "ar": "مائة وثمانية وثمانون",
+   "roman": "Mi'a wa-thamaniya wa-thamanun",
+   "ne": "एक सय अठासी",
+   "en": "One hundred eighty-eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 189,
+   "ar": "مائة وتسعة وثمانون",
+   "roman": "Mi'a wa-tis'a wa-thamanun",
+   "ne": "एक सय उनान्नब्बे",
+   "en": "One hundred eighty-nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 190,
+   "ar": "مائة وتسعون",
+   "roman": "Mi'a wa-tis'un",
+   "ne": "एक सय नब्बे",
+   "en": "One hundred ninety",
+   "cat": "101-200"
+  },
+  {
+   "n": 191,
+   "ar": "مائة وواحد وتسعون",
+   "roman": "Mi'a wa-wahid wa-tis'un",
+   "ne": "एक सय एकान्नब्बे",
+   "en": "One hundred ninety-one",
+   "cat": "101-200"
+  },
+  {
+   "n": 192,
+   "ar": "مائة واثنان وتسعون",
+   "roman": "Mi'a wa-ithnan wa-tis'un",
+   "ne": "एक सय बयान्नब्बे",
+   "en": "One hundred ninety-two",
+   "cat": "101-200"
+  },
+  {
+   "n": 193,
+   "ar": "مائة وثلاثة وتسعون",
+   "roman": "Mi'a wa-thalatha wa-tis'un",
+   "ne": "एक सय त्रियान्नब्बे",
+   "en": "One hundred ninety-three",
+   "cat": "101-200"
+  },
+  {
+   "n": 194,
+   "ar": "مائة وأربعة وتسعون",
+   "roman": "Mi'a wa-arba'a wa-tis'un",
+   "ne": "एक सय चौरान्नब्बे",
+   "en": "One hundred ninety-four",
+   "cat": "101-200"
+  },
+  {
+   "n": 195,
+   "ar": "مائة وخمسة وتسعون",
+   "roman": "Mi'a wa-khamsa wa-tis'un",
+   "ne": "एक सय पन्चान्नब्बे",
+   "en": "One hundred ninety-five",
+   "cat": "101-200"
+  },
+  {
+   "n": 196,
+   "ar": "مائة وستة وتسعون",
+   "roman": "Mi'a wa-sitta wa-tis'un",
+   "ne": "एक सय छयान्नब्बे",
+   "en": "One hundred ninety-six",
+   "cat": "101-200"
+  },
+  {
+   "n": 197,
+   "ar": "مائة وسبعة وتسعون",
+   "roman": "Mi'a wa-sab'a wa-tis'un",
+   "ne": "एक सय सन्तान्नब्बे",
+   "en": "One hundred ninety-seven",
+   "cat": "101-200"
+  },
+  {
+   "n": 198,
+   "ar": "مائة وثمانية وتسعون",
+   "roman": "Mi'a wa-thamaniya wa-tis'un",
+   "ne": "एक सय अन्ठान्नब्बे",
+   "en": "One hundred ninety-eight",
+   "cat": "101-200"
+  },
+  {
+   "n": 199,
+   "ar": "مائة وتسعة وتسعون",
+   "roman": "Mi'a wa-tis'a wa-tis'un",
+   "ne": "एक सय उनान्सय",
+   "en": "One hundred ninety-nine",
+   "cat": "101-200"
+  },
+  {
+   "n": 200,
+   "ar": "مائتان",
+   "roman": "Mi'atan",
+   "ne": "दुई सय",
+   "en": "Two hundred",
+   "cat": "101-200"
+  },
+  {
+   "n": 201,
+   "ar": "مائتان وواحد",
+   "roman": "Mi'atan wa-wahid",
+   "ne": "दुई सय एक",
+   "en": "Two hundred one",
+   "cat": "201-300"
+  },
+  {
+   "n": 202,
+   "ar": "مائتان واثنان",
+   "roman": "Mi'atan wa-ithnan",
+   "ne": "दुई सय दुई",
+   "en": "Two hundred two",
+   "cat": "201-300"
+  },
+  {
+   "n": 203,
+   "ar": "مائتان وثلاثة",
+   "roman": "Mi'atan wa-thalatha",
+   "ne": "दुई सय तीन",
+   "en": "Two hundred three",
+   "cat": "201-300"
+  },
+  {
+   "n": 204,
+   "ar": "مائتان وأربعة",
+   "roman": "Mi'atan wa-arba'a",
+   "ne": "दुई सय चार",
+   "en": "Two hundred four",
+   "cat": "201-300"
+  },
+  {
+   "n": 205,
+   "ar": "مائتان وخمسة",
+   "roman": "Mi'atan wa-khamsa",
+   "ne": "दुई सय पाँच",
+   "en": "Two hundred five",
+   "cat": "201-300"
+  },
+  {
+   "n": 206,
+   "ar": "مائتان وستة",
+   "roman": "Mi'atan wa-sitta",
+   "ne": "दुई सय छ",
+   "en": "Two hundred six",
+   "cat": "201-300"
+  },
+  {
+   "n": 207,
+   "ar": "مائتان وسبعة",
+   "roman": "Mi'atan wa-sab'a",
+   "ne": "दुई सय सात",
+   "en": "Two hundred seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 208,
+   "ar": "مائتان وثمانية",
+   "roman": "Mi'atan wa-thamaniya",
+   "ne": "दुई सय आठ",
+   "en": "Two hundred eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 209,
+   "ar": "مائتان وتسعة",
+   "roman": "Mi'atan wa-tis'a",
+   "ne": "दुई सय नौ",
+   "en": "Two hundred nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 210,
+   "ar": "مائتان وعشرة",
+   "roman": "Mi'atan wa-ashara",
+   "ne": "दुई सय दश",
+   "en": "Two hundred ten",
+   "cat": "201-300"
+  },
+  {
+   "n": 211,
+   "ar": "مائتان وأحد عشر",
+   "roman": "Mi'atan wa-ahada ashar",
+   "ne": "दुई सय एघार",
+   "en": "Two hundred eleven",
+   "cat": "201-300"
+  },
+  {
+   "n": 212,
+   "ar": "مائتان واثنا عشر",
+   "roman": "Mi'atan wa-ithna ashar",
+   "ne": "दुई सय बाह्र",
+   "en": "Two hundred twelve",
+   "cat": "201-300"
+  },
+  {
+   "n": 213,
+   "ar": "مائتان وثلاثة عشر",
+   "roman": "Mi'atan wa-thalathata ashar",
+   "ne": "दुई सय तेह्र",
+   "en": "Two hundred thirteen",
+   "cat": "201-300"
+  },
+  {
+   "n": 214,
+   "ar": "مائتان وأربعة عشر",
+   "roman": "Mi'atan wa-arba'ata ashar",
+   "ne": "दुई सय चौध",
+   "en": "Two hundred fourteen",
+   "cat": "201-300"
+  },
+  {
+   "n": 215,
+   "ar": "مائتان وخمسة عشر",
+   "roman": "Mi'atan wa-khamsata ashar",
+   "ne": "दुई सय पन्ध्र",
+   "en": "Two hundred fifteen",
+   "cat": "201-300"
+  },
+  {
+   "n": 216,
+   "ar": "مائتان وستة عشر",
+   "roman": "Mi'atan wa-sittata ashar",
+   "ne": "दुई सय सोह्र",
+   "en": "Two hundred sixteen",
+   "cat": "201-300"
+  },
+  {
+   "n": 217,
+   "ar": "مائتان وسبعة عشر",
+   "roman": "Mi'atan wa-sab'ata ashar",
+   "ne": "दुई सय सत्र",
+   "en": "Two hundred seventeen",
+   "cat": "201-300"
+  },
+  {
+   "n": 218,
+   "ar": "مائتان وثمانية عشر",
+   "roman": "Mi'atan wa-thamaniyata ashar",
+   "ne": "दुई सय अठार",
+   "en": "Two hundred eighteen",
+   "cat": "201-300"
+  },
+  {
+   "n": 219,
+   "ar": "مائتان وتسعة عشر",
+   "roman": "Mi'atan wa-tis'ata ashar",
+   "ne": "दुई सय उन्नाइस",
+   "en": "Two hundred nineteen",
+   "cat": "201-300"
+  },
+  {
+   "n": 220,
+   "ar": "مائتان وعشرون",
+   "roman": "Mi'atan wa-ishrun",
+   "ne": "दुई सय बीस",
+   "en": "Two hundred twenty",
+   "cat": "201-300"
+  },
+  {
+   "n": 221,
+   "ar": "مائتان وواحد وعشرون",
+   "roman": "Mi'atan wa-wahid wa-ishrun",
+   "ne": "दुई सय एक्काइस",
+   "en": "Two hundred twenty-one",
+   "cat": "201-300"
+  },
+  {
+   "n": 222,
+   "ar": "مائتان واثنان وعشرون",
+   "roman": "Mi'atan wa-ithnan wa-ishrun",
+   "ne": "दुई सय बाइस",
+   "en": "Two hundred twenty-two",
+   "cat": "201-300"
+  },
+  {
+   "n": 223,
+   "ar": "مائتان وثلاثة وعشرون",
+   "roman": "Mi'atan wa-thalatha wa-ishrun",
+   "ne": "दुई सय तेइस",
+   "en": "Two hundred twenty-three",
+   "cat": "201-300"
+  },
+  {
+   "n": 224,
+   "ar": "مائتان وأربعة وعشرون",
+   "roman": "Mi'atan wa-arba'a wa-ishrun",
+   "ne": "दुई सय चौबीस",
+   "en": "Two hundred twenty-four",
+   "cat": "201-300"
+  },
+  {
+   "n": 225,
+   "ar": "مائتان وخمسة وعشرون",
+   "roman": "Mi'atan wa-khamsa wa-ishrun",
+   "ne": "दुई सय पच्चीस",
+   "en": "Two hundred twenty-five",
+   "cat": "201-300"
+  },
+  {
+   "n": 226,
+   "ar": "مائتان وستة وعشرون",
+   "roman": "Mi'atan wa-sitta wa-ishrun",
+   "ne": "दुई सय छब्बीस",
+   "en": "Two hundred twenty-six",
+   "cat": "201-300"
+  },
+  {
+   "n": 227,
+   "ar": "مائتان وسبعة وعشرون",
+   "roman": "Mi'atan wa-sab'a wa-ishrun",
+   "ne": "दुई सय सत्ताइस",
+   "en": "Two hundred twenty-seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 228,
+   "ar": "مائتان وثمانية وعشرون",
+   "roman": "Mi'atan wa-thamaniya wa-ishrun",
+   "ne": "दुई सय अट्ठाइस",
+   "en": "Two hundred twenty-eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 229,
+   "ar": "مائتان وتسعة وعشرون",
+   "roman": "Mi'atan wa-tis'a wa-ishrun",
+   "ne": "दुई सय उनन्तीस",
+   "en": "Two hundred twenty-nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 230,
+   "ar": "مائتان وثلاثون",
+   "roman": "Mi'atan wa-thalathun",
+   "ne": "दुई सय तीस",
+   "en": "Two hundred thirty",
+   "cat": "201-300"
+  },
+  {
+   "n": 231,
+   "ar": "مائتان وواحد وثلاثون",
+   "roman": "Mi'atan wa-wahid wa-thalathun",
+   "ne": "दुई सय एकतीस",
+   "en": "Two hundred thirty-one",
+   "cat": "201-300"
+  },
+  {
+   "n": 232,
+   "ar": "مائتان واثنان وثلاثون",
+   "roman": "Mi'atan wa-ithnan wa-thalathun",
+   "ne": "दुई सय बत्तीस",
+   "en": "Two hundred thirty-two",
+   "cat": "201-300"
+  },
+  {
+   "n": 233,
+   "ar": "مائتان وثلاثة وثلاثون",
+   "roman": "Mi'atan wa-thalatha wa-thalathun",
+   "ne": "दुई सय तेत्तीस",
+   "en": "Two hundred thirty-three",
+   "cat": "201-300"
+  },
+  {
+   "n": 234,
+   "ar": "مائتان وأربعة وثلاثون",
+   "roman": "Mi'atan wa-arba'a wa-thalathun",
+   "ne": "दुई सय चौतीस",
+   "en": "Two hundred thirty-four",
+   "cat": "201-300"
+  },
+  {
+   "n": 235,
+   "ar": "مائتان وخمسة وثلاثون",
+   "roman": "Mi'atan wa-khamsa wa-thalathun",
+   "ne": "दुई सय पैँतीस",
+   "en": "Two hundred thirty-five",
+   "cat": "201-300"
+  },
+  {
+   "n": 236,
+   "ar": "مائتان وستة وثلاثون",
+   "roman": "Mi'atan wa-sitta wa-thalathun",
+   "ne": "दुई सय छत्तीस",
+   "en": "Two hundred thirty-six",
+   "cat": "201-300"
+  },
+  {
+   "n": 237,
+   "ar": "مائتان وسبعة وثلاثون",
+   "roman": "Mi'atan wa-sab'a wa-thalathun",
+   "ne": "दुई सय सैँतीस",
+   "en": "Two hundred thirty-seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 238,
+   "ar": "مائتان وثمانية وثلاثون",
+   "roman": "Mi'atan wa-thamaniya wa-thalathun",
+   "ne": "दुई सय अठतीस",
+   "en": "Two hundred thirty-eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 239,
+   "ar": "مائتان وتسعة وثلاثون",
+   "roman": "Mi'atan wa-tis'a wa-thalathun",
+   "ne": "दुई सय उनन्चालीस",
+   "en": "Two hundred thirty-nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 240,
+   "ar": "مائتان وأربعون",
+   "roman": "Mi'atan wa-arba'un",
+   "ne": "दुई सय चालीस",
+   "en": "Two hundred forty",
+   "cat": "201-300"
+  },
+  {
+   "n": 241,
+   "ar": "مائتان وواحد وأربعون",
+   "roman": "Mi'atan wa-wahid wa-arba'un",
+   "ne": "दुई सय एकचालीस",
+   "en": "Two hundred forty-one",
+   "cat": "201-300"
+  },
+  {
+   "n": 242,
+   "ar": "مائتان واثنان وأربعون",
+   "roman": "Mi'atan wa-ithnan wa-arba'un",
+   "ne": "दुई सय बयालीस",
+   "en": "Two hundred forty-two",
+   "cat": "201-300"
+  },
+  {
+   "n": 243,
+   "ar": "مائتان وثلاثة وأربعون",
+   "roman": "Mi'atan wa-thalatha wa-arba'un",
+   "ne": "दुई सय त्रिचालीस",
+   "en": "Two hundred forty-three",
+   "cat": "201-300"
+  },
+  {
+   "n": 244,
+   "ar": "مائتان وأربعة وأربعون",
+   "roman": "Mi'atan wa-arba'a wa-arba'un",
+   "ne": "दुई सय चवालीस",
+   "en": "Two hundred forty-four",
+   "cat": "201-300"
+  },
+  {
+   "n": 245,
+   "ar": "مائتان وخمسة وأربعون",
+   "roman": "Mi'atan wa-khamsa wa-arba'un",
+   "ne": "दुई सय पैँतालीस",
+   "en": "Two hundred forty-five",
+   "cat": "201-300"
+  },
+  {
+   "n": 246,
+   "ar": "مائتان وستة وأربعون",
+   "roman": "Mi'atan wa-sitta wa-arba'un",
+   "ne": "दुई सय छयालीस",
+   "en": "Two hundred forty-six",
+   "cat": "201-300"
+  },
+  {
+   "n": 247,
+   "ar": "مائتان وسبعة وأربعون",
+   "roman": "Mi'atan wa-sab'a wa-arba'un",
+   "ne": "दुई सय सच्चालीस",
+   "en": "Two hundred forty-seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 248,
+   "ar": "مائتان وثمانية وأربعون",
+   "roman": "Mi'atan wa-thamaniya wa-arba'un",
+   "ne": "दुई सय अठचालीस",
+   "en": "Two hundred forty-eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 249,
+   "ar": "مائتان وتسعة وأربعون",
+   "roman": "Mi'atan wa-tis'a wa-arba'un",
+   "ne": "दुई सय उनन्चास",
+   "en": "Two hundred forty-nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 250,
+   "ar": "مائتان وخمسون",
+   "roman": "Mi'atan wa-khamsun",
+   "ne": "दुई सय पचास",
+   "en": "Two hundred fifty",
+   "cat": "201-300"
+  },
+  {
+   "n": 251,
+   "ar": "مائتان وواحد وخمسون",
+   "roman": "Mi'atan wa-wahid wa-khamsun",
+   "ne": "दुई सय एकाउन्न",
+   "en": "Two hundred fifty-one",
+   "cat": "201-300"
+  },
+  {
+   "n": 252,
+   "ar": "مائتان واثنان وخمسون",
+   "roman": "Mi'atan wa-ithnan wa-khamsun",
+   "ne": "दुई सय बाउन्न",
+   "en": "Two hundred fifty-two",
+   "cat": "201-300"
+  },
+  {
+   "n": 253,
+   "ar": "مائتان وثلاثة وخمسون",
+   "roman": "Mi'atan wa-thalatha wa-khamsun",
+   "ne": "दुई सय त्रिपन्न",
+   "en": "Two hundred fifty-three",
+   "cat": "201-300"
+  },
+  {
+   "n": 254,
+   "ar": "مائتان وأربعة وخمسون",
+   "roman": "Mi'atan wa-arba'a wa-khamsun",
+   "ne": "दुई सय चवन्न",
+   "en": "Two hundred fifty-four",
+   "cat": "201-300"
+  },
+  {
+   "n": 255,
+   "ar": "مائتان وخمسة وخمسون",
+   "roman": "Mi'atan wa-khamsa wa-khamsun",
+   "ne": "दुई सय पचपन्न",
+   "en": "Two hundred fifty-five",
+   "cat": "201-300"
+  },
+  {
+   "n": 256,
+   "ar": "مائتان وستة وخمسون",
+   "roman": "Mi'atan wa-sitta wa-khamsun",
+   "ne": "दुई सय छपन्न",
+   "en": "Two hundred fifty-six",
+   "cat": "201-300"
+  },
+  {
+   "n": 257,
+   "ar": "مائتان وسبعة وخمسون",
+   "roman": "Mi'atan wa-sab'a wa-khamsun",
+   "ne": "दुई सय सन्ताउन्न",
+   "en": "Two hundred fifty-seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 258,
+   "ar": "مائتان وثمانية وخمسون",
+   "roman": "Mi'atan wa-thamaniya wa-khamsun",
+   "ne": "दुई सय अन्ठाउन्न",
+   "en": "Two hundred fifty-eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 259,
+   "ar": "مائتان وتسعة وخمسون",
+   "roman": "Mi'atan wa-tis'a wa-khamsun",
+   "ne": "दुई सय उनन्साठी",
+   "en": "Two hundred fifty-nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 260,
+   "ar": "مائتان وستون",
+   "roman": "Mi'atan wa-sittun",
+   "ne": "दुई सय साठी",
+   "en": "Two hundred sixty",
+   "cat": "201-300"
+  },
+  {
+   "n": 261,
+   "ar": "مائتان وواحد وستون",
+   "roman": "Mi'atan wa-wahid wa-sittun",
+   "ne": "दुई सय एकसठ्ठी",
+   "en": "Two hundred sixty-one",
+   "cat": "201-300"
+  },
+  {
+   "n": 262,
+   "ar": "مائتان واثنان وستون",
+   "roman": "Mi'atan wa-ithnan wa-sittun",
+   "ne": "दुई सय बयसठ्ठी",
+   "en": "Two hundred sixty-two",
+   "cat": "201-300"
+  },
+  {
+   "n": 263,
+   "ar": "مائتان وثلاثة وستون",
+   "roman": "Mi'atan wa-thalatha wa-sittun",
+   "ne": "दुई सय त्रिसठ्ठी",
+   "en": "Two hundred sixty-three",
+   "cat": "201-300"
+  },
+  {
+   "n": 264,
+   "ar": "مائتان وأربعة وستون",
+   "roman": "Mi'atan wa-arba'a wa-sittun",
+   "ne": "दुई सय चौंसठ्ठी",
+   "en": "Two hundred sixty-four",
+   "cat": "201-300"
+  },
+  {
+   "n": 265,
+   "ar": "مائتان وخمسة وستون",
+   "roman": "Mi'atan wa-khamsa wa-sittun",
+   "ne": "दुई सय पैंसठ्ठी",
+   "en": "Two hundred sixty-five",
+   "cat": "201-300"
+  },
+  {
+   "n": 266,
+   "ar": "مائتان وستة وستون",
+   "roman": "Mi'atan wa-sitta wa-sittun",
+   "ne": "दुई सय छयसठ्ठी",
+   "en": "Two hundred sixty-six",
+   "cat": "201-300"
+  },
+  {
+   "n": 267,
+   "ar": "مائتان وسبعة وستون",
+   "roman": "Mi'atan wa-sab'a wa-sittun",
+   "ne": "दुई सय सतसठ्ठी",
+   "en": "Two hundred sixty-seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 268,
+   "ar": "مائتان وثمانية وستون",
+   "roman": "Mi'atan wa-thamaniya wa-sittun",
+   "ne": "दुई सय अठसठ्ठी",
+   "en": "Two hundred sixty-eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 269,
+   "ar": "مائتان وتسعة وستون",
+   "roman": "Mi'atan wa-tis'a wa-sittun",
+   "ne": "दुई सय उनन्सत्तरी",
+   "en": "Two hundred sixty-nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 270,
+   "ar": "مائتان وسبعون",
+   "roman": "Mi'atan wa-sab'un",
+   "ne": "दुई सय सत्तरी",
+   "en": "Two hundred seventy",
+   "cat": "201-300"
+  },
+  {
+   "n": 271,
+   "ar": "مائتان وواحد وسبعون",
+   "roman": "Mi'atan wa-wahid wa-sab'un",
+   "ne": "दुई सय एकहत्तर",
+   "en": "Two hundred seventy-one",
+   "cat": "201-300"
+  },
+  {
+   "n": 272,
+   "ar": "مائتان واثنان وسبعون",
+   "roman": "Mi'atan wa-ithnan wa-sab'un",
+   "ne": "दुई सय बहत्तर",
+   "en": "Two hundred seventy-two",
+   "cat": "201-300"
+  },
+  {
+   "n": 273,
+   "ar": "مائتان وثلاثة وسبعون",
+   "roman": "Mi'atan wa-thalatha wa-sab'un",
+   "ne": "दुई सय त्रिहत्तर",
+   "en": "Two hundred seventy-three",
+   "cat": "201-300"
+  },
+  {
+   "n": 274,
+   "ar": "مائتان وأربعة وسبعون",
+   "roman": "Mi'atan wa-arba'a wa-sab'un",
+   "ne": "दुई सय चौहत्तर",
+   "en": "Two hundred seventy-four",
+   "cat": "201-300"
+  },
+  {
+   "n": 275,
+   "ar": "مائتان وخمسة وسبعون",
+   "roman": "Mi'atan wa-khamsa wa-sab'un",
+   "ne": "दुई सय पचहत्तर",
+   "en": "Two hundred seventy-five",
+   "cat": "201-300"
+  },
+  {
+   "n": 276,
+   "ar": "مائتان وستة وسبعون",
+   "roman": "Mi'atan wa-sitta wa-sab'un",
+   "ne": "दुई सय छयहत्तर",
+   "en": "Two hundred seventy-six",
+   "cat": "201-300"
+  },
+  {
+   "n": 277,
+   "ar": "مائتان وسبعة وسبعون",
+   "roman": "Mi'atan wa-sab'a wa-sab'un",
+   "ne": "दुई सय सतहत्तर",
+   "en": "Two hundred seventy-seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 278,
+   "ar": "مائتان وثمانية وسبعون",
+   "roman": "Mi'atan wa-thamaniya wa-sab'un",
+   "ne": "दुई सय अठहत्तर",
+   "en": "Two hundred seventy-eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 279,
+   "ar": "مائتان وتسعة وسبعون",
+   "roman": "Mi'atan wa-tis'a wa-sab'un",
+   "ne": "दुई सय उनासी",
+   "en": "Two hundred seventy-nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 280,
+   "ar": "مائتان وثمانون",
+   "roman": "Mi'atan wa-thamanun",
+   "ne": "दुई सय असी",
+   "en": "Two hundred eighty",
+   "cat": "201-300"
+  },
+  {
+   "n": 281,
+   "ar": "مائتان وواحد وثمانون",
+   "roman": "Mi'atan wa-wahid wa-thamanun",
+   "ne": "दुई सय एकासी",
+   "en": "Two hundred eighty-one",
+   "cat": "201-300"
+  },
+  {
+   "n": 282,
+   "ar": "مائتان واثنان وثمانون",
+   "roman": "Mi'atan wa-ithnan wa-thamanun",
+   "ne": "दुई सय बयासी",
+   "en": "Two hundred eighty-two",
+   "cat": "201-300"
+  },
+  {
+   "n": 283,
+   "ar": "مائتان وثلاثة وثمانون",
+   "roman": "Mi'atan wa-thalatha wa-thamanun",
+   "ne": "दुई सय त्रियासी",
+   "en": "Two hundred eighty-three",
+   "cat": "201-300"
+  },
+  {
+   "n": 284,
+   "ar": "مائتان وأربعة وثمانون",
+   "roman": "Mi'atan wa-arba'a wa-thamanun",
+   "ne": "दुई सय चौरासी",
+   "en": "Two hundred eighty-four",
+   "cat": "201-300"
+  },
+  {
+   "n": 285,
+   "ar": "مائتان وخمسة وثمانون",
+   "roman": "Mi'atan wa-khamsa wa-thamanun",
+   "ne": "दुई सय पचासी",
+   "en": "Two hundred eighty-five",
+   "cat": "201-300"
+  },
+  {
+   "n": 286,
+   "ar": "مائتان وستة وثمانون",
+   "roman": "Mi'atan wa-sitta wa-thamanun",
+   "ne": "दुई सय छयासी",
+   "en": "Two hundred eighty-six",
+   "cat": "201-300"
+  },
+  {
+   "n": 287,
+   "ar": "مائتان وسبعة وثمانون",
+   "roman": "Mi'atan wa-sab'a wa-thamanun",
+   "ne": "दुई सय सतासी",
+   "en": "Two hundred eighty-seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 288,
+   "ar": "مائتان وثمانية وثمانون",
+   "roman": "Mi'atan wa-thamaniya wa-thamanun",
+   "ne": "दुई सय अठासी",
+   "en": "Two hundred eighty-eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 289,
+   "ar": "مائتان وتسعة وثمانون",
+   "roman": "Mi'atan wa-tis'a wa-thamanun",
+   "ne": "दुई सय उनान्नब्बे",
+   "en": "Two hundred eighty-nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 290,
+   "ar": "مائتان وتسعون",
+   "roman": "Mi'atan wa-tis'un",
+   "ne": "दुई सय नब्बे",
+   "en": "Two hundred ninety",
+   "cat": "201-300"
+  },
+  {
+   "n": 291,
+   "ar": "مائتان وواحد وتسعون",
+   "roman": "Mi'atan wa-wahid wa-tis'un",
+   "ne": "दुई सय एकान्नब्बे",
+   "en": "Two hundred ninety-one",
+   "cat": "201-300"
+  },
+  {
+   "n": 292,
+   "ar": "مائتان واثنان وتسعون",
+   "roman": "Mi'atan wa-ithnan wa-tis'un",
+   "ne": "दुई सय बयान्नब्बे",
+   "en": "Two hundred ninety-two",
+   "cat": "201-300"
+  },
+  {
+   "n": 293,
+   "ar": "مائتان وثلاثة وتسعون",
+   "roman": "Mi'atan wa-thalatha wa-tis'un",
+   "ne": "दुई सय त्रियान्नब्बे",
+   "en": "Two hundred ninety-three",
+   "cat": "201-300"
+  },
+  {
+   "n": 294,
+   "ar": "مائتان وأربعة وتسعون",
+   "roman": "Mi'atan wa-arba'a wa-tis'un",
+   "ne": "दुई सय चौरान्नब्बे",
+   "en": "Two hundred ninety-four",
+   "cat": "201-300"
+  },
+  {
+   "n": 295,
+   "ar": "مائتان وخمسة وتسعون",
+   "roman": "Mi'atan wa-khamsa wa-tis'un",
+   "ne": "दुई सय पन्चान्नब्बे",
+   "en": "Two hundred ninety-five",
+   "cat": "201-300"
+  },
+  {
+   "n": 296,
+   "ar": "مائتان وستة وتسعون",
+   "roman": "Mi'atan wa-sitta wa-tis'un",
+   "ne": "दुई सय छयान्नब्बे",
+   "en": "Two hundred ninety-six",
+   "cat": "201-300"
+  },
+  {
+   "n": 297,
+   "ar": "مائتان وسبعة وتسعون",
+   "roman": "Mi'atan wa-sab'a wa-tis'un",
+   "ne": "दुई सय सन्तान्नब्बे",
+   "en": "Two hundred ninety-seven",
+   "cat": "201-300"
+  },
+  {
+   "n": 298,
+   "ar": "مائتان وثمانية وتسعون",
+   "roman": "Mi'atan wa-thamaniya wa-tis'un",
+   "ne": "दुई सय अन्ठान्नब्बे",
+   "en": "Two hundred ninety-eight",
+   "cat": "201-300"
+  },
+  {
+   "n": 299,
+   "ar": "مائتان وتسعة وتسعون",
+   "roman": "Mi'atan wa-tis'a wa-tis'un",
+   "ne": "दुई सय उनान्सय",
+   "en": "Two hundred ninety-nine",
+   "cat": "201-300"
+  },
+  {
+   "n": 300,
+   "ar": "ثلاثمائة",
+   "roman": "Thalathumi'a",
+   "ne": "तीन सय",
+   "en": "Three hundred",
+   "cat": "201-300"
+  },
+  {
+   "n": 301,
+   "ar": "ثلاثمائة وواحد",
+   "roman": "Thalathumi'a wa-wahid",
+   "ne": "तीन सय एक",
+   "en": "Three hundred one",
+   "cat": "301-400"
+  },
+  {
+   "n": 302,
+   "ar": "ثلاثمائة واثنان",
+   "roman": "Thalathumi'a wa-ithnan",
+   "ne": "तीन सय दुई",
+   "en": "Three hundred two",
+   "cat": "301-400"
+  },
+  {
+   "n": 303,
+   "ar": "ثلاثمائة وثلاثة",
+   "roman": "Thalathumi'a wa-thalatha",
+   "ne": "तीन सय तीन",
+   "en": "Three hundred three",
+   "cat": "301-400"
+  },
+  {
+   "n": 304,
+   "ar": "ثلاثمائة وأربعة",
+   "roman": "Thalathumi'a wa-arba'a",
+   "ne": "तीन सय चार",
+   "en": "Three hundred four",
+   "cat": "301-400"
+  },
+  {
+   "n": 305,
+   "ar": "ثلاثمائة وخمسة",
+   "roman": "Thalathumi'a wa-khamsa",
+   "ne": "तीन सय पाँच",
+   "en": "Three hundred five",
+   "cat": "301-400"
+  },
+  {
+   "n": 306,
+   "ar": "ثلاثمائة وستة",
+   "roman": "Thalathumi'a wa-sitta",
+   "ne": "तीन सय छ",
+   "en": "Three hundred six",
+   "cat": "301-400"
+  },
+  {
+   "n": 307,
+   "ar": "ثلاثمائة وسبعة",
+   "roman": "Thalathumi'a wa-sab'a",
+   "ne": "तीन सय सात",
+   "en": "Three hundred seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 308,
+   "ar": "ثلاثمائة وثمانية",
+   "roman": "Thalathumi'a wa-thamaniya",
+   "ne": "तीन सय आठ",
+   "en": "Three hundred eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 309,
+   "ar": "ثلاثمائة وتسعة",
+   "roman": "Thalathumi'a wa-tis'a",
+   "ne": "तीन सय नौ",
+   "en": "Three hundred nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 310,
+   "ar": "ثلاثمائة وعشرة",
+   "roman": "Thalathumi'a wa-ashara",
+   "ne": "तीन सय दश",
+   "en": "Three hundred ten",
+   "cat": "301-400"
+  },
+  {
+   "n": 311,
+   "ar": "ثلاثمائة وأحد عشر",
+   "roman": "Thalathumi'a wa-ahada ashar",
+   "ne": "तीन सय एघार",
+   "en": "Three hundred eleven",
+   "cat": "301-400"
+  },
+  {
+   "n": 312,
+   "ar": "ثلاثمائة واثنا عشر",
+   "roman": "Thalathumi'a wa-ithna ashar",
+   "ne": "तीन सय बाह्र",
+   "en": "Three hundred twelve",
+   "cat": "301-400"
+  },
+  {
+   "n": 313,
+   "ar": "ثلاثمائة وثلاثة عشر",
+   "roman": "Thalathumi'a wa-thalathata ashar",
+   "ne": "तीन सय तेह्र",
+   "en": "Three hundred thirteen",
+   "cat": "301-400"
+  },
+  {
+   "n": 314,
+   "ar": "ثلاثمائة وأربعة عشر",
+   "roman": "Thalathumi'a wa-arba'ata ashar",
+   "ne": "तीन सय चौध",
+   "en": "Three hundred fourteen",
+   "cat": "301-400"
+  },
+  {
+   "n": 315,
+   "ar": "ثلاثمائة وخمسة عشر",
+   "roman": "Thalathumi'a wa-khamsata ashar",
+   "ne": "तीन सय पन्ध्र",
+   "en": "Three hundred fifteen",
+   "cat": "301-400"
+  },
+  {
+   "n": 316,
+   "ar": "ثلاثمائة وستة عشر",
+   "roman": "Thalathumi'a wa-sittata ashar",
+   "ne": "तीन सय सोह्र",
+   "en": "Three hundred sixteen",
+   "cat": "301-400"
+  },
+  {
+   "n": 317,
+   "ar": "ثلاثمائة وسبعة عشر",
+   "roman": "Thalathumi'a wa-sab'ata ashar",
+   "ne": "तीन सय सत्र",
+   "en": "Three hundred seventeen",
+   "cat": "301-400"
+  },
+  {
+   "n": 318,
+   "ar": "ثلاثمائة وثمانية عشر",
+   "roman": "Thalathumi'a wa-thamaniyata ashar",
+   "ne": "तीन सय अठार",
+   "en": "Three hundred eighteen",
+   "cat": "301-400"
+  },
+  {
+   "n": 319,
+   "ar": "ثلاثمائة وتسعة عشر",
+   "roman": "Thalathumi'a wa-tis'ata ashar",
+   "ne": "तीन सय उन्नाइस",
+   "en": "Three hundred nineteen",
+   "cat": "301-400"
+  },
+  {
+   "n": 320,
+   "ar": "ثلاثمائة وعشرون",
+   "roman": "Thalathumi'a wa-ishrun",
+   "ne": "तीन सय बीस",
+   "en": "Three hundred twenty",
+   "cat": "301-400"
+  },
+  {
+   "n": 321,
+   "ar": "ثلاثمائة وواحد وعشرون",
+   "roman": "Thalathumi'a wa-wahid wa-ishrun",
+   "ne": "तीन सय एक्काइस",
+   "en": "Three hundred twenty-one",
+   "cat": "301-400"
+  },
+  {
+   "n": 322,
+   "ar": "ثلاثمائة واثنان وعشرون",
+   "roman": "Thalathumi'a wa-ithnan wa-ishrun",
+   "ne": "तीन सय बाइस",
+   "en": "Three hundred twenty-two",
+   "cat": "301-400"
+  },
+  {
+   "n": 323,
+   "ar": "ثلاثمائة وثلاثة وعشرون",
+   "roman": "Thalathumi'a wa-thalatha wa-ishrun",
+   "ne": "तीन सय तेइस",
+   "en": "Three hundred twenty-three",
+   "cat": "301-400"
+  },
+  {
+   "n": 324,
+   "ar": "ثلاثمائة وأربعة وعشرون",
+   "roman": "Thalathumi'a wa-arba'a wa-ishrun",
+   "ne": "तीन सय चौबीस",
+   "en": "Three hundred twenty-four",
+   "cat": "301-400"
+  },
+  {
+   "n": 325,
+   "ar": "ثلاثمائة وخمسة وعشرون",
+   "roman": "Thalathumi'a wa-khamsa wa-ishrun",
+   "ne": "तीन सय पच्चीस",
+   "en": "Three hundred twenty-five",
+   "cat": "301-400"
+  },
+  {
+   "n": 326,
+   "ar": "ثلاثمائة وستة وعشرون",
+   "roman": "Thalathumi'a wa-sitta wa-ishrun",
+   "ne": "तीन सय छब्बीस",
+   "en": "Three hundred twenty-six",
+   "cat": "301-400"
+  },
+  {
+   "n": 327,
+   "ar": "ثلاثمائة وسبعة وعشرون",
+   "roman": "Thalathumi'a wa-sab'a wa-ishrun",
+   "ne": "तीन सय सत्ताइस",
+   "en": "Three hundred twenty-seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 328,
+   "ar": "ثلاثمائة وثمانية وعشرون",
+   "roman": "Thalathumi'a wa-thamaniya wa-ishrun",
+   "ne": "तीन सय अट्ठाइस",
+   "en": "Three hundred twenty-eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 329,
+   "ar": "ثلاثمائة وتسعة وعشرون",
+   "roman": "Thalathumi'a wa-tis'a wa-ishrun",
+   "ne": "तीन सय उनन्तीस",
+   "en": "Three hundred twenty-nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 330,
+   "ar": "ثلاثمائة وثلاثون",
+   "roman": "Thalathumi'a wa-thalathun",
+   "ne": "तीन सय तीस",
+   "en": "Three hundred thirty",
+   "cat": "301-400"
+  },
+  {
+   "n": 331,
+   "ar": "ثلاثمائة وواحد وثلاثون",
+   "roman": "Thalathumi'a wa-wahid wa-thalathun",
+   "ne": "तीन सय एकतीस",
+   "en": "Three hundred thirty-one",
+   "cat": "301-400"
+  },
+  {
+   "n": 332,
+   "ar": "ثلاثمائة واثنان وثلاثون",
+   "roman": "Thalathumi'a wa-ithnan wa-thalathun",
+   "ne": "तीन सय बत्तीस",
+   "en": "Three hundred thirty-two",
+   "cat": "301-400"
+  },
+  {
+   "n": 333,
+   "ar": "ثلاثمائة وثلاثة وثلاثون",
+   "roman": "Thalathumi'a wa-thalatha wa-thalathun",
+   "ne": "तीन सय तेत्तीस",
+   "en": "Three hundred thirty-three",
+   "cat": "301-400"
+  },
+  {
+   "n": 334,
+   "ar": "ثلاثمائة وأربعة وثلاثون",
+   "roman": "Thalathumi'a wa-arba'a wa-thalathun",
+   "ne": "तीन सय चौतीस",
+   "en": "Three hundred thirty-four",
+   "cat": "301-400"
+  },
+  {
+   "n": 335,
+   "ar": "ثلاثمائة وخمسة وثلاثون",
+   "roman": "Thalathumi'a wa-khamsa wa-thalathun",
+   "ne": "तीन सय पैँतीस",
+   "en": "Three hundred thirty-five",
+   "cat": "301-400"
+  },
+  {
+   "n": 336,
+   "ar": "ثلاثمائة وستة وثلاثون",
+   "roman": "Thalathumi'a wa-sitta wa-thalathun",
+   "ne": "तीन सय छत्तीस",
+   "en": "Three hundred thirty-six",
+   "cat": "301-400"
+  },
+  {
+   "n": 337,
+   "ar": "ثلاثمائة وسبعة وثلاثون",
+   "roman": "Thalathumi'a wa-sab'a wa-thalathun",
+   "ne": "तीन सय सैँतीस",
+   "en": "Three hundred thirty-seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 338,
+   "ar": "ثلاثمائة وثمانية وثلاثون",
+   "roman": "Thalathumi'a wa-thamaniya wa-thalathun",
+   "ne": "तीन सय अठतीस",
+   "en": "Three hundred thirty-eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 339,
+   "ar": "ثلاثمائة وتسعة وثلاثون",
+   "roman": "Thalathumi'a wa-tis'a wa-thalathun",
+   "ne": "तीन सय उनन्चालीस",
+   "en": "Three hundred thirty-nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 340,
+   "ar": "ثلاثمائة وأربعون",
+   "roman": "Thalathumi'a wa-arba'un",
+   "ne": "तीन सय चालीस",
+   "en": "Three hundred forty",
+   "cat": "301-400"
+  },
+  {
+   "n": 341,
+   "ar": "ثلاثمائة وواحد وأربعون",
+   "roman": "Thalathumi'a wa-wahid wa-arba'un",
+   "ne": "तीन सय एकचालीस",
+   "en": "Three hundred forty-one",
+   "cat": "301-400"
+  },
+  {
+   "n": 342,
+   "ar": "ثلاثمائة واثنان وأربعون",
+   "roman": "Thalathumi'a wa-ithnan wa-arba'un",
+   "ne": "तीन सय बयालीस",
+   "en": "Three hundred forty-two",
+   "cat": "301-400"
+  },
+  {
+   "n": 343,
+   "ar": "ثلاثمائة وثلاثة وأربعون",
+   "roman": "Thalathumi'a wa-thalatha wa-arba'un",
+   "ne": "तीन सय त्रिचालीस",
+   "en": "Three hundred forty-three",
+   "cat": "301-400"
+  },
+  {
+   "n": 344,
+   "ar": "ثلاثمائة وأربعة وأربعون",
+   "roman": "Thalathumi'a wa-arba'a wa-arba'un",
+   "ne": "तीन सय चवालीस",
+   "en": "Three hundred forty-four",
+   "cat": "301-400"
+  },
+  {
+   "n": 345,
+   "ar": "ثلاثمائة وخمسة وأربعون",
+   "roman": "Thalathumi'a wa-khamsa wa-arba'un",
+   "ne": "तीन सय पैँतालीस",
+   "en": "Three hundred forty-five",
+   "cat": "301-400"
+  },
+  {
+   "n": 346,
+   "ar": "ثلاثمائة وستة وأربعون",
+   "roman": "Thalathumi'a wa-sitta wa-arba'un",
+   "ne": "तीन सय छयालीस",
+   "en": "Three hundred forty-six",
+   "cat": "301-400"
+  },
+  {
+   "n": 347,
+   "ar": "ثلاثمائة وسبعة وأربعون",
+   "roman": "Thalathumi'a wa-sab'a wa-arba'un",
+   "ne": "तीन सय सच्चालीस",
+   "en": "Three hundred forty-seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 348,
+   "ar": "ثلاثمائة وثمانية وأربعون",
+   "roman": "Thalathumi'a wa-thamaniya wa-arba'un",
+   "ne": "तीन सय अठचालीस",
+   "en": "Three hundred forty-eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 349,
+   "ar": "ثلاثمائة وتسعة وأربعون",
+   "roman": "Thalathumi'a wa-tis'a wa-arba'un",
+   "ne": "तीन सय उनन्चास",
+   "en": "Three hundred forty-nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 350,
+   "ar": "ثلاثمائة وخمسون",
+   "roman": "Thalathumi'a wa-khamsun",
+   "ne": "तीन सय पचास",
+   "en": "Three hundred fifty",
+   "cat": "301-400"
+  },
+  {
+   "n": 351,
+   "ar": "ثلاثمائة وواحد وخمسون",
+   "roman": "Thalathumi'a wa-wahid wa-khamsun",
+   "ne": "तीन सय एकाउन्न",
+   "en": "Three hundred fifty-one",
+   "cat": "301-400"
+  },
+  {
+   "n": 352,
+   "ar": "ثلاثمائة واثنان وخمسون",
+   "roman": "Thalathumi'a wa-ithnan wa-khamsun",
+   "ne": "तीन सय बाउन्न",
+   "en": "Three hundred fifty-two",
+   "cat": "301-400"
+  },
+  {
+   "n": 353,
+   "ar": "ثلاثمائة وثلاثة وخمسون",
+   "roman": "Thalathumi'a wa-thalatha wa-khamsun",
+   "ne": "तीन सय त्रिपन्न",
+   "en": "Three hundred fifty-three",
+   "cat": "301-400"
+  },
+  {
+   "n": 354,
+   "ar": "ثلاثمائة وأربعة وخمسون",
+   "roman": "Thalathumi'a wa-arba'a wa-khamsun",
+   "ne": "तीन सय चवन्न",
+   "en": "Three hundred fifty-four",
+   "cat": "301-400"
+  },
+  {
+   "n": 355,
+   "ar": "ثلاثمائة وخمسة وخمسون",
+   "roman": "Thalathumi'a wa-khamsa wa-khamsun",
+   "ne": "तीन सय पचपन्न",
+   "en": "Three hundred fifty-five",
+   "cat": "301-400"
+  },
+  {
+   "n": 356,
+   "ar": "ثلاثمائة وستة وخمسون",
+   "roman": "Thalathumi'a wa-sitta wa-khamsun",
+   "ne": "तीन सय छपन्न",
+   "en": "Three hundred fifty-six",
+   "cat": "301-400"
+  },
+  {
+   "n": 357,
+   "ar": "ثلاثمائة وسبعة وخمسون",
+   "roman": "Thalathumi'a wa-sab'a wa-khamsun",
+   "ne": "तीन सय सन्ताउन्न",
+   "en": "Three hundred fifty-seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 358,
+   "ar": "ثلاثمائة وثمانية وخمسون",
+   "roman": "Thalathumi'a wa-thamaniya wa-khamsun",
+   "ne": "तीन सय अन्ठाउन्न",
+   "en": "Three hundred fifty-eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 359,
+   "ar": "ثلاثمائة وتسعة وخمسون",
+   "roman": "Thalathumi'a wa-tis'a wa-khamsun",
+   "ne": "तीन सय उनन्साठी",
+   "en": "Three hundred fifty-nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 360,
+   "ar": "ثلاثمائة وستون",
+   "roman": "Thalathumi'a wa-sittun",
+   "ne": "तीन सय साठी",
+   "en": "Three hundred sixty",
+   "cat": "301-400"
+  },
+  {
+   "n": 361,
+   "ar": "ثلاثمائة وواحد وستون",
+   "roman": "Thalathumi'a wa-wahid wa-sittun",
+   "ne": "तीन सय एकसठ्ठी",
+   "en": "Three hundred sixty-one",
+   "cat": "301-400"
+  },
+  {
+   "n": 362,
+   "ar": "ثلاثمائة واثنان وستون",
+   "roman": "Thalathumi'a wa-ithnan wa-sittun",
+   "ne": "तीन सय बयसठ्ठी",
+   "en": "Three hundred sixty-two",
+   "cat": "301-400"
+  },
+  {
+   "n": 363,
+   "ar": "ثلاثمائة وثلاثة وستون",
+   "roman": "Thalathumi'a wa-thalatha wa-sittun",
+   "ne": "तीन सय त्रिसठ्ठी",
+   "en": "Three hundred sixty-three",
+   "cat": "301-400"
+  },
+  {
+   "n": 364,
+   "ar": "ثلاثمائة وأربعة وستون",
+   "roman": "Thalathumi'a wa-arba'a wa-sittun",
+   "ne": "तीन सय चौंसठ्ठी",
+   "en": "Three hundred sixty-four",
+   "cat": "301-400"
+  },
+  {
+   "n": 365,
+   "ar": "ثلاثمائة وخمسة وستون",
+   "roman": "Thalathumi'a wa-khamsa wa-sittun",
+   "ne": "तीन सय पैंसठ्ठी",
+   "en": "Three hundred sixty-five",
+   "cat": "301-400"
+  },
+  {
+   "n": 366,
+   "ar": "ثلاثمائة وستة وستون",
+   "roman": "Thalathumi'a wa-sitta wa-sittun",
+   "ne": "तीन सय छयसठ्ठी",
+   "en": "Three hundred sixty-six",
+   "cat": "301-400"
+  },
+  {
+   "n": 367,
+   "ar": "ثلاثمائة وسبعة وستون",
+   "roman": "Thalathumi'a wa-sab'a wa-sittun",
+   "ne": "तीन सय सतसठ्ठी",
+   "en": "Three hundred sixty-seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 368,
+   "ar": "ثلاثمائة وثمانية وستون",
+   "roman": "Thalathumi'a wa-thamaniya wa-sittun",
+   "ne": "तीन सय अठसठ्ठी",
+   "en": "Three hundred sixty-eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 369,
+   "ar": "ثلاثمائة وتسعة وستون",
+   "roman": "Thalathumi'a wa-tis'a wa-sittun",
+   "ne": "तीन सय उनन्सत्तरी",
+   "en": "Three hundred sixty-nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 370,
+   "ar": "ثلاثمائة وسبعون",
+   "roman": "Thalathumi'a wa-sab'un",
+   "ne": "तीन सय सत्तरी",
+   "en": "Three hundred seventy",
+   "cat": "301-400"
+  },
+  {
+   "n": 371,
+   "ar": "ثلاثمائة وواحد وسبعون",
+   "roman": "Thalathumi'a wa-wahid wa-sab'un",
+   "ne": "तीन सय एकहत्तर",
+   "en": "Three hundred seventy-one",
+   "cat": "301-400"
+  },
+  {
+   "n": 372,
+   "ar": "ثلاثمائة واثنان وسبعون",
+   "roman": "Thalathumi'a wa-ithnan wa-sab'un",
+   "ne": "तीन सय बहत्तर",
+   "en": "Three hundred seventy-two",
+   "cat": "301-400"
+  },
+  {
+   "n": 373,
+   "ar": "ثلاثمائة وثلاثة وسبعون",
+   "roman": "Thalathumi'a wa-thalatha wa-sab'un",
+   "ne": "तीन सय त्रिहत्तर",
+   "en": "Three hundred seventy-three",
+   "cat": "301-400"
+  },
+  {
+   "n": 374,
+   "ar": "ثلاثمائة وأربعة وسبعون",
+   "roman": "Thalathumi'a wa-arba'a wa-sab'un",
+   "ne": "तीन सय चौहत्तर",
+   "en": "Three hundred seventy-four",
+   "cat": "301-400"
+  },
+  {
+   "n": 375,
+   "ar": "ثلاثمائة وخمسة وسبعون",
+   "roman": "Thalathumi'a wa-khamsa wa-sab'un",
+   "ne": "तीन सय पचहत्तर",
+   "en": "Three hundred seventy-five",
+   "cat": "301-400"
+  },
+  {
+   "n": 376,
+   "ar": "ثلاثمائة وستة وسبعون",
+   "roman": "Thalathumi'a wa-sitta wa-sab'un",
+   "ne": "तीन सय छयहत्तर",
+   "en": "Three hundred seventy-six",
+   "cat": "301-400"
+  },
+  {
+   "n": 377,
+   "ar": "ثلاثمائة وسبعة وسبعون",
+   "roman": "Thalathumi'a wa-sab'a wa-sab'un",
+   "ne": "तीन सय सतहत्तर",
+   "en": "Three hundred seventy-seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 378,
+   "ar": "ثلاثمائة وثمانية وسبعون",
+   "roman": "Thalathumi'a wa-thamaniya wa-sab'un",
+   "ne": "तीन सय अठहत्तर",
+   "en": "Three hundred seventy-eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 379,
+   "ar": "ثلاثمائة وتسعة وسبعون",
+   "roman": "Thalathumi'a wa-tis'a wa-sab'un",
+   "ne": "तीन सय उनासी",
+   "en": "Three hundred seventy-nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 380,
+   "ar": "ثلاثمائة وثمانون",
+   "roman": "Thalathumi'a wa-thamanun",
+   "ne": "तीन सय असी",
+   "en": "Three hundred eighty",
+   "cat": "301-400"
+  },
+  {
+   "n": 381,
+   "ar": "ثلاثمائة وواحد وثمانون",
+   "roman": "Thalathumi'a wa-wahid wa-thamanun",
+   "ne": "तीन सय एकासी",
+   "en": "Three hundred eighty-one",
+   "cat": "301-400"
+  },
+  {
+   "n": 382,
+   "ar": "ثلاثمائة واثنان وثمانون",
+   "roman": "Thalathumi'a wa-ithnan wa-thamanun",
+   "ne": "तीन सय बयासी",
+   "en": "Three hundred eighty-two",
+   "cat": "301-400"
+  },
+  {
+   "n": 383,
+   "ar": "ثلاثمائة وثلاثة وثمانون",
+   "roman": "Thalathumi'a wa-thalatha wa-thamanun",
+   "ne": "तीन सय त्रियासी",
+   "en": "Three hundred eighty-three",
+   "cat": "301-400"
+  },
+  {
+   "n": 384,
+   "ar": "ثلاثمائة وأربعة وثمانون",
+   "roman": "Thalathumi'a wa-arba'a wa-thamanun",
+   "ne": "तीन सय चौरासी",
+   "en": "Three hundred eighty-four",
+   "cat": "301-400"
+  },
+  {
+   "n": 385,
+   "ar": "ثلاثمائة وخمسة وثمانون",
+   "roman": "Thalathumi'a wa-khamsa wa-thamanun",
+   "ne": "तीन सय पचासी",
+   "en": "Three hundred eighty-five",
+   "cat": "301-400"
+  },
+  {
+   "n": 386,
+   "ar": "ثلاثمائة وستة وثمانون",
+   "roman": "Thalathumi'a wa-sitta wa-thamanun",
+   "ne": "तीन सय छयासी",
+   "en": "Three hundred eighty-six",
+   "cat": "301-400"
+  },
+  {
+   "n": 387,
+   "ar": "ثلاثمائة وسبعة وثمانون",
+   "roman": "Thalathumi'a wa-sab'a wa-thamanun",
+   "ne": "तीन सय सतासी",
+   "en": "Three hundred eighty-seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 388,
+   "ar": "ثلاثمائة وثمانية وثمانون",
+   "roman": "Thalathumi'a wa-thamaniya wa-thamanun",
+   "ne": "तीन सय अठासी",
+   "en": "Three hundred eighty-eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 389,
+   "ar": "ثلاثمائة وتسعة وثمانون",
+   "roman": "Thalathumi'a wa-tis'a wa-thamanun",
+   "ne": "तीन सय उनान्नब्बे",
+   "en": "Three hundred eighty-nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 390,
+   "ar": "ثلاثمائة وتسعون",
+   "roman": "Thalathumi'a wa-tis'un",
+   "ne": "तीन सय नब्बे",
+   "en": "Three hundred ninety",
+   "cat": "301-400"
+  },
+  {
+   "n": 391,
+   "ar": "ثلاثمائة وواحد وتسعون",
+   "roman": "Thalathumi'a wa-wahid wa-tis'un",
+   "ne": "तीन सय एकान्नब्बे",
+   "en": "Three hundred ninety-one",
+   "cat": "301-400"
+  },
+  {
+   "n": 392,
+   "ar": "ثلاثمائة واثنان وتسعون",
+   "roman": "Thalathumi'a wa-ithnan wa-tis'un",
+   "ne": "तीन सय बयान्नब्बे",
+   "en": "Three hundred ninety-two",
+   "cat": "301-400"
+  },
+  {
+   "n": 393,
+   "ar": "ثلاثمائة وثلاثة وتسعون",
+   "roman": "Thalathumi'a wa-thalatha wa-tis'un",
+   "ne": "तीन सय त्रियान्नब्बे",
+   "en": "Three hundred ninety-three",
+   "cat": "301-400"
+  },
+  {
+   "n": 394,
+   "ar": "ثلاثمائة وأربعة وتسعون",
+   "roman": "Thalathumi'a wa-arba'a wa-tis'un",
+   "ne": "तीन सय चौरान्नब्बे",
+   "en": "Three hundred ninety-four",
+   "cat": "301-400"
+  },
+  {
+   "n": 395,
+   "ar": "ثلاثمائة وخمسة وتسعون",
+   "roman": "Thalathumi'a wa-khamsa wa-tis'un",
+   "ne": "तीन सय पन्चान्नब्बे",
+   "en": "Three hundred ninety-five",
+   "cat": "301-400"
+  },
+  {
+   "n": 396,
+   "ar": "ثلاثمائة وستة وتسعون",
+   "roman": "Thalathumi'a wa-sitta wa-tis'un",
+   "ne": "तीन सय छयान्नब्बे",
+   "en": "Three hundred ninety-six",
+   "cat": "301-400"
+  },
+  {
+   "n": 397,
+   "ar": "ثلاثمائة وسبعة وتسعون",
+   "roman": "Thalathumi'a wa-sab'a wa-tis'un",
+   "ne": "तीन सय सन्तान्नब्बे",
+   "en": "Three hundred ninety-seven",
+   "cat": "301-400"
+  },
+  {
+   "n": 398,
+   "ar": "ثلاثمائة وثمانية وتسعون",
+   "roman": "Thalathumi'a wa-thamaniya wa-tis'un",
+   "ne": "तीन सय अन्ठान्नब्बे",
+   "en": "Three hundred ninety-eight",
+   "cat": "301-400"
+  },
+  {
+   "n": 399,
+   "ar": "ثلاثمائة وتسعة وتسعون",
+   "roman": "Thalathumi'a wa-tis'a wa-tis'un",
+   "ne": "तीन सय उनान्सय",
+   "en": "Three hundred ninety-nine",
+   "cat": "301-400"
+  },
+  {
+   "n": 400,
+   "ar": "أربعمائة",
+   "roman": "Arba'umi'a",
+   "ne": "चार सय",
+   "en": "Four hundred",
+   "cat": "301-400"
+  },
+  {
+   "n": 401,
+   "ar": "أربعمائة وواحد",
+   "roman": "Arba'umi'a wa-wahid",
+   "ne": "चार सय एक",
+   "en": "Four hundred one",
+   "cat": "401-500"
+  },
+  {
+   "n": 402,
+   "ar": "أربعمائة واثنان",
+   "roman": "Arba'umi'a wa-ithnan",
+   "ne": "चार सय दुई",
+   "en": "Four hundred two",
+   "cat": "401-500"
+  },
+  {
+   "n": 403,
+   "ar": "أربعمائة وثلاثة",
+   "roman": "Arba'umi'a wa-thalatha",
+   "ne": "चार सय तीन",
+   "en": "Four hundred three",
+   "cat": "401-500"
+  },
+  {
+   "n": 404,
+   "ar": "أربعمائة وأربعة",
+   "roman": "Arba'umi'a wa-arba'a",
+   "ne": "चार सय चार",
+   "en": "Four hundred four",
+   "cat": "401-500"
+  },
+  {
+   "n": 405,
+   "ar": "أربعمائة وخمسة",
+   "roman": "Arba'umi'a wa-khamsa",
+   "ne": "चार सय पाँच",
+   "en": "Four hundred five",
+   "cat": "401-500"
+  },
+  {
+   "n": 406,
+   "ar": "أربعمائة وستة",
+   "roman": "Arba'umi'a wa-sitta",
+   "ne": "चार सय छ",
+   "en": "Four hundred six",
+   "cat": "401-500"
+  },
+  {
+   "n": 407,
+   "ar": "أربعمائة وسبعة",
+   "roman": "Arba'umi'a wa-sab'a",
+   "ne": "चार सय सात",
+   "en": "Four hundred seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 408,
+   "ar": "أربعمائة وثمانية",
+   "roman": "Arba'umi'a wa-thamaniya",
+   "ne": "चार सय आठ",
+   "en": "Four hundred eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 409,
+   "ar": "أربعمائة وتسعة",
+   "roman": "Arba'umi'a wa-tis'a",
+   "ne": "चार सय नौ",
+   "en": "Four hundred nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 410,
+   "ar": "أربعمائة وعشرة",
+   "roman": "Arba'umi'a wa-ashara",
+   "ne": "चार सय दश",
+   "en": "Four hundred ten",
+   "cat": "401-500"
+  },
+  {
+   "n": 411,
+   "ar": "أربعمائة وأحد عشر",
+   "roman": "Arba'umi'a wa-ahada ashar",
+   "ne": "चार सय एघार",
+   "en": "Four hundred eleven",
+   "cat": "401-500"
+  },
+  {
+   "n": 412,
+   "ar": "أربعمائة واثنا عشر",
+   "roman": "Arba'umi'a wa-ithna ashar",
+   "ne": "चार सय बाह्र",
+   "en": "Four hundred twelve",
+   "cat": "401-500"
+  },
+  {
+   "n": 413,
+   "ar": "أربعمائة وثلاثة عشر",
+   "roman": "Arba'umi'a wa-thalathata ashar",
+   "ne": "चार सय तेह्र",
+   "en": "Four hundred thirteen",
+   "cat": "401-500"
+  },
+  {
+   "n": 414,
+   "ar": "أربعمائة وأربعة عشر",
+   "roman": "Arba'umi'a wa-arba'ata ashar",
+   "ne": "चार सय चौध",
+   "en": "Four hundred fourteen",
+   "cat": "401-500"
+  },
+  {
+   "n": 415,
+   "ar": "أربعمائة وخمسة عشر",
+   "roman": "Arba'umi'a wa-khamsata ashar",
+   "ne": "चार सय पन्ध्र",
+   "en": "Four hundred fifteen",
+   "cat": "401-500"
+  },
+  {
+   "n": 416,
+   "ar": "أربعمائة وستة عشر",
+   "roman": "Arba'umi'a wa-sittata ashar",
+   "ne": "चार सय सोह्र",
+   "en": "Four hundred sixteen",
+   "cat": "401-500"
+  },
+  {
+   "n": 417,
+   "ar": "أربعمائة وسبعة عشر",
+   "roman": "Arba'umi'a wa-sab'ata ashar",
+   "ne": "चार सय सत्र",
+   "en": "Four hundred seventeen",
+   "cat": "401-500"
+  },
+  {
+   "n": 418,
+   "ar": "أربعمائة وثمانية عشر",
+   "roman": "Arba'umi'a wa-thamaniyata ashar",
+   "ne": "चार सय अठार",
+   "en": "Four hundred eighteen",
+   "cat": "401-500"
+  },
+  {
+   "n": 419,
+   "ar": "أربعمائة وتسعة عشر",
+   "roman": "Arba'umi'a wa-tis'ata ashar",
+   "ne": "चार सय उन्नाइस",
+   "en": "Four hundred nineteen",
+   "cat": "401-500"
+  },
+  {
+   "n": 420,
+   "ar": "أربعمائة وعشرون",
+   "roman": "Arba'umi'a wa-ishrun",
+   "ne": "चार सय बीस",
+   "en": "Four hundred twenty",
+   "cat": "401-500"
+  },
+  {
+   "n": 421,
+   "ar": "أربعمائة وواحد وعشرون",
+   "roman": "Arba'umi'a wa-wahid wa-ishrun",
+   "ne": "चार सय एक्काइस",
+   "en": "Four hundred twenty-one",
+   "cat": "401-500"
+  },
+  {
+   "n": 422,
+   "ar": "أربعمائة واثنان وعشرون",
+   "roman": "Arba'umi'a wa-ithnan wa-ishrun",
+   "ne": "चार सय बाइस",
+   "en": "Four hundred twenty-two",
+   "cat": "401-500"
+  },
+  {
+   "n": 423,
+   "ar": "أربعمائة وثلاثة وعشرون",
+   "roman": "Arba'umi'a wa-thalatha wa-ishrun",
+   "ne": "चार सय तेइस",
+   "en": "Four hundred twenty-three",
+   "cat": "401-500"
+  },
+  {
+   "n": 424,
+   "ar": "أربعمائة وأربعة وعشرون",
+   "roman": "Arba'umi'a wa-arba'a wa-ishrun",
+   "ne": "चार सय चौबीस",
+   "en": "Four hundred twenty-four",
+   "cat": "401-500"
+  },
+  {
+   "n": 425,
+   "ar": "أربعمائة وخمسة وعشرون",
+   "roman": "Arba'umi'a wa-khamsa wa-ishrun",
+   "ne": "चार सय पच्चीस",
+   "en": "Four hundred twenty-five",
+   "cat": "401-500"
+  },
+  {
+   "n": 426,
+   "ar": "أربعمائة وستة وعشرون",
+   "roman": "Arba'umi'a wa-sitta wa-ishrun",
+   "ne": "चार सय छब्बीस",
+   "en": "Four hundred twenty-six",
+   "cat": "401-500"
+  },
+  {
+   "n": 427,
+   "ar": "أربعمائة وسبعة وعشرون",
+   "roman": "Arba'umi'a wa-sab'a wa-ishrun",
+   "ne": "चार सय सत्ताइस",
+   "en": "Four hundred twenty-seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 428,
+   "ar": "أربعمائة وثمانية وعشرون",
+   "roman": "Arba'umi'a wa-thamaniya wa-ishrun",
+   "ne": "चार सय अट्ठाइस",
+   "en": "Four hundred twenty-eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 429,
+   "ar": "أربعمائة وتسعة وعشرون",
+   "roman": "Arba'umi'a wa-tis'a wa-ishrun",
+   "ne": "चार सय उनन्तीस",
+   "en": "Four hundred twenty-nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 430,
+   "ar": "أربعمائة وثلاثون",
+   "roman": "Arba'umi'a wa-thalathun",
+   "ne": "चार सय तीस",
+   "en": "Four hundred thirty",
+   "cat": "401-500"
+  },
+  {
+   "n": 431,
+   "ar": "أربعمائة وواحد وثلاثون",
+   "roman": "Arba'umi'a wa-wahid wa-thalathun",
+   "ne": "चार सय एकतीस",
+   "en": "Four hundred thirty-one",
+   "cat": "401-500"
+  },
+  {
+   "n": 432,
+   "ar": "أربعمائة واثنان وثلاثون",
+   "roman": "Arba'umi'a wa-ithnan wa-thalathun",
+   "ne": "चार सय बत्तीस",
+   "en": "Four hundred thirty-two",
+   "cat": "401-500"
+  },
+  {
+   "n": 433,
+   "ar": "أربعمائة وثلاثة وثلاثون",
+   "roman": "Arba'umi'a wa-thalatha wa-thalathun",
+   "ne": "चार सय तेत्तीस",
+   "en": "Four hundred thirty-three",
+   "cat": "401-500"
+  },
+  {
+   "n": 434,
+   "ar": "أربعمائة وأربعة وثلاثون",
+   "roman": "Arba'umi'a wa-arba'a wa-thalathun",
+   "ne": "चार सय चौतीस",
+   "en": "Four hundred thirty-four",
+   "cat": "401-500"
+  },
+  {
+   "n": 435,
+   "ar": "أربعمائة وخمسة وثلاثون",
+   "roman": "Arba'umi'a wa-khamsa wa-thalathun",
+   "ne": "चार सय पैँतीस",
+   "en": "Four hundred thirty-five",
+   "cat": "401-500"
+  },
+  {
+   "n": 436,
+   "ar": "أربعمائة وستة وثلاثون",
+   "roman": "Arba'umi'a wa-sitta wa-thalathun",
+   "ne": "चार सय छत्तीस",
+   "en": "Four hundred thirty-six",
+   "cat": "401-500"
+  },
+  {
+   "n": 437,
+   "ar": "أربعمائة وسبعة وثلاثون",
+   "roman": "Arba'umi'a wa-sab'a wa-thalathun",
+   "ne": "चार सय सैँतीस",
+   "en": "Four hundred thirty-seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 438,
+   "ar": "أربعمائة وثمانية وثلاثون",
+   "roman": "Arba'umi'a wa-thamaniya wa-thalathun",
+   "ne": "चार सय अठतीस",
+   "en": "Four hundred thirty-eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 439,
+   "ar": "أربعمائة وتسعة وثلاثون",
+   "roman": "Arba'umi'a wa-tis'a wa-thalathun",
+   "ne": "चार सय उनन्चालीस",
+   "en": "Four hundred thirty-nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 440,
+   "ar": "أربعمائة وأربعون",
+   "roman": "Arba'umi'a wa-arba'un",
+   "ne": "चार सय चालीस",
+   "en": "Four hundred forty",
+   "cat": "401-500"
+  },
+  {
+   "n": 441,
+   "ar": "أربعمائة وواحد وأربعون",
+   "roman": "Arba'umi'a wa-wahid wa-arba'un",
+   "ne": "चार सय एकचालीस",
+   "en": "Four hundred forty-one",
+   "cat": "401-500"
+  },
+  {
+   "n": 442,
+   "ar": "أربعمائة واثنان وأربعون",
+   "roman": "Arba'umi'a wa-ithnan wa-arba'un",
+   "ne": "चार सय बयालीस",
+   "en": "Four hundred forty-two",
+   "cat": "401-500"
+  },
+  {
+   "n": 443,
+   "ar": "أربعمائة وثلاثة وأربعون",
+   "roman": "Arba'umi'a wa-thalatha wa-arba'un",
+   "ne": "चार सय त्रिचालीस",
+   "en": "Four hundred forty-three",
+   "cat": "401-500"
+  },
+  {
+   "n": 444,
+   "ar": "أربعمائة وأربعة وأربعون",
+   "roman": "Arba'umi'a wa-arba'a wa-arba'un",
+   "ne": "चार सय चवालीस",
+   "en": "Four hundred forty-four",
+   "cat": "401-500"
+  },
+  {
+   "n": 445,
+   "ar": "أربعمائة وخمسة وأربعون",
+   "roman": "Arba'umi'a wa-khamsa wa-arba'un",
+   "ne": "चार सय पैँतालीस",
+   "en": "Four hundred forty-five",
+   "cat": "401-500"
+  },
+  {
+   "n": 446,
+   "ar": "أربعمائة وستة وأربعون",
+   "roman": "Arba'umi'a wa-sitta wa-arba'un",
+   "ne": "चार सय छयालीस",
+   "en": "Four hundred forty-six",
+   "cat": "401-500"
+  },
+  {
+   "n": 447,
+   "ar": "أربعمائة وسبعة وأربعون",
+   "roman": "Arba'umi'a wa-sab'a wa-arba'un",
+   "ne": "चार सय सच्चालीस",
+   "en": "Four hundred forty-seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 448,
+   "ar": "أربعمائة وثمانية وأربعون",
+   "roman": "Arba'umi'a wa-thamaniya wa-arba'un",
+   "ne": "चार सय अठचालीस",
+   "en": "Four hundred forty-eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 449,
+   "ar": "أربعمائة وتسعة وأربعون",
+   "roman": "Arba'umi'a wa-tis'a wa-arba'un",
+   "ne": "चार सय उनन्चास",
+   "en": "Four hundred forty-nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 450,
+   "ar": "أربعمائة وخمسون",
+   "roman": "Arba'umi'a wa-khamsun",
+   "ne": "चार सय पचास",
+   "en": "Four hundred fifty",
+   "cat": "401-500"
+  },
+  {
+   "n": 451,
+   "ar": "أربعمائة وواحد وخمسون",
+   "roman": "Arba'umi'a wa-wahid wa-khamsun",
+   "ne": "चार सय एकाउन्न",
+   "en": "Four hundred fifty-one",
+   "cat": "401-500"
+  },
+  {
+   "n": 452,
+   "ar": "أربعمائة واثنان وخمسون",
+   "roman": "Arba'umi'a wa-ithnan wa-khamsun",
+   "ne": "चार सय बाउन्न",
+   "en": "Four hundred fifty-two",
+   "cat": "401-500"
+  },
+  {
+   "n": 453,
+   "ar": "أربعمائة وثلاثة وخمسون",
+   "roman": "Arba'umi'a wa-thalatha wa-khamsun",
+   "ne": "चार सय त्रिपन्न",
+   "en": "Four hundred fifty-three",
+   "cat": "401-500"
+  },
+  {
+   "n": 454,
+   "ar": "أربعمائة وأربعة وخمسون",
+   "roman": "Arba'umi'a wa-arba'a wa-khamsun",
+   "ne": "चार सय चवन्न",
+   "en": "Four hundred fifty-four",
+   "cat": "401-500"
+  },
+  {
+   "n": 455,
+   "ar": "أربعمائة وخمسة وخمسون",
+   "roman": "Arba'umi'a wa-khamsa wa-khamsun",
+   "ne": "चार सय पचपन्न",
+   "en": "Four hundred fifty-five",
+   "cat": "401-500"
+  },
+  {
+   "n": 456,
+   "ar": "أربعمائة وستة وخمسون",
+   "roman": "Arba'umi'a wa-sitta wa-khamsun",
+   "ne": "चार सय छपन्न",
+   "en": "Four hundred fifty-six",
+   "cat": "401-500"
+  },
+  {
+   "n": 457,
+   "ar": "أربعمائة وسبعة وخمسون",
+   "roman": "Arba'umi'a wa-sab'a wa-khamsun",
+   "ne": "चार सय सन्ताउन्न",
+   "en": "Four hundred fifty-seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 458,
+   "ar": "أربعمائة وثمانية وخمسون",
+   "roman": "Arba'umi'a wa-thamaniya wa-khamsun",
+   "ne": "चार सय अन्ठाउन्न",
+   "en": "Four hundred fifty-eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 459,
+   "ar": "أربعمائة وتسعة وخمسون",
+   "roman": "Arba'umi'a wa-tis'a wa-khamsun",
+   "ne": "चार सय उनन्साठी",
+   "en": "Four hundred fifty-nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 460,
+   "ar": "أربعمائة وستون",
+   "roman": "Arba'umi'a wa-sittun",
+   "ne": "चार सय साठी",
+   "en": "Four hundred sixty",
+   "cat": "401-500"
+  },
+  {
+   "n": 461,
+   "ar": "أربعمائة وواحد وستون",
+   "roman": "Arba'umi'a wa-wahid wa-sittun",
+   "ne": "चार सय एकसठ्ठी",
+   "en": "Four hundred sixty-one",
+   "cat": "401-500"
+  },
+  {
+   "n": 462,
+   "ar": "أربعمائة واثنان وستون",
+   "roman": "Arba'umi'a wa-ithnan wa-sittun",
+   "ne": "चार सय बयसठ्ठी",
+   "en": "Four hundred sixty-two",
+   "cat": "401-500"
+  },
+  {
+   "n": 463,
+   "ar": "أربعمائة وثلاثة وستون",
+   "roman": "Arba'umi'a wa-thalatha wa-sittun",
+   "ne": "चार सय त्रिसठ्ठी",
+   "en": "Four hundred sixty-three",
+   "cat": "401-500"
+  },
+  {
+   "n": 464,
+   "ar": "أربعمائة وأربعة وستون",
+   "roman": "Arba'umi'a wa-arba'a wa-sittun",
+   "ne": "चार सय चौंसठ्ठी",
+   "en": "Four hundred sixty-four",
+   "cat": "401-500"
+  },
+  {
+   "n": 465,
+   "ar": "أربعمائة وخمسة وستون",
+   "roman": "Arba'umi'a wa-khamsa wa-sittun",
+   "ne": "चार सय पैंसठ्ठी",
+   "en": "Four hundred sixty-five",
+   "cat": "401-500"
+  },
+  {
+   "n": 466,
+   "ar": "أربعمائة وستة وستون",
+   "roman": "Arba'umi'a wa-sitta wa-sittun",
+   "ne": "चार सय छयसठ्ठी",
+   "en": "Four hundred sixty-six",
+   "cat": "401-500"
+  },
+  {
+   "n": 467,
+   "ar": "أربعمائة وسبعة وستون",
+   "roman": "Arba'umi'a wa-sab'a wa-sittun",
+   "ne": "चार सय सतसठ्ठी",
+   "en": "Four hundred sixty-seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 468,
+   "ar": "أربعمائة وثمانية وستون",
+   "roman": "Arba'umi'a wa-thamaniya wa-sittun",
+   "ne": "चार सय अठसठ्ठी",
+   "en": "Four hundred sixty-eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 469,
+   "ar": "أربعمائة وتسعة وستون",
+   "roman": "Arba'umi'a wa-tis'a wa-sittun",
+   "ne": "चार सय उनन्सत्तरी",
+   "en": "Four hundred sixty-nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 470,
+   "ar": "أربعمائة وسبعون",
+   "roman": "Arba'umi'a wa-sab'un",
+   "ne": "चार सय सत्तरी",
+   "en": "Four hundred seventy",
+   "cat": "401-500"
+  },
+  {
+   "n": 471,
+   "ar": "أربعمائة وواحد وسبعون",
+   "roman": "Arba'umi'a wa-wahid wa-sab'un",
+   "ne": "चार सय एकहत्तर",
+   "en": "Four hundred seventy-one",
+   "cat": "401-500"
+  },
+  {
+   "n": 472,
+   "ar": "أربعمائة واثنان وسبعون",
+   "roman": "Arba'umi'a wa-ithnan wa-sab'un",
+   "ne": "चार सय बहत्तर",
+   "en": "Four hundred seventy-two",
+   "cat": "401-500"
+  },
+  {
+   "n": 473,
+   "ar": "أربعمائة وثلاثة وسبعون",
+   "roman": "Arba'umi'a wa-thalatha wa-sab'un",
+   "ne": "चार सय त्रिहत्तर",
+   "en": "Four hundred seventy-three",
+   "cat": "401-500"
+  },
+  {
+   "n": 474,
+   "ar": "أربعمائة وأربعة وسبعون",
+   "roman": "Arba'umi'a wa-arba'a wa-sab'un",
+   "ne": "चार सय चौहत्तर",
+   "en": "Four hundred seventy-four",
+   "cat": "401-500"
+  },
+  {
+   "n": 475,
+   "ar": "أربعمائة وخمسة وسبعون",
+   "roman": "Arba'umi'a wa-khamsa wa-sab'un",
+   "ne": "चार सय पचहत्तर",
+   "en": "Four hundred seventy-five",
+   "cat": "401-500"
+  },
+  {
+   "n": 476,
+   "ar": "أربعمائة وستة وسبعون",
+   "roman": "Arba'umi'a wa-sitta wa-sab'un",
+   "ne": "चार सय छयहत्तर",
+   "en": "Four hundred seventy-six",
+   "cat": "401-500"
+  },
+  {
+   "n": 477,
+   "ar": "أربعمائة وسبعة وسبعون",
+   "roman": "Arba'umi'a wa-sab'a wa-sab'un",
+   "ne": "चार सय सतहत्तर",
+   "en": "Four hundred seventy-seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 478,
+   "ar": "أربعمائة وثمانية وسبعون",
+   "roman": "Arba'umi'a wa-thamaniya wa-sab'un",
+   "ne": "चार सय अठहत्तर",
+   "en": "Four hundred seventy-eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 479,
+   "ar": "أربعمائة وتسعة وسبعون",
+   "roman": "Arba'umi'a wa-tis'a wa-sab'un",
+   "ne": "चार सय उनासी",
+   "en": "Four hundred seventy-nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 480,
+   "ar": "أربعمائة وثمانون",
+   "roman": "Arba'umi'a wa-thamanun",
+   "ne": "चार सय असी",
+   "en": "Four hundred eighty",
+   "cat": "401-500"
+  },
+  {
+   "n": 481,
+   "ar": "أربعمائة وواحد وثمانون",
+   "roman": "Arba'umi'a wa-wahid wa-thamanun",
+   "ne": "चार सय एकासी",
+   "en": "Four hundred eighty-one",
+   "cat": "401-500"
+  },
+  {
+   "n": 482,
+   "ar": "أربعمائة واثنان وثمانون",
+   "roman": "Arba'umi'a wa-ithnan wa-thamanun",
+   "ne": "चार सय बयासी",
+   "en": "Four hundred eighty-two",
+   "cat": "401-500"
+  },
+  {
+   "n": 483,
+   "ar": "أربعمائة وثلاثة وثمانون",
+   "roman": "Arba'umi'a wa-thalatha wa-thamanun",
+   "ne": "चार सय त्रियासी",
+   "en": "Four hundred eighty-three",
+   "cat": "401-500"
+  },
+  {
+   "n": 484,
+   "ar": "أربعمائة وأربعة وثمانون",
+   "roman": "Arba'umi'a wa-arba'a wa-thamanun",
+   "ne": "चार सय चौरासी",
+   "en": "Four hundred eighty-four",
+   "cat": "401-500"
+  },
+  {
+   "n": 485,
+   "ar": "أربعمائة وخمسة وثمانون",
+   "roman": "Arba'umi'a wa-khamsa wa-thamanun",
+   "ne": "चार सय पचासी",
+   "en": "Four hundred eighty-five",
+   "cat": "401-500"
+  },
+  {
+   "n": 486,
+   "ar": "أربعمائة وستة وثمانون",
+   "roman": "Arba'umi'a wa-sitta wa-thamanun",
+   "ne": "चार सय छयासी",
+   "en": "Four hundred eighty-six",
+   "cat": "401-500"
+  },
+  {
+   "n": 487,
+   "ar": "أربعمائة وسبعة وثمانون",
+   "roman": "Arba'umi'a wa-sab'a wa-thamanun",
+   "ne": "चार सय सतासी",
+   "en": "Four hundred eighty-seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 488,
+   "ar": "أربعمائة وثمانية وثمانون",
+   "roman": "Arba'umi'a wa-thamaniya wa-thamanun",
+   "ne": "चार सय अठासी",
+   "en": "Four hundred eighty-eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 489,
+   "ar": "أربعمائة وتسعة وثمانون",
+   "roman": "Arba'umi'a wa-tis'a wa-thamanun",
+   "ne": "चार सय उनान्नब्बे",
+   "en": "Four hundred eighty-nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 490,
+   "ar": "أربعمائة وتسعون",
+   "roman": "Arba'umi'a wa-tis'un",
+   "ne": "चार सय नब्बे",
+   "en": "Four hundred ninety",
+   "cat": "401-500"
+  },
+  {
+   "n": 491,
+   "ar": "أربعمائة وواحد وتسعون",
+   "roman": "Arba'umi'a wa-wahid wa-tis'un",
+   "ne": "चार सय एकान्नब्बे",
+   "en": "Four hundred ninety-one",
+   "cat": "401-500"
+  },
+  {
+   "n": 492,
+   "ar": "أربعمائة واثنان وتسعون",
+   "roman": "Arba'umi'a wa-ithnan wa-tis'un",
+   "ne": "चार सय बयान्नब्बे",
+   "en": "Four hundred ninety-two",
+   "cat": "401-500"
+  },
+  {
+   "n": 493,
+   "ar": "أربعمائة وثلاثة وتسعون",
+   "roman": "Arba'umi'a wa-thalatha wa-tis'un",
+   "ne": "चार सय त्रियान्नब्बे",
+   "en": "Four hundred ninety-three",
+   "cat": "401-500"
+  },
+  {
+   "n": 494,
+   "ar": "أربعمائة وأربعة وتسعون",
+   "roman": "Arba'umi'a wa-arba'a wa-tis'un",
+   "ne": "चार सय चौरान्नब्बे",
+   "en": "Four hundred ninety-four",
+   "cat": "401-500"
+  },
+  {
+   "n": 495,
+   "ar": "أربعمائة وخمسة وتسعون",
+   "roman": "Arba'umi'a wa-khamsa wa-tis'un",
+   "ne": "चार सय पन्चान्नब्बे",
+   "en": "Four hundred ninety-five",
+   "cat": "401-500"
+  },
+  {
+   "n": 496,
+   "ar": "أربعمائة وستة وتسعون",
+   "roman": "Arba'umi'a wa-sitta wa-tis'un",
+   "ne": "चार सय छयान्नब्बे",
+   "en": "Four hundred ninety-six",
+   "cat": "401-500"
+  },
+  {
+   "n": 497,
+   "ar": "أربعمائة وسبعة وتسعون",
+   "roman": "Arba'umi'a wa-sab'a wa-tis'un",
+   "ne": "चार सय सन्तान्नब्बे",
+   "en": "Four hundred ninety-seven",
+   "cat": "401-500"
+  },
+  {
+   "n": 498,
+   "ar": "أربعمائة وثمانية وتسعون",
+   "roman": "Arba'umi'a wa-thamaniya wa-tis'un",
+   "ne": "चार सय अन्ठान्नब्बे",
+   "en": "Four hundred ninety-eight",
+   "cat": "401-500"
+  },
+  {
+   "n": 499,
+   "ar": "أربعمائة وتسعة وتسعون",
+   "roman": "Arba'umi'a wa-tis'a wa-tis'un",
+   "ne": "चार सय उनान्सय",
+   "en": "Four hundred ninety-nine",
+   "cat": "401-500"
+  },
+  {
+   "n": 500,
+   "ar": "خمسمائة",
+   "roman": "Khamsumi'a",
+   "ne": "पाँच सय",
+   "en": "Five hundred",
+   "cat": "401-500"
+  },
+  {
+   "n": 1000,
+   "ar": "ألف",
+   "roman": "Alf",
+   "ne": "हजार",
+   "en": "One thousand",
+   "cat": "big"
+  },
+  {
+   "n": 10000,
+   "ar": "عشرة آلاف",
+   "roman": "Asharat alaf",
+   "ne": "दश हजार",
+   "en": "Ten thousand",
+   "cat": "big"
   }
  ]
 }
