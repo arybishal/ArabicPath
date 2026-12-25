@@ -1,0 +1,299 @@
+{
+ "version": 1,
+ "scenes": [
+  {
+   "title": "At the Shop",
+   "icon": "🛒",
+   "lines": [
+    {
+     "speaker": "Shopkeeper",
+     "ar": "مرحبا، تفضل",
+     "roman": "Marhaba, tafaddal",
+     "ne": "नमस्ते, आउनुहोस्"
+    },
+    {
+     "speaker": "You",
+     "ar": "أريد ماء من فضلك",
+     "roman": "Uridu ma' min fadlak",
+     "ne": "मलाई पानी चाहियो कृपया"
+    },
+    {
+     "speaker": "Shopkeeper",
+     "ar": "كم تريد؟",
+     "roman": "Kam turid?",
+     "ne": "कति चाहियो?"
+    },
+    {
+     "speaker": "You",
+     "ar": "واحد فقط، كم السعر؟",
+     "roman": "Wahid faqat, kam as-si'r?",
+     "ne": "एउटा मात्र, मूल्य कति?"
+    },
+    {
+     "speaker": "Shopkeeper",
+     "ar": "خمسة دراهم",
+     "roman": "Khamsa darahim",
+     "ne": "पाँच दिराम"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا لك",
+     "roman": "Shukran lak",
+     "ne": "धन्यवाद"
+    }
+   ]
+  },
+  {
+   "title": "Taxi",
+   "icon": "🚕",
+   "lines": [
+    {
+     "speaker": "Driver",
+     "ar": "إلى أين؟",
+     "roman": "Ila ayn?",
+     "ne": "कहाँ जाने?"
+    },
+    {
+     "speaker": "You",
+     "ar": "إلى السوق من فضلك",
+     "roman": "Ila as-suq min fadlak",
+     "ne": "बजारतिर कृपया"
+    },
+    {
+     "speaker": "Driver",
+     "ar": "حسنا، اركب",
+     "roman": "Hasanan, irkab",
+     "ne": "हुन्छ, बस्नुहोस्"
+    },
+    {
+     "speaker": "You",
+     "ar": "كم الأجرة؟",
+     "roman": "Kam al-ujra?",
+     "ne": "भाडा कति?"
+    },
+    {
+     "speaker": "Driver",
+     "ar": "عشرة دراهم",
+     "roman": "Ashara darahim",
+     "ne": "दश दिराम"
+    },
+    {
+     "speaker": "You",
+     "ar": "قف هنا، شكرا",
+     "roman": "Qif huna, shukran",
+     "ne": "यहाँ रोक्नुहोस्, धन्यवाद"
+    }
+   ]
+  },
+  {
+   "title": "Work Boss",
+   "icon": "👨‍💼",
+   "lines": [
+    {
+     "speaker": "Boss",
+     "ar": "صباح الخير، هل أنت جاهز؟",
+     "roman": "Sabah al-khayr, hal anta jahiz?",
+     "ne": "शुभ प्रभात, तयार हुनुहुन्छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "نعم، أنا جاهز",
+     "roman": "Na'am, ana jahiz",
+     "ne": "हो, म तयार छु"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "ابدأ الآن",
+     "roman": "Ibda' al-an",
+     "ne": "अहिले सुरु गर्नुहोस्"
+    },
+    {
+     "speaker": "You",
+     "ar": "متى ننتهي؟",
+     "roman": "Mata nantahi?",
+     "ne": "कहिले सकिन्छ?"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "في المساء إن شاء الله",
+     "roman": "Fi al-masa' in sha Allah",
+     "ne": "बेलुका, भगवानले चाहेमा"
+    },
+    {
+     "speaker": "You",
+     "ar": "حسنا، شكرا",
+     "roman": "Hasanan, shukran",
+     "ne": "हुन्छ, धन्यवाद"
+    }
+   ]
+  },
+  {
+   "title": "Hospital",
+   "icon": "🏥",
+   "lines": [
+    {
+     "speaker": "Doctor",
+     "ar": "ما المشكلة؟",
+     "roman": "Ma al-mushkila?",
+     "ne": "के समस्या छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "أنا مريض، عندي ألم هنا",
+     "roman": "Ana marid, indi alam huna",
+     "ne": "म बिरामी छु, यहाँ दुख्छ"
+    },
+    {
+     "speaker": "Doctor",
+     "ar": "منذ متى؟",
+     "roman": "Mundhu mata?",
+     "ne": "कहिलेदेखि?"
+    },
+    {
+     "speaker": "You",
+     "ar": "منذ أمس",
+     "roman": "Mundhu ams",
+     "ne": "हिजोदेखि"
+    },
+    {
+     "speaker": "Doctor",
+     "ar": "خذ هذا الدواء",
+     "roman": "Khudh hadha ad-dawa'",
+     "ne": "यो औषधि खानुहोस्"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا يا دكتور",
+     "roman": "Shukran ya duktor",
+     "ne": "धन्यवाद डाक्टर"
+    }
+   ]
+  },
+  {
+   "title": "Room",
+   "icon": "🛏️",
+   "lines": [
+    {
+     "speaker": "You",
+     "ar": "أين الغرفة؟",
+     "roman": "Ayna al-ghurfa?",
+     "ne": "कोठा कहाँ छ?"
+    },
+    {
+     "speaker": "Man",
+     "ar": "في الطابق الثاني",
+     "roman": "Fi at-tabiq ath-thani",
+     "ne": "दोस्रो तलामा"
+    },
+    {
+     "speaker": "You",
+     "ar": "المفتاح من فضلك",
+     "roman": "Al-miftah min fadlak",
+     "ne": "साँचो दिनुहोस् कृपया"
+    },
+    {
+     "speaker": "Man",
+     "ar": "تفضل، هذا هو المفتاح",
+     "roman": "Tafaddal, hadha huwa al-miftah",
+     "ne": "लिनुहोस्, यही हो साँचो"
+    },
+    {
+     "speaker": "You",
+     "ar": "هل يوجد ماء ساخن؟",
+     "roman": "Hal yujad ma' sakhin?",
+     "ne": "तातो पानी छ?"
+    },
+    {
+     "speaker": "Man",
+     "ar": "نعم، يوجد",
+     "roman": "Na'am, yujad",
+     "ne": "हो, छ"
+    }
+   ]
+  },
+  {
+   "title": "Phone Call",
+   "icon": "📞",
+   "lines": [
+    {
+     "speaker": "Friend",
+     "ar": "مرحبا، كيف حالك؟",
+     "roman": "Marhaba, kayfa halak?",
+     "ne": "नमस्ते, कस्तो हुनुहुन्छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "أنا بخير، شكرا",
+     "roman": "Ana bi-khayr, shukran",
+     "ne": "म ठीक छु, धन्यवाद"
+    },
+    {
+     "speaker": "Friend",
+     "ar": "أين أنت الآن؟",
+     "roman": "Ayna anta al-an?",
+     "ne": "अहिले कहाँ हुनुहुन्छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "أنا في العمل",
+     "roman": "Ana fi al-amal",
+     "ne": "म काममा छु"
+    },
+    {
+     "speaker": "Friend",
+     "ar": "اتصل بي غدا",
+     "roman": "Ittasil bi ghadan",
+     "ne": "भोलि मलाई फोन गर्नुहोस्"
+    },
+    {
+     "speaker": "You",
+     "ar": "حسنا، إلى اللقاء",
+     "roman": "Hasanan, ila al-liqa'",
+     "ne": "हुन्छ, फेरि भेटौंला"
+    }
+   ]
+  },
+  {
+   "title": "Salary & Leave",
+   "icon": "💰",
+   "lines": [
+    {
+     "speaker": "You",
+     "ar": "متى الراتب؟",
+     "roman": "Mata ar-ratib?",
+     "ne": "तलब कहिले आउँछ?"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "في نهاية الشهر",
+     "roman": "Fi nihayat ash-shahr",
+     "ne": "महिनाको अन्तमा"
+    },
+    {
+     "speaker": "You",
+     "ar": "أحتاج إجازة أسبوع",
+     "roman": "Ahtaju ijaza usbu'",
+     "ne": "मलाई एक हप्ता बिदा चाहियो"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "لماذا؟",
+     "roman": "Limadha?",
+     "ne": "किन?"
+    },
+    {
+     "speaker": "You",
+     "ar": "عائلتي في نيبال",
+     "roman": "A'ilati fi Nibal",
+     "ne": "मेरो परिवार नेपालमा छ"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "حسنا، قدم طلبا",
+     "roman": "Hasanan, qaddim talaban",
+     "ne": "हुन्छ, निवेदन दिनुहोस्"
+    }
+   ]
+  }
+ ]
+}

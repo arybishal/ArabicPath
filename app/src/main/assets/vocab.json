@@ -1,0 +1,886 @@
+{
+ "version": 1,
+ "target": 5000,
+ "words": [
+  {
+   "category": "Numbers",
+   "icon": "0️⃣",
+   "en": "Zero",
+   "ne": "शून्य",
+   "ar": "صفر",
+   "roman": "Sifr"
+  },
+  {
+   "category": "Numbers",
+   "icon": "1️⃣",
+   "en": "One",
+   "ne": "एक",
+   "ar": "واحد",
+   "roman": "Wahid"
+  },
+  {
+   "category": "Numbers",
+   "icon": "2️⃣",
+   "en": "Two",
+   "ne": "दुई",
+   "ar": "اثنان",
+   "roman": "Ithnan"
+  },
+  {
+   "category": "Numbers",
+   "icon": "3️⃣",
+   "en": "Three",
+   "ne": "तीन",
+   "ar": "ثلاثة",
+   "roman": "Thalatha"
+  },
+  {
+   "category": "Numbers",
+   "icon": "4️⃣",
+   "en": "Four",
+   "ne": "चार",
+   "ar": "أربعة",
+   "roman": "Arba'a"
+  },
+  {
+   "category": "Numbers",
+   "icon": "5️⃣",
+   "en": "Five",
+   "ne": "पाँच",
+   "ar": "خمسة",
+   "roman": "Khamsa"
+  },
+  {
+   "category": "Numbers",
+   "icon": "6️⃣",
+   "en": "Six",
+   "ne": "छ",
+   "ar": "ستة",
+   "roman": "Sitta"
+  },
+  {
+   "category": "Numbers",
+   "icon": "7️⃣",
+   "en": "Seven",
+   "ne": "सात",
+   "ar": "سبعة",
+   "roman": "Sab'a"
+  },
+  {
+   "category": "Numbers",
+   "icon": "8️⃣",
+   "en": "Eight",
+   "ne": "आठ",
+   "ar": "ثمانية",
+   "roman": "Thamaniya"
+  },
+  {
+   "category": "Numbers",
+   "icon": "9️⃣",
+   "en": "Nine",
+   "ne": "नौ",
+   "ar": "تسعة",
+   "roman": "Tis'a"
+  },
+  {
+   "category": "Numbers",
+   "icon": "🔟",
+   "en": "Ten",
+   "ne": "दश",
+   "ar": "عشرة",
+   "roman": "Ashara"
+  },
+  {
+   "category": "Numbers",
+   "icon": "💯",
+   "en": "Hundred",
+   "ne": "सय",
+   "ar": "مائة",
+   "roman": "Mi'a"
+  },
+  {
+   "category": "Numbers",
+   "icon": "🔢",
+   "en": "Thousand",
+   "ne": "हजार",
+   "ar": "ألف",
+   "roman": "Alf"
+  },
+  {
+   "category": "Numbers",
+   "icon": "½",
+   "en": "Half",
+   "ne": "आधा",
+   "ar": "نصف",
+   "roman": "Nisf"
+  },
+  {
+   "category": "Numbers",
+   "icon": "➕",
+   "en": "More",
+   "ne": "थप",
+   "ar": "أكثر",
+   "roman": "Akthar"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🥔",
+   "en": "Potato",
+   "ne": "आलु",
+   "ar": "بطاطس",
+   "roman": "Batatis"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🧅",
+   "en": "Onion",
+   "ne": "प्याज",
+   "ar": "بصل",
+   "roman": "Basal"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🍅",
+   "en": "Tomato",
+   "ne": "गोलभेडा",
+   "ar": "طماطم",
+   "roman": "Tamatim"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🥕",
+   "en": "Carrot",
+   "ne": "गाजर",
+   "ar": "جزر",
+   "roman": "Jazar"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🥒",
+   "en": "Cucumber",
+   "ne": "काँक्रो",
+   "ar": "خيار",
+   "roman": "Khiyar"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🧄",
+   "en": "Garlic",
+   "ne": "लसुन",
+   "ar": "ثوم",
+   "roman": "Thum"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🌶️",
+   "en": "Chili",
+   "ne": "खुर्सानी",
+   "ar": "فلفل حار",
+   "roman": "Filfil har"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🥬",
+   "en": "Cabbage",
+   "ne": "बन्दागोभी",
+   "ar": "ملفوف",
+   "roman": "Malfuf"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🍆",
+   "en": "Eggplant",
+   "ne": "भन्टा",
+   "ar": "باذنجان",
+   "roman": "Badhinjan"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🫑",
+   "en": "Capsicum",
+   "ne": "भेडे खुर्सानी",
+   "ar": "فلفل",
+   "roman": "Filfil"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🥦",
+   "en": "Broccoli",
+   "ne": "ब्रोकाउली",
+   "ar": "بروكلي",
+   "roman": "Brokli"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🍄",
+   "en": "Mushroom",
+   "ne": "च्याउ",
+   "ar": "فطر",
+   "roman": "Fitr"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🌽",
+   "en": "Corn",
+   "ne": "मकै",
+   "ar": "ذرة",
+   "roman": "Dhurra"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🫛",
+   "en": "Peas",
+   "ne": "केराउ",
+   "ar": "بازلاء",
+   "roman": "Bazilla"
+  },
+  {
+   "category": "Vegetables",
+   "icon": "🥗",
+   "en": "Salad",
+   "ne": "सलाद",
+   "ar": "سلطة",
+   "roman": "Salata"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍎",
+   "en": "Apple",
+   "ne": "स्याउ",
+   "ar": "تفاح",
+   "roman": "Tuffah"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍌",
+   "en": "Banana",
+   "ne": "केरा",
+   "ar": "موز",
+   "roman": "Mawz"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍊",
+   "en": "Orange",
+   "ne": "सुन्तला",
+   "ar": "برتقال",
+   "roman": "Burtuqal"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍇",
+   "en": "Grapes",
+   "ne": "अङ्गुर",
+   "ar": "عنب",
+   "roman": "Inab"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🥭",
+   "en": "Mango",
+   "ne": "आँप",
+   "ar": "مانجو",
+   "roman": "Manju"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍉",
+   "en": "Watermelon",
+   "ne": "खरबुजा",
+   "ar": "بطيخ",
+   "roman": "Bittikh"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍍",
+   "en": "Pineapple",
+   "ne": "भुइँकटहर",
+   "ar": "أناناس",
+   "roman": "Ananas"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍋",
+   "en": "Lemon",
+   "ne": "कागती",
+   "ar": "ليمون",
+   "roman": "Laymun"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍓",
+   "en": "Strawberry",
+   "ne": "स्ट्रबेरी",
+   "ar": "فراولة",
+   "roman": "Farawla"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍑",
+   "en": "Peach",
+   "ne": "आरु",
+   "ar": "خوخ",
+   "roman": "Khawkh"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍐",
+   "en": "Pear",
+   "ne": "नास्पाती",
+   "ar": "كمثرى",
+   "roman": "Kummathra"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🥥",
+   "en": "Coconut",
+   "ne": "नरिवल",
+   "ar": "جوز الهند",
+   "roman": "Jawz al-hind"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🍒",
+   "en": "Cherry",
+   "ne": "चेरी",
+   "ar": "كرز",
+   "roman": "Karaz"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🥝",
+   "en": "Kiwi",
+   "ne": "किवी",
+   "ar": "كيوي",
+   "roman": "Kiwi"
+  },
+  {
+   "category": "Fruits",
+   "icon": "🌴",
+   "en": "Dates",
+   "ne": "खजुर",
+   "ar": "تمر",
+   "roman": "Tamr"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "💧",
+   "en": "Water",
+   "ne": "पानी",
+   "ar": "ماء",
+   "roman": "Ma'"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🍞",
+   "en": "Bread",
+   "ne": "रोटी",
+   "ar": "خبز",
+   "roman": "Khubz"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🍚",
+   "en": "Rice",
+   "ne": "भात",
+   "ar": "أرز",
+   "roman": "Aruzz"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "☕",
+   "en": "Tea",
+   "ne": "चिया",
+   "ar": "شاي",
+   "roman": "Shay"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "☕",
+   "en": "Coffee",
+   "ne": "कफी",
+   "ar": "قهوة",
+   "roman": "Qahwa"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🥛",
+   "en": "Milk",
+   "ne": "दूध",
+   "ar": "حليب",
+   "roman": "Halib"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🏠",
+   "en": "House",
+   "ne": "घर",
+   "ar": "بيت",
+   "roman": "Bayt"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🚪",
+   "en": "Door",
+   "ne": "ढोका",
+   "ar": "باب",
+   "roman": "Bab"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🛏️",
+   "en": "Bed",
+   "ne": "ओछ्यान",
+   "ar": "سرير",
+   "roman": "Sarir"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "📱",
+   "en": "Phone",
+   "ne": "फोन",
+   "ar": "هاتف",
+   "roman": "Hatif"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "💰",
+   "en": "Money",
+   "ne": "पैसा",
+   "ar": "مال",
+   "roman": "Mal"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🛒",
+   "en": "Shop",
+   "ne": "पसल",
+   "ar": "محل",
+   "roman": "Mahall"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🚕",
+   "en": "Taxi",
+   "ne": "ट्याक्सी",
+   "ar": "تاكسي",
+   "roman": "Taksi"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🚌",
+   "en": "Bus",
+   "ne": "बस",
+   "ar": "حافلة",
+   "roman": "Hafila"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🏥",
+   "en": "Hospital",
+   "ne": "अस्पताल",
+   "ar": "مستشفى",
+   "roman": "Mustashfa"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "💼",
+   "en": "Work",
+   "ne": "काम",
+   "ar": "عمل",
+   "roman": "Amal"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "👨‍💼",
+   "en": "Boss",
+   "ne": "बोस",
+   "ar": "مدير",
+   "roman": "Mudir"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🕐",
+   "en": "Time",
+   "ne": "समय",
+   "ar": "وقت",
+   "roman": "Waqt"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🌅",
+   "en": "Morning",
+   "ne": "बिहान",
+   "ar": "صباح",
+   "roman": "Sabah"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🌙",
+   "en": "Night",
+   "ne": "राति",
+   "ar": "ليل",
+   "roman": "Layl"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "☀️",
+   "en": "Sun",
+   "ne": "घाम",
+   "ar": "شمس",
+   "roman": "Shams"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🌧️",
+   "en": "Rain",
+   "ne": "पानी पर्ने",
+   "ar": "مطر",
+   "roman": "Matar"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🔥",
+   "en": "Hot",
+   "ne": "तातो",
+   "ar": "حار",
+   "roman": "Har"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "❄️",
+   "en": "Cold",
+   "ne": "चिसो",
+   "ar": "بارد",
+   "roman": "Barid"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "👕",
+   "en": "Shirt",
+   "ne": "सर्ट",
+   "ar": "قميص",
+   "roman": "Qamis"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "👖",
+   "en": "Pants",
+   "ne": "पाइन्ट",
+   "ar": "بنطلون",
+   "roman": "Bantalun"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "👟",
+   "en": "Shoes",
+   "ne": "जुत्ता",
+   "ar": "حذاء",
+   "roman": "Hidha'"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🔑",
+   "en": "Key",
+   "ne": "साँचो",
+   "ar": "مفتاح",
+   "roman": "Miftah"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "👜",
+   "en": "Bag",
+   "ne": "झोला",
+   "ar": "حقيبة",
+   "roman": "Haqiba"
+  },
+  {
+   "category": "Daily Life",
+   "icon": "🧼",
+   "en": "Soap",
+   "ne": "साबुन",
+   "ar": "صابون",
+   "roman": "Sabun"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👨",
+   "en": "Man",
+   "ne": "मान्छे",
+   "ar": "رجل",
+   "roman": "Rajul"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👩",
+   "en": "Woman",
+   "ne": "महिला",
+   "ar": "امرأة",
+   "roman": "Imra'a"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👶",
+   "en": "Child",
+   "ne": "बच्चा",
+   "ar": "طفل",
+   "roman": "Tifl"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👨‍👩‍👧",
+   "en": "Family",
+   "ne": "परिवार",
+   "ar": "عائلة",
+   "roman": "A'ila"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👴",
+   "en": "Father",
+   "ne": "बुबा",
+   "ar": "أب",
+   "roman": "Ab"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👵",
+   "en": "Mother",
+   "ne": "आमा",
+   "ar": "أم",
+   "roman": "Umm"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👦",
+   "en": "Brother",
+   "ne": "दाजुभाइ",
+   "ar": "أخ",
+   "roman": "Akh"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👧",
+   "en": "Sister",
+   "ne": "दिदीबहिनी",
+   "ar": "أخت",
+   "roman": "Ukht"
+  },
+  {
+   "category": "People & Family",
+   "icon": "🧑‍🤝‍🧑",
+   "en": "Friend",
+   "ne": "साथी",
+   "ar": "صديق",
+   "roman": "Sadiq"
+  },
+  {
+   "category": "People & Family",
+   "icon": "👮",
+   "en": "Police",
+   "ne": "प्रहरी",
+   "ar": "شرطة",
+   "roman": "Shurta"
+  },
+  {
+   "category": "Places",
+   "icon": "🏙️",
+   "en": "City",
+   "ne": "सहर",
+   "ar": "مدينة",
+   "roman": "Madina"
+  },
+  {
+   "category": "Places",
+   "icon": "🛣️",
+   "en": "Road",
+   "ne": "बाटो",
+   "ar": "طريق",
+   "roman": "Tariq"
+  },
+  {
+   "category": "Places",
+   "icon": "🏪",
+   "en": "Market",
+   "ne": "बजार",
+   "ar": "سوق",
+   "roman": "Suq"
+  },
+  {
+   "category": "Places",
+   "icon": "🏨",
+   "en": "Hotel",
+   "ne": "होटल",
+   "ar": "فندق",
+   "roman": "Funduq"
+  },
+  {
+   "category": "Places",
+   "icon": "✈️",
+   "en": "Airport",
+   "ne": "विमानस्थल",
+   "ar": "مطار",
+   "roman": "Matar"
+  },
+  {
+   "category": "Places",
+   "icon": "🕌",
+   "en": "Mosque",
+   "ne": "मस्जिद",
+   "ar": "مسجد",
+   "roman": "Masjid"
+  },
+  {
+   "category": "Places",
+   "icon": "🏫",
+   "en": "School",
+   "ne": "विद्यालय",
+   "ar": "مدرسة",
+   "roman": "Madrasa"
+  },
+  {
+   "category": "Places",
+   "icon": "🏦",
+   "en": "Bank",
+   "ne": "बैंक",
+   "ar": "بنك",
+   "roman": "Bank"
+  },
+  {
+   "category": "Places",
+   "icon": "🏖️",
+   "en": "Beach",
+   "ne": "समुद्र किनार",
+   "ar": "شاطئ",
+   "roman": "Shati'"
+  },
+  {
+   "category": "Places",
+   "icon": "🏢",
+   "en": "Office",
+   "ne": "कार्यालय",
+   "ar": "مكتب",
+   "roman": "Maktab"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🚶",
+   "en": "Go",
+   "ne": "जानु",
+   "ar": "يذهب",
+   "roman": "Yadhhab"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🏃",
+   "en": "Come",
+   "ne": "आउनु",
+   "ar": "يأتي",
+   "roman": "Ya'ti"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🍽️",
+   "en": "Eat",
+   "ne": "खानु",
+   "ar": "يأكل",
+   "roman": "Ya'kul"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🥤",
+   "en": "Drink",
+   "ne": "पिउनु",
+   "ar": "يشرب",
+   "roman": "Yashrab"
+  },
+  {
+   "category": "Verbs",
+   "icon": "😴",
+   "en": "Sleep",
+   "ne": "सुत्नु",
+   "ar": "ينام",
+   "roman": "Yanam"
+  },
+  {
+   "category": "Verbs",
+   "icon": "💼",
+   "en": "Work (verb)",
+   "ne": "काम गर्नु",
+   "ar": "يعمل",
+   "roman": "Ya'mal"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🗣️",
+   "en": "Speak",
+   "ne": "बोल्नु",
+   "ar": "يتكلم",
+   "roman": "Yatakallam"
+  },
+  {
+   "category": "Verbs",
+   "icon": "👂",
+   "en": "Listen",
+   "ne": "सुन्नु",
+   "ar": "يسمع",
+   "roman": "Yasma'"
+  },
+  {
+   "category": "Verbs",
+   "icon": "👀",
+   "en": "See",
+   "ne": "हेर्नु",
+   "ar": "يرى",
+   "roman": "Yara"
+  },
+  {
+   "category": "Verbs",
+   "icon": "❤️",
+   "en": "Love",
+   "ne": "माया गर्नु",
+   "ar": "يحب",
+   "roman": "Yuhibb"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🛒",
+   "en": "Buy",
+   "ne": "किन्नु",
+   "ar": "يشتري",
+   "roman": "Yashtari"
+  },
+  {
+   "category": "Verbs",
+   "icon": "💵",
+   "en": "Pay",
+   "ne": "तिर्नु",
+   "ar": "يدفع",
+   "roman": "Yadfa'"
+  },
+  {
+   "category": "Verbs",
+   "icon": "⏳",
+   "en": "Wait",
+   "ne": "पर्खनु",
+   "ar": "ينتظر",
+   "roman": "Yantazir"
+  },
+  {
+   "category": "Verbs",
+   "icon": "🆘",
+   "en": "Help",
+   "ne": "मद्दत गर्नु",
+   "ar": "يساعد",
+   "roman": "Yusa'id"
+  },
+  {
+   "category": "Verbs",
+   "icon": "📞",
+   "en": "Call",
+   "ne": "फोन गर्नु",
+   "ar": "يتصل",
+   "roman": "Yattasil"
+  }
+ ]
+}
