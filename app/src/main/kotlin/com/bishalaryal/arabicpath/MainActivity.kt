@@ -107,7 +107,19 @@ val LESSONS = listOf(
         Phrase("اتصل بي", "Ittasil bi", "मलाई फोन गर्नुहोस्", "'Ittasil' = call."),
         Phrase("أين الغرفة؟", "Ayna al-ghurfa?", "कोठा कहाँ छ?", "'Ghurfa' = room."),
         Phrase("المفتاح من فضلك", "Al-miftah min fadlak", "साँचो दिनुहोस् कृपया", "'Miftah' = key."),
-        Phrase("إلى اللقاء", "Ila al-liqa'", "फेरि भेटौंला / बिदा", "Polite goodbye."))
+        Phrase("إلى اللقاء", "Ila al-liqa'", "फेरि भेटौंला / बिदा", "Polite goodbye."))),
+    Lesson("Family & People", "Unit 6 · People", listOf(
+        Phrase("عائلتي في نيبال", "A'ilati fi Nibal", "मेरो परिवार नेपालमा छ", "'A'ila' = family."),
+        Phrase("أمي", "Ummi", "मेरी आमा", "'Umm' = mother."),
+        Phrase("أبي", "Abi", "मेरा बुबा", "'Ab' = father."),
+        Phrase("عندي أخ", "Indi akh", "मेरो दाजु/भाइ छ", "'Akh' = brother."),
+        Phrase("أنا متزوج", "Ana mutazawwij", "म विवाहित छु", "For male speaker."))),
+    Lesson("Weather & Routine", "Unit 6 · People", listOf(
+        Phrase("الجو حار اليوم", "Al-jaww harr al-yawm", "आज मौसम तातो छ", "'Harr' = hot."),
+        Phrase("أستيقظ مبكرا", "Astayqizu mubakkiran", "म बिहानै उठ्छु", "'Mubakkiran' = early."),
+        Phrase("أذهب إلى العمل", "Adhhabu ila al-amal", "म काममा जान्छु", "'Amal' = work."),
+        Phrase("أعود في المساء", "A'udu fi al-masa'", "म बेलुका फर्कन्छु", "'Masa' = evening."),
+        Phrase("أنا تعبان", "Ana ta'ban", "म थाकेको छु", "'Ta'ban' = tired."))
     )
 )
 
@@ -158,7 +170,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     val handler = Handler(Looper.getMainLooper())
     val history = mutableListOf<String>(); var scrollView: ScrollView? = null
     val scrollPos = mutableMapOf<String, Int>(); var navigatingBack = false
-    val appVersion = "0.2.8"
+    val appVersion = "0.2.9"
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
 
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
