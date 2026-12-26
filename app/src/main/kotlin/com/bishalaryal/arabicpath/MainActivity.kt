@@ -178,7 +178,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     val handler = Handler(Looper.getMainLooper())
     val history = mutableListOf<String>(); var scrollView: ScrollView? = null
     val scrollPos = mutableMapOf<String, Int>(); var navigatingBack = false
-    val appVersion = "0.4.0"
+    val appVersion = "0.4.1"
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
 
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -508,9 +508,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, mascotBubble("Namaste! Start"), 14)
         add(content, tv("Unit 1 · Survival path", 15.3f, true, GREENDARK), 20)
         val screenW = resources.displayMetrics.widthPixels - dp(40)
-        val offsetDp = listOf(0, -70, 40, -70, 40, -70, 40, -70, 40, -70)
+        // One offset per lesson (12 lessons). Indexing is modulo-guarded so adding
+        // lessons can never crash the home screen again (v0.4.0 crash: 10 offsets, 12 lessons).
+        val offsetDp = listOf(0, -70, 40, -70, 40, -70, 40, -70, 40, -70, 40, -70)
+        fun offsetFor(i: Int) = offsetDp[i % offsetDp.size]
         val rowH = dp(78); val nodeSize = dp(54)
-        val points = LESSONS.indices.map { i -> Pair(screenW / 2f + dp(offsetDp[i]), (i * rowH + nodeSize / 2).toFloat()) }
+        val points = LESSONS.indices.map { i -> Pair(screenW / 2f + dp(offsetFor(i)), (i * rowH + nodeSize / 2).toFloat()) }
         val path = FrameLayout(this)
         path.addView(PathLineView(this, points), FrameLayout.LayoutParams(-1, rowH * LESSONS.size))
         for ((i, lesson) in LESSONS.withIndex()) {
@@ -526,17 +529,17 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     else { lessonIdx = i; itemIdx = 0; selected = -1; answered = false; show("lesson") }
                 } }
             path.addView(node, FrameLayout.LayoutParams(nodeSize, nodeSize).apply {
-                leftMargin = (screenW / 2 + dp(offsetDp[i]) - nodeSize / 2); topMargin = i * rowH })
+                leftMargin = (screenW / 2 + dp(offsetFor(i)) - nodeSize / 2); topMargin = i * rowH })
             val labelCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             labelCol.addView(tv(lesson.title, 18.8f, !locked, if (locked) MUTED else INK).apply {
                 maxLines = 2 })
             labelCol.addView(tv("Lesson ${i + 1} · 5 phrases", 15.3f, false, MUTED).apply {
                 maxLines = 2 })
-            val nodeCx = screenW / 2 + dp(offsetDp[i])
-            var labelLeft = if (offsetDp[i] <= 0) nodeCx + nodeSize / 2 + dp(14) else dp(0)
-            var labelW = if (offsetDp[i] <= 0) screenW - labelLeft else nodeCx - nodeSize / 2 - dp(14)
+            val nodeCx = screenW / 2 + dp(offsetFor(i))
+            var labelLeft = if (offsetFor(i) <= 0) nodeCx + nodeSize / 2 + dp(14) else dp(0)
+            var labelW = if (offsetFor(i) <= 0) screenW - labelLeft else nodeCx - nodeSize / 2 - dp(14)
             if (labelW < dp(175)) { // flip to open side so full label stays inside padding
-                if (offsetDp[i] <= 0) { labelW = nodeCx - nodeSize / 2 - dp(14); labelLeft = dp(0) }
+                if (offsetFor(i) <= 0) { labelW = nodeCx - nodeSize / 2 - dp(14); labelLeft = dp(0) }
                 else { labelLeft = nodeCx + nodeSize / 2 + dp(14); labelW = screenW - labelLeft }
             }
             path.addView(labelCol, FrameLayout.LayoutParams(labelW.coerceAtLeast(dp(80)), -2).apply {
