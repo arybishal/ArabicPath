@@ -351,7 +351,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     val handler = Handler(Looper.getMainLooper())
     val history = mutableListOf<String>(); var scrollView: ScrollView? = null
     val scrollPos = mutableMapOf<String, Int>(); var navigatingBack = false
-    val appVersion = "0.5.3"
+    // Read the real installed version from the package, never a hardcoded
+    // string: v0.5.4 shipped with appVersion="0.5.3", so the updater thought
+    // 0.5.4 was always newer and re-prompted on every open (updater loop).
+    val appVersion: String by lazy {
+        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.5.5" }
+        catch (e: Exception) { "0.5.5" } }
+    var updateCardShowing = false
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
     var quizType = "listening"; var quizIdx = 0; var quizAnswered = false; var quizSelected = -1
@@ -2965,7 +2971,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
     fun versionNewer(latest: String, current: String): Boolean {
         val a = latest.removePrefix("v").split(".").map { it.filter { c -> c.isDigit() }.toIntOrNull() ?: 0 }
-        val b = current.split(".").map { it.toIntOrNull() ?: 0 }
+        val b = current.removePrefix("v").split(".").map { it.filter { c -> c.isDigit() }.toIntOrNull() ?: 0 }
         for (i in 0 until maxOf(a.size, b.size)) { val x = a.getOrElse(i) { 0 }; val y = b.getOrElse(i) { 0 }
             if (x != y) return x > y }
         return false
@@ -2984,16 +2990,30 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 for (i in 0 until assets.length()) { val asset = assets.getJSONObject(i)
                     if (asset.optString("name").endsWith(".apk")) apkUrl = asset.optString("browser_download_url") }
                 runOnUiThread {
-                    if (!versionNewer(tag, appVersion)) { if (manual) toast("You are on the latest version ($appVersion).") }
-                    else if (!manual && store.optString("skipVersion") == tag) { }
+                    val cleanTag = tag.removePrefix("v")
+                    val skipped = store.optString("skipVersion").removePrefix("v") == cleanTag
+                    val snoozed = !manual && store.optString("updateLaterVersion").removePrefix("v") == cleanTag &&
+                        System.currentTimeMillis() - store.optLong("updateLaterAt", 0L) < 24L * 60 * 60 * 1000
+                    val alreadyDownloaded = !manual &&
+                        store.optString("updateDownloadedVersion").removePrefix("v") == cleanTag
+                    if (tag.isEmpty() || !versionNewer(tag, appVersion)) {
+                        if (manual) toast("You are on the latest version ($appVersion).") }
+                    else if (skipped) { if (manual) toast("Version $tag is skipped. A newer release will be shown.") }
+                    else if (snoozed || alreadyDownloaded) { }
                     else if (apkUrl.isEmpty()) { if (manual) toast("Update $tag found, but no APK attached yet.") }
-                    else showUpdateCard(tag, notes, apkUrl)
+                    else if (!updateCardShowing) showUpdateCard(tag, notes, apkUrl)
                 }
             } catch (e: Exception) { runOnUiThread { if (manual) toast("Update check failed: ${e.message}") } }
         }.start()
     }
     fun showUpdateCard(tag: String, notes: String, apkUrl: String) {
+        if (updateCardShowing) return
+        updateCardShowing = true
         val d = Dialog(this)
+        var acted = false
+        fun snooze() { store.put("updateLaterVersion", tag)
+            store.put("updateLaterAt", System.currentTimeMillis()); save() }
+        d.setOnDismissListener { updateCardShowing = false; if (!acted) snooze() }
         val glass = GradientDrawable().apply { shape = GradientDrawable.RECTANGLE
             setColor(Color.argb(242, 255, 253, 248)); cornerRadius = dp(28).toFloat()
             setStroke(dp(1), BORDER) }
@@ -3027,12 +3047,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         pager.addView(btn("Next ▶", SURFACE, GREEN, 42) { if (page < features.size - 1) page++; renderPage() },
             LinearLayout.LayoutParams(0, dp(42), 1f))
         col.addView(pager, lp(8))
-        col.addView(btn("Download & install", GREEN, WHITE, 54) { d.dismiss(); downloadUpdate(apkUrl) }, lp(14))
+        col.addView(btn("Download & install", GREEN, WHITE, 54) { acted = true; store.put("updateDownloadedVersion", tag); save(); d.dismiss(); downloadUpdate(apkUrl) }, lp(14))
         val r = row()
-        r.addView(btn("Later", SURFACE, INK, 46) { d.dismiss() },
+        r.addView(btn("Later", SURFACE, INK, 46) { acted = true; snooze(); d.dismiss() },
             LinearLayout.LayoutParams(0, dp(46), 1f).apply { rightMargin = dp(8) })
         r.addView(btn("Skip version", SURFACE, INK, 46) {
-            store.put("skipVersion", tag); save(); d.dismiss() }, LinearLayout.LayoutParams(0, dp(46), 1f))
+            acted = true; store.put("skipVersion", tag); save(); d.dismiss() }, LinearLayout.LayoutParams(0, dp(46), 1f))
         col.addView(r, lp(10)); d.setContentView(col)
         d.window?.setLayout((resources.displayMetrics.widthPixels * 0.92).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
         d.show()
