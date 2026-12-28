@@ -8,13 +8,18 @@ def run(cmd):
     r=subprocess.run(cmd,env=env,capture_output=True,text=True)
     if r.returncode!=0: print(r.stdout[-3000:]); print(r.stderr[-3000:]); raise SystemExit('FAILED '+cmd[0])
     return r
+import base64 as _b64
+for _f in glob.glob(PROJ+'/icons-src/*.png.b64'):
+    _out=PROJ+'/app/src/main/res/drawable-nodpi/'+os.path.basename(_f)[:-4]
+    os.makedirs(os.path.dirname(_out),exist_ok=True)
+    open(_out,'wb').write(_b64.b64decode(open(_f).read()))
 B=f'{PROJ}/build/app'
 if os.path.exists(B): shutil.rmtree(B)
 os.makedirs(B+'/classes'); os.makedirs(B+'/gen')
 run([BT+'/aapt2','compile','--dir',PROJ+'/app/src/main/res','-o',B+'/res.zip'])
 run([BT+'/aapt2','link','-o',B+'/linked.apk','-I',SDK+'/platforms/android-35/android.jar',
      '--manifest',PROJ+'/app/src/main/AndroidManifest.xml','--java',B+'/gen',
-     '-A',PROJ+'/app/src/main/assets','--min-sdk-version','28','--target-sdk-version','35','--version-code','24','--version-name','0.5.0',B+'/res.zip'])
+     '-A',PROJ+'/app/src/main/assets','--min-sdk-version','28','--target-sdk-version','35','--version-code','25','--version-name','0.5.1',B+'/res.zip'])
 kt=glob.glob(PROJ+'/app/src/main/kotlin/**/*.kt',recursive=True)
 run([HOME+'/workspace/tools/kotlinc/bin/kotlinc','-classpath',SDK+'/platforms/android-35/android.jar:'+HOME+'/workspace/tools/kotlinc/lib/kotlin-stdlib.jar',
      '-d',B+'/classes','-jvm-target','17']+kt)
@@ -34,7 +39,7 @@ run([BT+'/zipalign','-f','-p','4',B+'/unsigned.apk',B+'/aligned.apk'])
 props={}
 for line in open(PROJ+'/keys/key.properties'):
     if '=' in line: k,v=line.strip().split('=',1); props[k]=v
-out=HOME+'/workspace/ArabicPath-v0.5.0.apk'
+out=HOME+'/workspace/ArabicPath-v0.5.1.apk'
 run([BT+'/apksigner','sign','--ks',PROJ+'/keys/arabic-path-release.jks','--ks-key-alias',props['keyAlias'],
      '--ks-pass','pass:'+props['storePassword'],'--key-pass','pass:'+props['keyPassword'],
      '--v1-signing-enabled','true','--v2-signing-enabled','true','--out',out,B+'/aligned.apk'])

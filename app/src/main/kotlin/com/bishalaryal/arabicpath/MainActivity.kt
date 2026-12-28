@@ -348,7 +348,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     val handler = Handler(Looper.getMainLooper())
     val history = mutableListOf<String>(); var scrollView: ScrollView? = null
     val scrollPos = mutableMapOf<String, Int>(); var navigatingBack = false
-    val appVersion = "0.5.0"
+    val appVersion = "0.5.1"
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
     var quizType = "listening"; var quizIdx = 0; var quizAnswered = false; var quizSelected = -1
@@ -356,6 +356,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     var chunkIdx = 0; var audioSpeed = 1.0f; var convMode = "bilingual"; var shadowGap = false; var convCat = "Office (Boss / Supervisor)"
     var meaningVoiceNote = ""; val audioRowViews = mutableMapOf<Int, LinearLayout>()
     var waveView: WaveView? = null; var waveHandlerOn = false
+    var buildingScreen = false; var pendingShow: String? = null
+    var audioStepToken = 0; var nextScheduledToken = -1
+    var cachedScenes: List<JSONObject>? = null; var cachedNumbers: List<JSONObject>? = null
+    var cachedVocab: List<JSONObject>? = null
 
     fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     fun lp(top: Int = 0, bottom: Int = 0) = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(top); bottomMargin = dp(bottom) }
@@ -580,7 +584,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         playStep()
     }
     fun playStep() {
-        waitingGap = false
+        waitingGap = false; audioStepToken++
         if (audioStepIdx >= audioSteps.size) { finishAudio(); return }
         val step = audioSteps[audioStepIdx]; val gen = audioGen
         if (step.itemIdx >= 0) audioItem = step.itemIdx
@@ -588,6 +592,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (step.lang == "ar") {
             try {
                 val afd = assets.openFd("audio/" + md5Hex(step.text) + ".mp3")
+                try { bundledPlayer?.release() } catch (e: Exception) {}; bundledPlayer = null
                 val mp = MediaPlayer(); bundledPlayer = mp; pausedBundled = false
                 mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length); afd.close()
                 try { mp.playbackParams = mp.playbackParams.setSpeed(audioSpeed).setPitch(step.pitch) } catch (e: Exception) {}
@@ -596,8 +601,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     if (bundledPlayer === it) bundledPlayer = null
                     scheduleNextStep(gen, step.gapAfter)
                 }
-                mp.setOnErrorListener { _, _, _ -> scheduleNextStep(gen, 300); true }
-                mp.prepare(); mp.start(); return
+                mp.setOnErrorListener { _, _, _ -> if (bundledPlayer === mp) scheduleNextStep(gen, 300); true }
+                mp.setOnPreparedListener {
+                    if (bundledPlayer !== mp || gen != audioGen) { try { mp.release() } catch (e: Exception) {} }
+                    else if (audioPlaying && !audioPaused) { try { mp.start() } catch (e: Exception) { scheduleNextStep(gen, 300) } }
+                }
+                mp.prepareAsync(); return
             } catch (e: Exception) { /* no bundled file: phone Arabic voice below, labelled in UI */ }
         }
         // Meaning is ALWAYS heard: Nepali voice -> Hindi voice reading Devanagari -> English.
@@ -631,9 +640,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         tts?.speak(speakText, TextToSpeech.QUEUE_FLUSH, null, currentTtsId)
     }
     fun scheduleNextStep(gen: Int, gap: Long) {
-        if (gen == audioGen) waitingGap = true
+        if (gen != audioGen) return
+        val token = audioStepToken
+        if (nextScheduledToken == token) return
+        nextScheduledToken = token; waitingGap = true
         handler.postDelayed({
-            if (gen == audioGen && audioPlaying && !audioPaused) { audioStepIdx++; playStep() }
+            if (gen == audioGen && token == audioStepToken && audioPlaying && !audioPaused) { audioStepIdx++; playStep() }
         }, gap)
     }
     fun finishAudio() {
@@ -712,28 +724,44 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
+    fun cancelAnims(v: View) {
+        try { v.animate().cancel() } catch (e: Exception) {}
+        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) cancelAnims(v.getChildAt(i))
+    }
     fun show(s: String) {
+        if (buildingScreen) { pendingShow = s; return }
+        val prev = screen
+        if (prev == "audio" && s != "audio" && audioPlaying) stopAudio()
         rowPlayBtns.clear(); audioRowViews.clear(); waveView = null; gameGen++
         statusTv = null; arTv = null; subTv = null; countTv = null; progBar = null; mainPlayBtn = null
         scrollView?.let { scrollPos[screen] = it.scrollY }
         if (!navigatingBack && s != screen && history.lastOrNull() != screen) history.add(screen)
-        navigatingBack = false; screen = s; root.removeAllViews()
-        val scroll = ScrollView(this); scrollView = scroll; scroll.setBackgroundColor(PAPER)
+        navigatingBack = false; screen = s
+        // Build the new screen detached first, then swap in one step:
+        // the old screen is never drawn half-replaced (no overlap/ghost).
+        val scroll = ScrollView(this); scroll.setBackgroundColor(PAPER)
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(10), dp(20), dp(104)) }
-        scroll.addView(content); root.addView(scroll)
-        when (s) {
-            "learn" -> learnScreen(); "lesson" -> lessonScreen(); "speak" -> speakScreen()
-            "audio" -> audioScreen(); "saved" -> savedScreen(); "more" -> moreScreen()
-            "vocab" -> vocabScreen(); "ai" -> aiChatScreen(); "aisettings" -> aiSettingsScreen()
-            "basics" -> basicsScreen(); "letters" -> lettersScreen(); "letter" -> letterScreen()
-            "vowels" -> vowelsScreen(); "joining" -> joiningScreen(); "grammar" -> grammarScreen()
-            "reading" -> readingScreen(); "quiz" -> quizScreen(); "review" -> reviewScreen()
-            "games" -> gamesScreen(); "game" -> gameScreen(); "whiteboard" -> whiteboardScreen()
-            else -> learnScreen()
-        }
+        scroll.addView(content)
+        buildingScreen = true
+        try {
+            when (s) {
+                "learn" -> learnScreen(); "lesson" -> lessonScreen(); "speak" -> speakScreen()
+                "audio" -> audioScreen(); "saved" -> savedScreen(); "more" -> moreScreen()
+                "vocab" -> vocabScreen(); "ai" -> aiChatScreen(); "aisettings" -> aiSettingsScreen()
+                "basics" -> basicsScreen(); "letters" -> lettersScreen(); "letter" -> letterScreen()
+                "vowels" -> vowelsScreen(); "joining" -> joiningScreen(); "grammar" -> grammarScreen()
+                "reading" -> readingScreen(); "quiz" -> quizScreen(); "review" -> reviewScreen()
+                "games" -> gamesScreen(); "game" -> gameScreen(); "whiteboard" -> whiteboardScreen()
+                else -> learnScreen()
+            }
+        } finally { buildingScreen = false }
+        cancelAnims(root)
+        root.removeAllViews()
+        scrollView = scroll; root.addView(scroll)
         scroll.post { scroll.scrollTo(0, scrollPos[s] ?: 0) }
         root.addView(bottomNav(), FrameLayout.LayoutParams(-1, dp(68)).apply { gravity = Gravity.BOTTOM })
+        pendingShow?.let { p -> pendingShow = null; if (p != s) handler.post { show(p) } }
     }
     fun goBack() {
         if (history.isEmpty()) { if (screen != "learn") { navigatingBack = true; show("learn") } else finish(); return }
@@ -1867,10 +1895,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, actions, 14)
     }
     fun roleplayScenes(): List<JSONObject> {
-        return try {
+        cachedScenes?.let { return it }
+        val out = try {
             val arr = JSONObject(assets.open("roleplay.json").bufferedReader().readText()).optJSONArray("scenes") ?: JSONArray()
             (0 until arr.length()).map { arr.getJSONObject(it) }
         } catch (e: Exception) { emptyList() }
+        cachedScenes = out; return out
     }
     fun audioItems(): List<Phrase> {
         if (audioLesson >= 0) return LESSONS[audioLesson].items
@@ -1881,10 +1911,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 Phrase(o.optString("ar"), o.optString("roman"), o.optString("ne"), o.optString("speaker")) }
         }
         return try {
-            val arr = JSONObject(assets.open("numbers.json").bufferedReader().readText()).optJSONArray("numbers") ?: JSONArray()
+            val all = cachedNumbers ?: run {
+                val arr = JSONObject(assets.open("numbers.json").bufferedReader().readText()).optJSONArray("numbers") ?: JSONArray()
+                (0 until arr.length()).map { arr.getJSONObject(it) }.also { cachedNumbers = it } }
             val cat = NUMBER_CATS[numberCat].second
-            (0 until arr.length()).map { arr.getJSONObject(it) }
-                .filter { it.optString("cat") == cat }
+            all.filter { it.optString("cat") == cat }
                 .map { o -> Phrase(o.optString("ar"), o.optString("roman"),
                     "${o.optInt("n")} · ${o.optString("ne")} · ${o.optString("en")}", "", o.optString("ne")) }
         } catch (e: Exception) { emptyList() }
@@ -2069,11 +2100,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
 
     fun loadVocab(): List<JSONObject> {
-        return try {
+        cachedVocab?.let { return it }
+        val out = try {
             val text = assets.open("vocab.json").bufferedReader().readText()
             val arr = JSONObject(text).optJSONArray("words") ?: JSONArray()
             (0 until arr.length()).map { arr.getJSONObject(it) }
         } catch (e: Exception) { emptyList() }
+        cachedVocab = out; return out
     }
     fun vocabScreen() {
         val words = loadVocab()
@@ -2246,9 +2279,18 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun spinner(items: List<String>, selected: Int, onPick: (Int) -> Unit): Spinner {
         val sp = Spinner(this)
         sp.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, items)
-        sp.setSelection(selected.coerceIn(0, maxOf(0, items.size - 1)))
+        val initial = selected.coerceIn(0, maxOf(0, items.size - 1))
+        sp.setSelection(initial)
+        // Android fires onItemSelected once for the initial selection when the
+        // spinner attaches. Acting on it rebuilt the Audio screen forever
+        // (each picker flipped the selection and called show("audio") again),
+        // which hung the app with overlapping screens. Only real changes count.
+        var lastPos = initial
         sp.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) { onPick(pos) }
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) {
+                if (pos == lastPos) return
+                lastPos = pos; onPick(pos)
+            }
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
         return sp
