@@ -41,7 +41,8 @@
      "roman": "Shukran lak",
      "ne": "धन्यवाद"
     }
-   ]
+   ],
+   "category": "Shop — Shopkeeper & Customer"
   },
   {
    "title": "Taxi",
@@ -83,7 +84,8 @@
      "roman": "Qif huna, shukran",
      "ne": "यहाँ रोक्नुहोस्, धन्यवाद"
     }
-   ]
+   ],
+   "category": "Outside / Street People"
   },
   {
    "title": "Work Boss",
@@ -125,7 +127,8 @@
      "roman": "Hasanan, shukran",
      "ne": "हुन्छ, धन्यवाद"
     }
-   ]
+   ],
+   "category": "Office (Boss / Supervisor)"
   },
   {
    "title": "Hospital",
@@ -167,7 +170,8 @@
      "roman": "Shukran ya duktor",
      "ne": "धन्यवाद डाक्टर"
     }
-   ]
+   ],
+   "category": "Hospital / Clinic"
   },
   {
    "title": "Room",
@@ -209,7 +213,8 @@
      "roman": "Na'am, yujad",
      "ne": "हो, छ"
     }
-   ]
+   ],
+   "category": "Outside / Street People"
   },
   {
    "title": "Phone Call",
@@ -251,7 +256,8 @@
      "roman": "Hasanan, ila al-liqa'",
      "ne": "हुन्छ, फेरि भेटौंला"
     }
-   ]
+   ],
+   "category": "Phone Call"
   },
   {
    "title": "Salary & Leave",
@@ -292,6 +298,667 @@
      "ar": "حسنا، قدم طلبا",
      "roman": "Hasanan, qaddim talaban",
      "ne": "हुन्छ, निवेदन दिनुहोस्"
+    }
+   ],
+   "category": "Salary / Leave / Overtime"
+  },
+  {
+   "title": "Boss Asks Your Work",
+   "icon": "🏭",
+   "lines": [
+    {
+     "speaker": "Boss",
+     "ar": "بيشال، ماذا تعمل الآن؟",
+     "roman": "Bishal, madha ta'mal al-an?",
+     "ne": "बिशाल, अहिले के काम गर्दैछौ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "أنا أعمل في المستودع",
+     "roman": "Ana a'malu fi al-mustawda'",
+     "ne": "म गोदाममा काम गर्दैछु"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "هل انتهيت من الطلب؟",
+     "roman": "Hal intahayta min at-talab?",
+     "ne": "अर्डर सक्यौ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "ليس بعد، أحتاج ساعة",
+     "roman": "Laysa ba'd, ahtaju sa'a",
+     "ne": "अहिले छैन, एक घण्टा चाहिन्छ"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "أسرع من فضلك",
+     "roman": "Asri' min fadlak",
+     "ne": "छिटो गर कृपया"
+    },
+    {
+     "speaker": "You",
+     "ar": "حاضر، سأكمل الآن",
+     "roman": "Hadir, sa-ukmil al-an",
+     "ne": "हुन्छ, अहिले नै सकाउँछु"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "جيد، أخبرني عند الانتهاء",
+     "roman": "Jayyid, akhbirni inda al-intiha'",
+     "ne": "राम्रो, सकिएपछि मलाई भन"
+    },
+    {
+     "speaker": "You",
+     "ar": "نعم، سأخبرك",
+     "roman": "Na'am, sa-ukhbiruk",
+     "ne": "हुन्छ, म भन्छु"
+    }
+   ],
+   "category": "Office (Boss / Supervisor)"
+  },
+  {
+   "title": "Salary, Overtime & Leave",
+   "icon": "💰",
+   "lines": [
+    {
+     "speaker": "You",
+     "ar": "أريد أن أتكلم عن الراتب",
+     "roman": "Uridu an atakallam an ar-ratib",
+     "ne": "म तलबबारे कुरा गर्न चाहन्छु"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "تفضل، ما المشكلة؟",
+     "roman": "Tafaddal, ma al-mushkila?",
+     "ne": "भन, के समस्या छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "الراتب متأخر هذا الشهر",
+     "roman": "Ar-ratib muta'akhkhir hadha ash-shahr",
+     "ne": "यो महिना तलब ढिला भयो"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "سينزل غدا إن شاء الله",
+     "roman": "Sa-yanzil ghadan in sha Allah",
+     "ne": "भोलि आउँछ, भगवानले चाहेमा"
+    },
+    {
+     "speaker": "You",
+     "ar": "وهل يوجد عمل إضافي؟",
+     "roman": "Wa hal yujad amal idafi?",
+     "ne": "अनि ओभरटाइम छ?"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "نعم، ساعتان كل يوم",
+     "roman": "Na'am, sa'atan kull yawm",
+     "ne": "छ, हरेक दिन दुई घण्टा"
+    },
+    {
+     "speaker": "You",
+     "ar": "أحتاج إجازة أسبوعا",
+     "roman": "Ahtaju ijaza usbu'an",
+     "ne": "मलाई एक हप्ता बिदा चाहियो"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "قدم الطلب أولا",
+     "roman": "Qaddim at-talab awwalan",
+     "ne": "पहिला निवेदन देऊ"
+    }
+   ],
+   "category": "Salary / Leave / Overtime"
+  },
+  {
+   "title": "Safety at Work",
+   "icon": "⛑️",
+   "lines": [
+    {
+     "speaker": "Supervisor",
+     "ar": "البس الخوذة دائما",
+     "roman": "Ilbas al-khawdha da'iman",
+     "ne": "सधैं हेलमेट लगाऊ"
+    },
+    {
+     "speaker": "You",
+     "ar": "حاضر، أين الخوذة؟",
+     "roman": "Hadir, ayna al-khawdha?",
+     "ne": "हुन्छ, हेलमेट कहाँ छ?"
+    },
+    {
+     "speaker": "Supervisor",
+     "ar": "في المكتب، وخذ القفازات",
+     "roman": "Fi al-maktab, wa khudh al-quffazat",
+     "ne": "अफिसमा, पन्जा पनि लेऊ"
+    },
+    {
+     "speaker": "You",
+     "ar": "هل هذا المكان خطير؟",
+     "roman": "Hal hadha al-makan khatir?",
+     "ne": "यो ठाउँ खतरनाक छ?"
+    },
+    {
+     "speaker": "Supervisor",
+     "ar": "نعم، انتبه جيدا",
+     "roman": "Na'am, intabih jayyidan",
+     "ne": "हो, राम्रोसँग ध्यान देऊ"
+    },
+    {
+     "speaker": "You",
+     "ar": "فهمت، شكرا لك",
+     "roman": "Fahimt, shukran lak",
+     "ne": "बुझेँ, धन्यवाद"
+    },
+    {
+     "speaker": "Supervisor",
+     "ar": "إذا تعبت، استرح قليلا",
+     "roman": "Idha ta'ibt, istarih qalilan",
+     "ne": "थाक्यौ भने अलिकति आराम गर"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا، سأنتبه",
+     "roman": "Shukran, sa-antabih",
+     "ne": "धन्यवाद, म ध्यान दिन्छु"
+    }
+   ],
+   "category": "Safety at Work"
+  },
+  {
+   "title": "At the Restaurant",
+   "icon": "🍽️",
+   "lines": [
+    {
+     "speaker": "Waiter",
+     "ar": "أهلا بك، ماذا تريد؟",
+     "roman": "Ahlan bik, madha turid?",
+     "ne": "स्वागत छ, के चाहियो?"
+    },
+    {
+     "speaker": "You",
+     "ar": "أريد أرزا ودجاجا",
+     "roman": "Uridu ruzzan wa dajajan",
+     "ne": "मलाई भात र कुखुरा चाहियो"
+    },
+    {
+     "speaker": "Waiter",
+     "ar": "هل تريد حارا؟",
+     "roman": "Hal turid harran?",
+     "ne": "पिरो चाहियो?"
+    },
+    {
+     "speaker": "You",
+     "ar": "قليلا فقط، من فضلك",
+     "roman": "Qalilan faqat, min fadlak",
+     "ne": "थोरै मात्र, कृपया"
+    },
+    {
+     "speaker": "Waiter",
+     "ar": "وماذا تشرب؟",
+     "roman": "Wa madha tashrab?",
+     "ne": "अनि के पिउँछौ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "ماء بارد من فضلك",
+     "roman": "Maa' barid min fadlak",
+     "ne": "चिसो पानी दिनुहोस्"
+    },
+    {
+     "speaker": "Waiter",
+     "ar": "حاضر، خمس دقائق",
+     "roman": "Hadir, khams daqa'iq",
+     "ne": "हुन्छ, पाँच मिनेट"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا، الطعام لذيذ",
+     "roman": "Shukran, at-ta'am ladhidh",
+     "ne": "धन्यवाद, खाना मिठो छ"
+    }
+   ],
+   "category": "Restaurant"
+  },
+  {
+   "title": "Asking Directions",
+   "icon": "🧭",
+   "lines": [
+    {
+     "speaker": "You",
+     "ar": "عفوا، أين السوق؟",
+     "roman": "Afwan, ayna as-suq?",
+     "ne": "माफ गर्नुहोस्, बजार कहाँ छ?"
+    },
+    {
+     "speaker": "Man",
+     "ar": "امش مستقيما ثم يمين",
+     "roman": "Imshi mustaqiman thumma yamin",
+     "ne": "सिधा जाऊ, अनि दायाँ"
+    },
+    {
+     "speaker": "You",
+     "ar": "هل هو بعيد؟",
+     "roman": "Hal huwa ba'id?",
+     "ne": "टाढा छ?"
+    },
+    {
+     "speaker": "Man",
+     "ar": "لا، خمس دقائق مشيا",
+     "roman": "La, khams daqa'iq mashyan",
+     "ne": "छैन, हिँडेर पाँच मिनेट"
+    },
+    {
+     "speaker": "You",
+     "ar": "وأين محطة الحافلات؟",
+     "roman": "Wa ayna mahattat al-hafilat?",
+     "ne": "अनि बस स्टेसन कहाँ छ?"
+    },
+    {
+     "speaker": "Man",
+     "ar": "بجانب السوق",
+     "roman": "Bi-janib as-suq",
+     "ne": "बजारको छेउमा"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا جزيلا لك",
+     "roman": "Shukran jazeelan lak",
+     "ne": "धेरै धन्यवाद"
+    },
+    {
+     "speaker": "Man",
+     "ar": "العفو، بالتوفيق",
+     "roman": "Al-afw, bit-tawfeeq",
+     "ne": "केही छैन, शुभकामना"
+    }
+   ],
+   "category": "Outside / Street People"
+  },
+  {
+   "title": "Salesman: Customer Asks Price",
+   "icon": "🏷️",
+   "category": "Shop — Salesman",
+   "lines": [
+    {
+     "speaker": "Customer",
+     "ar": "كم السعر؟",
+     "roman": "Kam as-si'r?",
+     "ne": "कति हो? मूल्य कति?"
+    },
+    {
+     "speaker": "You",
+     "ar": "هذا بخمسين درهما",
+     "roman": "Hadha bi-khamsin dirhaman",
+     "ne": "यो पचास दिराम हो"
+    },
+    {
+     "speaker": "Customer",
+     "ar": "غالي جدا، هل يوجد خصم؟",
+     "roman": "Ghali jiddan, hal yujad khasm?",
+     "ne": "धेरै महँगो, छुट छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "أعطيك بأربعين",
+     "roman": "U'teeka bi-arba'in",
+     "ne": "चालीसमा दिन्छु"
+    },
+    {
+     "speaker": "Customer",
+     "ar": "هل يوجد مقاس أصغر؟",
+     "roman": "Hal yujad maqas asghar?",
+     "ne": "सानो साइज छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "نعم، تفضل هذا",
+     "roman": "Na'am, tafaddal hadha",
+     "ne": "छ, यो लिनुहोस्"
+    },
+    {
+     "speaker": "Customer",
+     "ar": "سأدفع بالبطاقة",
+     "roman": "Sa-adfa' bil-bitaqa",
+     "ne": "कार्डले तिर्छु"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا، أهلا بك دائما",
+     "roman": "Shukran, ahlan bik da'iman",
+     "ne": "धन्यवाद, फेरि आउनुहोस्"
+    }
+   ]
+  },
+  {
+   "title": "Salesman: Sizes & Colours",
+   "icon": "👕",
+   "category": "Shop — Salesman",
+   "lines": [
+    {
+     "speaker": "Customer",
+     "ar": "أريد هذا بلون آخر",
+     "roman": "Uridu hadha bi-lawn aakhar",
+     "ne": "यो अर्को रङमा चाहियो"
+    },
+    {
+     "speaker": "You",
+     "ar": "يوجد أسود وأبيض",
+     "roman": "Yujad aswad wa abyad",
+     "ne": "कालो र सेतो छ"
+    },
+    {
+     "speaker": "Customer",
+     "ar": "أعطني الأسود، مقاس وسط",
+     "roman": "A'tini al-aswad, maqas wasat",
+     "ne": "कालो दिनुहोस्, मिडियम साइज"
+    },
+    {
+     "speaker": "You",
+     "ar": "لحظة من فضلك",
+     "roman": "Lahza min fadlak",
+     "ne": "एकछिन कृपया"
+    },
+    {
+     "speaker": "Customer",
+     "ar": "هل يمكنني التجربة؟",
+     "roman": "Hal yumkinuni at-tajriba?",
+     "ne": "लगाएर हेर्न मिल्छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "نعم، غرفة التجربة هناك",
+     "roman": "Na'am, ghurfat at-tajriba hunak",
+     "ne": "मिल्छ, ट्रायल रुम त्यहाँ छ"
+    },
+    {
+     "speaker": "Customer",
+     "ar": "ممتاز، سآخذه",
+     "roman": "Mumtaz, sa-aakhudhuh",
+     "ne": "राम्रो छ, यो लिन्छु"
+    },
+    {
+     "speaker": "You",
+     "ar": "تفضل، شكرا لك",
+     "roman": "Tafaddal, shukran lak",
+     "ne": "लिनुहोस्, धन्यवाद"
+    }
+   ]
+  },
+  {
+   "title": "Colleague Chat at Office",
+   "icon": "👥",
+   "category": "Office Staff (Colleagues)",
+   "lines": [
+    {
+     "speaker": "Colleague",
+     "ar": "صباح الخير، كيف العمل؟",
+     "roman": "Sabah al-khayr, kayfa al-amal?",
+     "ne": "शुभ प्रभात, काम कस्तो छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "الحمد لله، كل شيء جيد",
+     "roman": "Al-hamdu lillah, kullu shay' jayyid",
+     "ne": "ठीक छ, सबै राम्रो छ"
+    },
+    {
+     "speaker": "Colleague",
+     "ar": "هل شربت الشاي؟",
+     "roman": "Hal sharibta ash-shay?",
+     "ne": "चिया खायौ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "ليس بعد، نشرب معا؟",
+     "roman": "Laysa ba'd, nashrab ma'an?",
+     "ne": "अहिले छैन, सँगै पिउने?"
+    },
+    {
+     "speaker": "Colleague",
+     "ar": "نعم، بعد الاجتماع",
+     "roman": "Na'am, ba'd al-ijtima'",
+     "ne": "हुन्छ, मिटिङपछि"
+    },
+    {
+     "speaker": "You",
+     "ar": "متى الاجتماع؟",
+     "roman": "Mata al-ijtima'?",
+     "ne": "मिटिङ कहिले हो?"
+    },
+    {
+     "speaker": "Colleague",
+     "ar": "في الساعة العاشرة",
+     "roman": "Fi as-sa'a al-ashira",
+     "ne": "दश बजे"
+    },
+    {
+     "speaker": "You",
+     "ar": "حسنا، أراك هناك",
+     "roman": "Hasanan, araka hunak",
+     "ne": "हुन्छ, त्यहाँ भेटौं"
+    }
+   ]
+  },
+  {
+   "title": "At the Clinic Reception",
+   "icon": "🏥",
+   "category": "Hospital / Clinic",
+   "lines": [
+    {
+     "speaker": "Reception",
+     "ar": "أهلا، هل عندك موعد؟",
+     "roman": "Ahlan, hal indak maw'id?",
+     "ne": "नमस्ते, अपोइन्टमेन्ट छ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "نعم، في الساعة تسعة",
+     "roman": "Na'am, fi as-sa'a tis'a",
+     "ne": "छ, नौ बजे"
+    },
+    {
+     "speaker": "Reception",
+     "ar": "أعطني بطاقة التأمين",
+     "roman": "A'tini bitaqat at-ta'min",
+     "ne": "बिमा कार्ड दिनुहोस्"
+    },
+    {
+     "speaker": "You",
+     "ar": "تفضل، هذه بطاقتي",
+     "roman": "Tafaddal, hadhihi bitaqati",
+     "ne": "लिनुहोस्, यो मेरो कार्ड"
+    },
+    {
+     "speaker": "Reception",
+     "ar": "انتظر قليلا من فضلك",
+     "roman": "Intazir qalilan min fadlak",
+     "ne": "अलिकति पर्खनुहोस्"
+    },
+    {
+     "speaker": "You",
+     "ar": "كم أنتظر؟",
+     "roman": "Kam antazir?",
+     "ne": "कति पर्खने?"
+    },
+    {
+     "speaker": "Reception",
+     "ar": "عشر دقائق فقط",
+     "roman": "Ashr daqa'iq faqat",
+     "ne": "दश मिनेट मात्र"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا لك",
+     "roman": "Shukran lak",
+     "ne": "धन्यवाद"
+    }
+   ]
+  },
+  {
+   "title": "Tea Shop & Snacks",
+   "icon": "☕",
+   "category": "Restaurant",
+   "lines": [
+    {
+     "speaker": "Waiter",
+     "ar": "ماذا تشرب اليوم؟",
+     "roman": "Madha tashrab al-yawm?",
+     "ne": "आज के पिउँछौ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "شاي بالحليب، قليل السكر",
+     "roman": "Shay bil-haleeb, qalil as-sukkar",
+     "ne": "दूध चिया, थोरै चिनी"
+    },
+    {
+     "speaker": "Waiter",
+     "ar": "هل تريد خبزا؟",
+     "roman": "Hal turid khubzan?",
+     "ne": "रोटी चाहियो?"
+    },
+    {
+     "speaker": "You",
+     "ar": "نعم، واحد فقط",
+     "roman": "Na'am, wahid faqat",
+     "ne": "चाहियो, एउटा मात्र"
+    },
+    {
+     "speaker": "Waiter",
+     "ar": "حاضر، دقيقتان",
+     "roman": "Hadir, daqeeqatan",
+     "ne": "हुन्छ, दुई मिनेट"
+    },
+    {
+     "speaker": "You",
+     "ar": "كم الحساب؟",
+     "roman": "Kam al-hisab?",
+     "ne": "हिसाब कति भयो?"
+    },
+    {
+     "speaker": "Waiter",
+     "ar": "عشرة دراهم",
+     "roman": "Ashara darahim",
+     "ne": "दश दिराम"
+    },
+    {
+     "speaker": "You",
+     "ar": "تفضل، شكرا",
+     "roman": "Tafaddal, shukran",
+     "ne": "लिनुहोस्, धन्यवाद"
+    }
+   ]
+  },
+  {
+   "title": "Calling the Boss",
+   "icon": "📞",
+   "category": "Phone Call",
+   "lines": [
+    {
+     "speaker": "Boss",
+     "ar": "مرحبا، من معي؟",
+     "roman": "Marhaba, man ma'i?",
+     "ne": "हेलो, को बोल्नुभएको?"
+    },
+    {
+     "speaker": "You",
+     "ar": "أنا بيشال، من الشركة",
+     "roman": "Ana Bishal, min ash-sharika",
+     "ne": "म बिशाल, कम्पनीबाट"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "نعم بيشال، تفضل",
+     "roman": "Na'am Bishal, tafaddal",
+     "ne": "भन बिशाल"
+    },
+    {
+     "speaker": "You",
+     "ar": "أنا مريض اليوم",
+     "roman": "Ana marid al-yawm",
+     "ne": "म आज बिरामी छु"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "هل ذهبت إلى الطبيب؟",
+     "roman": "Hal dhahabta ila at-tabeeb?",
+     "ne": "डाक्टरकहाँ गयौ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "نعم، أحتاج يوم راحة",
+     "roman": "Na'am, ahtaju yawm raha",
+     "ne": "गएँ, एक दिन आराम चाहियो"
+    },
+    {
+     "speaker": "Boss",
+     "ar": "لا بأس، استرح اليوم",
+     "roman": "La ba's, istarih al-yawm",
+     "ne": "ठीक छ, आज आराम गर"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا يا مدير",
+     "roman": "Shukran ya mudeer",
+     "ne": "धन्यवाद सर"
+    }
+   ]
+  },
+  {
+   "title": "Tools & Machine Safety",
+   "icon": "🔧",
+   "category": "Safety at Work",
+   "lines": [
+    {
+     "speaker": "Supervisor",
+     "ar": "هل تعرف هذه الآلة؟",
+     "roman": "Hal ta'rif hadhihi al-aala?",
+     "ne": "यो मेसिन चिन्छौ?"
+    },
+    {
+     "speaker": "You",
+     "ar": "قليلا، علمني من فضلك",
+     "roman": "Qalilan, allimni min fadlak",
+     "ne": "अलिकति, सिकाउनुहोस् कृपया"
+    },
+    {
+     "speaker": "Supervisor",
+     "ar": "لا تلمس هذا الزر",
+     "roman": "La talmas hadha az-zirr",
+     "ne": "यो बटन नछोऊ"
+    },
+    {
+     "speaker": "You",
+     "ar": "فهمت، ماذا أفعل أولا؟",
+     "roman": "Fahimt, madha af'al awwalan?",
+     "ne": "बुझेँ, पहिला के गर्ने?"
+    },
+    {
+     "speaker": "Supervisor",
+     "ar": "شغل الآلة ببطء",
+     "roman": "Shaghghil al-aala bi-but'",
+     "ne": "मेसिन बिस्तारै चलाऊ"
+    },
+    {
+     "speaker": "You",
+     "ar": "هكذا؟",
+     "roman": "Hakadha?",
+     "ne": "यसरी हो?"
+    },
+    {
+     "speaker": "Supervisor",
+     "ar": "نعم، أحسنت",
+     "roman": "Na'am, ahsant",
+     "ne": "हो, राम्रो गर्यौ"
+    },
+    {
+     "speaker": "You",
+     "ar": "شكرا على التعليم",
+     "roman": "Shukran ala at-ta'leem",
+     "ne": "सिकाउनुभएकोमा धन्यवाद"
     }
    ]
   }
