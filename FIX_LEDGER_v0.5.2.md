@@ -63,3 +63,5 @@ Games screenshot 28 Dec (16 asked):
 55. No level/best score/progress per game
 56. Word Builder locked but daily challenge tells to play it — contradiction
 Talk redesign plan (research 28 Dec, Bishal asked plan): voice-first not chat-first; scenario roleplay cards (Boss, Salesman customer, Shop, Hospital, Taxi, Salary) with goal tasks; AI speaks Arabic first, Nepali meaning toggle; hint button (3 reply choices), repeat/slow; gentle correction inside reply + end-of-session feedback (tasks done, mistakes, new words to smart review); suggested reply chips for beginner; session 2-3 min, transcript saved; API settings moved to gear, model name hidden; big mic button center, states ready/listening/thinking/speaking; empty screen filled with scenario picker + recent sessions. Mockup first, approval, then build in same one-update batch if approved.
+
+v0.5.3 (28 Dec): play/pause icon stuck on play in lesson quiz (Bishal report) — static icon3 play never registered; fixed app-wide registry refreshPlayControls, waveform animation/progress, Replay pill, Save/Saved heart label. Static-verified, phone test pending.
