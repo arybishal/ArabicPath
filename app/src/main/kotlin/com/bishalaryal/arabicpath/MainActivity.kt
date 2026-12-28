@@ -40,7 +40,7 @@ import java.util.*
 val PAPER = Color.parseColor("#FAF6EF"); val SURFACE = Color.parseColor("#FFFDF8")
 val GREEN = Color.parseColor("#0E5F56"); val GREENDARK = Color.parseColor("#0A4740")
 val GREENSOFT = Color.parseColor("#DCECE7"); val INK = Color.parseColor("#1E2A26")
-val MUTED = Color.parseColor("#6B7A72"); val BORDER = Color.parseColor("#E7DECF")
+val MUTED = Color.parseColor("#4E5D54"); val BORDER = Color.parseColor("#E7DECF")
 val SAND = Color.parseColor("#C9964A"); val SANDSOFT = Color.parseColor("#F3E5CC")
 val CLAY = Color.parseColor("#C4573B"); val TEAL = GREEN
 val YELLOW = SAND; val ORANGE = SAND; val RED = CLAY; val WHITE = Color.WHITE
@@ -213,13 +213,16 @@ val JOIN_WORDS = listOf(
     JoinWord("شمس", listOf("شَمْ" to "sham · शम्","س" to "s · स्"), "shams", "घाम (sun)"))
 
 class WaveView(ctx: android.content.Context) : View(ctx) {
-    var active = false; var phase = 0f; var barColor = GREEN
+    var active = false; var phase = 0f; var barColor = GREEN; var progress = 0f; var playedColor = SAND
     override fun onDraw(c: android.graphics.Canvas) {
         super.onDraw(c); val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
-        paint.color = barColor; paint.strokeCap = android.graphics.Paint.Cap.ROUND
+        paint.strokeCap = android.graphics.Paint.Cap.ROUND
         paint.strokeWidth = 4f * resources.displayMetrics.density
         val n = 28; val gap = width.toFloat() / n
         for (i in 0 until n) {
+            paint.color = if (progress > 0f && i < progress * n) playedColor
+                else if (progress > 0f) Color.argb(90, Color.red(barColor), Color.green(barColor), Color.blue(barColor))
+                else barColor
             val base = 0.25f + 0.65f * kotlin.math.abs(kotlin.math.sin(i * 1.7f))
             val amp = if (active) base * (0.55f + 0.45f * kotlin.math.sin(phase + i * 0.9f)) else base * 0.5f
             val hh = height * amp.coerceIn(0.08f, 0.95f)
@@ -348,13 +351,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     val handler = Handler(Looper.getMainLooper())
     val history = mutableListOf<String>(); var scrollView: ScrollView? = null
     val scrollPos = mutableMapOf<String, Int>(); var navigatingBack = false
-    val appVersion = "0.5.1"
+    val appVersion = "0.5.2"
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
     var quizType = "listening"; var quizIdx = 0; var quizAnswered = false; var quizSelected = -1
     var matchLeft = -1; var matchDone = mutableSetOf<Int>(); var buildPicked = mutableListOf<Int>()
     var chunkIdx = 0; var audioSpeed = 1.0f; var convMode = "bilingual"; var shadowGap = false; var convCat = "Office (Boss / Supervisor)"
     var meaningVoiceNote = ""; val audioRowViews = mutableMapOf<Int, LinearLayout>()
+    var upNextHolder: LinearLayout? = null
     var waveView: WaveView? = null; var waveHandlerOn = false
     var buildingScreen = false; var pendingShow: String? = null
     var audioStepToken = 0; var nextScheduledToken = -1
@@ -384,6 +388,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         this.text = text; textSize = 14f; setTextColor(fg); isAllCaps = false
         typeface = Typeface.DEFAULT_BOLD; background = bg(fill, 999)
         stateListAnimator = null; minHeight = dp(h); contentDescription = text
+        setSingleLine(true); ellipsize = android.text.TextUtils.TruncateAt.END
+        setPadding(dp(14), 0, dp(14), 0)
         setOnClickListener { bounce(this); click() }
         val lower = text.lowercase()
         val iconName = when { lower == "play" || lower == "resume" -> "ic_m_play"; lower == "pause" -> "ic_m_pause"; else -> null }
@@ -408,16 +414,18 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val id = resources.getIdentifier("ic3_" + name, "drawable", packageName)
         if (id != 0) setImageResource(id)
         scaleType = ImageView.ScaleType.FIT_CENTER; contentDescription = desc
+        val pad = dp(maxOf(2, sizeDp / 12)); setPadding(pad, pad, pad, pad)
         layoutParams = LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp)) }
     fun chip(text: String, sel: Boolean, click: () -> Unit): Button =
         btn(text, if (sel) GREEN else SURFACE, if (sel) WHITE else INK, 40, click).apply {
             textSize = 13f; if (!sel) background = bg(SURFACE, 999, BORDER) }
-    fun thinProgress(done: Int, total: Int): ProgressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+    fun thinProgress(done: Int, total: Int, tint: Int = GREEN, track: Int = BORDER): ProgressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
         max = maxOf(1, total); progress = done.coerceIn(0, maxOf(1, total))
-        progressTintList = android.content.res.ColorStateList.valueOf(GREEN)
-        progressBackgroundTintList = android.content.res.ColorStateList.valueOf(BORDER)
+        progressTintList = android.content.res.ColorStateList.valueOf(tint)
+        progressBackgroundTintList = android.content.res.ColorStateList.valueOf(track)
         layoutParams = LinearLayout.LayoutParams(-1, dp(8)) }
-    fun screenHeader(title: String, sub: String, icon: String? = null, back: Boolean = false) {
+    fun screenHeader(title: String, sub: String, icon: String? = null, back: Boolean = false,
+                     iconClick: (() -> Unit)? = null) {
         val r = row()
         if (back) r.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
             contentDescription = "Back"; setOnClickListener { goBack() } },
@@ -425,7 +433,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(tv(title, 24f, true)); col.addView(tv(sub, 13f, false, MUTED), lp(2))
         r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
-        if (icon != null) r.addView(icon3(icon, 52, title))
+        if (icon != null) {
+            val wrap = FrameLayout(this).apply { background = bg(GREENSOFT, 999)
+                if (iconClick != null) setOnClickListener { bounce(this); iconClick() } }
+            wrap.addView(icon3(icon, 44, title), FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER))
+            r.addView(wrap, LinearLayout.LayoutParams(dp(52), dp(52)))
+        }
         add(content, r)
     }
     fun todayKey(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
@@ -455,10 +468,17 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (p.size == 2) { val li = p[0].toIntOrNull(); val ii = p[1].toIntOrNull()
             if (li != null && ii != null && li in LESSONS.indices && ii in LESSONS[li].items.indices)
                 return LESSONS[li].items[ii] }
+        if (key.startsWith("talk:")) { val ar = key.removePrefix("talk:")
+            val arr = store.optJSONArray("talkWords") ?: JSONArray()
+            for (i in 0 until arr.length()) { val o = arr.optJSONObject(i)
+                if (o?.optString("ar") == ar) return Phrase(ar, o.optString("roman"), o.optString("ne")) }
+            return Phrase(ar, "", "Talk new word") }
         return null }
-    fun weakLetterGlyphs(): String { val r = reviewObj(); var wrong = 0
+    fun weakWrongCount(): Int { val r = reviewObj(); var wrong = 0
         val it = r.keys(); while (it.hasNext()) wrong += r.optJSONObject(it.next())?.optInt("wrong") ?: 0
-        return if (wrong == 0) "غ خ ع" else "غ خ ع · $wrong weak" }
+        return wrong }
+    fun weakLetterGlyphs(): String { val wrong = weakWrongCount()
+        return if (wrong == 0) "none yet" else "ع · خ · غ ($wrong mistakes)" }
     fun scheduleReminder() {
         if (!store.optBoolean("reminder", false)) return
         try { val intent = Intent(this, ReminderReceiver::class.java)
@@ -535,7 +555,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun itemSteps(p: Phrase, idx: Int, pitch: Float = 1.0f, withTranslation: Boolean = true): List<AudioStep> {
         val steps = mutableListOf<AudioStep>()
         for (r in 1..repeatCount)
-            steps.add(AudioStep(p.ar, "ar", pitch, 450, idx, "Arabic $r of $repeatCount"))
+            steps.add(AudioStep(p.ar, "ar", pitch, 450, idx, "Listening: Arabic (repeat $r of $repeatCount)"))
         if (withTranslation) {
             steps.add(AudioStep(nepaliText(p), "ne", 1.0f, 450, idx, "Nepali meaning", englishOf(p)))
             steps.add(AudioStep(p.ar, "ar", pitch, if (handsFree) 600 else 400, idx, "Arabic again"))
@@ -705,7 +725,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             mainPlayBtn?.let { b ->
                 val label = playPauseLabel(selectionKey()); b.text = label
                 b.setCompoundDrawables(materialIcon(if (label == "Pause") "ic_m_pause" else "ic_m_play", WHITE), null, null, null) }
-            waveView?.let { wv -> wv.active = audioPlaying && !audioPaused; wv.invalidate() }
+            waveView?.let { wv -> wv.active = audioPlaying && !audioPaused
+                wv.progress = if (audioSteps.isNotEmpty()) (audioStepIdx + 1).toFloat() / audioSteps.size else 0f
+                wv.invalidate() }
             for ((key, b) in rowPlayBtns) {
                 val label = playPauseLabel(key); b.text = label
                 b.setCompoundDrawables(materialIcon(if (label == "Pause") "ic_m_pause" else "ic_m_play", WHITE), null, null, null)
@@ -716,7 +738,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     arTv?.text = p.ar
                     subTv?.text = (if (p.tip.isNotEmpty()) p.tip + " · " else "") + "${p.roman} · ${p.ne}"
                     val base = chunkIdx.coerceIn(0, chunkCount() - 1) * chunkSize()
-                    countTv?.text = "Word ${audioItem - base + 1} of ${chunkItems().size} · chunk ${chunkIdx + 1} of ${chunkCount()}"
+                    countTv?.text = "Phrase ${audioItem - base + 1} of ${chunkItems().size} in this chunk · chunk ${chunkIdx + 1} of ${chunkCount()}"
+                    upNextHolder?.let { buildUpNext(it) }
                     progBar?.max = chunkItems().size; progBar?.progress = audioItem - base + 1
                     for ((idx, v) in audioRowViews) v.background = bg(if (idx == audioItem) GREENSOFT else SURFACE, 16)
                 }
@@ -732,7 +755,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (buildingScreen) { pendingShow = s; return }
         val prev = screen
         if (prev == "audio" && s != "audio" && audioPlaying) stopAudio()
-        rowPlayBtns.clear(); audioRowViews.clear(); waveView = null; gameGen++
+        rowPlayBtns.clear(); audioRowViews.clear(); waveView = null; upNextHolder = null; gameGen++
         statusTv = null; arTv = null; subTv = null; countTv = null; progBar = null; mainPlayBtn = null
         scrollView?.let { scrollPos[screen] = it.scrollY }
         if (!navigatingBack && s != screen && history.lastOrNull() != screen) history.add(screen)
@@ -741,12 +764,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         // the old screen is never drawn half-replaced (no overlap/ghost).
         val scroll = ScrollView(this); scroll.setBackgroundColor(PAPER)
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(10), dp(20), dp(104)) }
+            setPadding(dp(20), dp(10), dp(20), dp(124)) }
         scroll.addView(content)
         buildingScreen = true
         try {
             when (s) {
-                "learn" -> learnScreen(); "lesson" -> lessonScreen(); "speak" -> speakScreen()
+                "learn" -> learnScreen(); "lesson" -> lessonScreen(); "lessons" -> lessonsScreen(); "speak" -> speakScreen()
                 "audio" -> audioScreen(); "saved" -> savedScreen(); "more" -> moreScreen()
                 "vocab" -> vocabScreen(); "ai" -> aiChatScreen(); "aisettings" -> aiSettingsScreen()
                 "basics" -> basicsScreen(); "letters" -> lettersScreen(); "letter" -> letterScreen()
@@ -776,7 +799,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             Triple("games", "Games", "games"), Triple("ai", "Talk", "mic"))
         val basicsScreens = listOf("basics", "letters", "letter", "vowels", "joining", "grammar", "reading")
         for ((key, label, icon) in items) {
-            val sel = screen == key || (key == "learn" && screen in listOf("lesson", "speak", "quiz", "review", "more")) ||
+            val sel = screen == key || (key == "learn" && screen in listOf("lesson", "lessons", "speak", "quiz", "review", "more")) ||
                 (key == "basics" && screen in basicsScreens) || (key == "vocab" && screen == "saved") ||
                 (key == "ai" && screen == "aisettings") || (key == "games" && screen == "game")
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
@@ -796,13 +819,16 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun learnScreen() {
         val done = doneSet()
         val current = (0 until LESSONS.size).firstOrNull { !done.contains(it) } ?: LESSONS.size - 1
-        val dayName = SimpleDateFormat("EEEE", Locale.US).format(Date())
+        val dayName = SimpleDateFormat("EEEE d MMM", Locale.US).format(Date())
         val head = row()
         val hcol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         hcol.addView(tv("Namaste, Bishal", 24f, true))
         hcol.addView(tv("$dayName · Dubai", 13f, false, MUTED), lp(2))
         head.addView(hcol, LinearLayout.LayoutParams(0, -2, 1f))
-        head.addView(icon3("gear", 40, "Settings").apply { setOnClickListener { bounce(this); show("more") } })
+        val gearWrap = FrameLayout(this).apply { background = bg(GREENSOFT, 999)
+            setOnClickListener { bounce(this); show("more") } }
+        gearWrap.addView(icon3("gear", 36, "Settings"), FrameLayout.LayoutParams(dp(36), dp(36), Gravity.CENTER))
+        head.addView(gearWrap, LinearLayout.LayoutParams(dp(48), dp(48)))
         add(content, head)
         // Today's word hero
         val hero = card(GREEN, 24, 18)
@@ -811,13 +837,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         hleft.addView(tv("TODAY'S WORD", 11f, true, SANDSOFT))
         hleft.addView(tv("Sabah", 22f, true, WHITE), lp(6))
         hleft.addView(tv("बिहान · morning", 13f, false, WHITE), lp(2))
-        val listenRow = row()
-        listenRow.addView(icon3("play", 34, "Listen").apply {
-            setOnClickListener { bounce(this); speakArabic("صباح") } })
-        listenRow.addView(tv("Listen", 14f, true, WHITE).apply { setPadding(dp(8), 0, 0, 0) })
-        hleft.addView(listenRow, lp(10))
+        val listenBtn = btn("Listen", SURFACE, GREEN, 46) { speakArabic("صَبَاح") }
+        hleft.addView(listenBtn, LinearLayout.LayoutParams(dp(150), dp(46)).apply { topMargin = dp(10) })
         hr.addView(hleft, LinearLayout.LayoutParams(0, -2, 1f))
-        val glyph = tv("صباح", 54f, true, WHITE)
+        val glyph = tv("صَبَاح", 54f, true, WHITE)
         hr.addView(glyph); hero.addView(hr); add(content, hero, 16); floatAnim(glyph)
         // Daily goal + streak + 7-day graph
         val goal = card(SURFACE, 22, 16)
@@ -831,15 +854,21 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             .apply { setPadding(dp(6), 0, 0, 0) })
         goal.addView(sr, lp(8))
         val bars = row().apply { gravity = Gravity.BOTTOM }
-        val cal = Calendar.getInstance()
-        for (d in 6 downTo 0) {
-            val c2 = cal.clone() as Calendar; c2.add(Calendar.DAY_OF_YEAR, -d)
+        val monday = Calendar.getInstance().apply {
+            val dow = get(Calendar.DAY_OF_WEEK)
+            add(Calendar.DAY_OF_YEAR, -((dow + 5) % 7)) }
+        for (d in 0..6) {
+            val c2 = monday.clone() as Calendar; c2.add(Calendar.DAY_OF_YEAR, d)
             val key = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(c2.time)
             val mins = goalMap().optInt(key, 0)
+            val isToday = key == todayKey(); val isFuture = key > todayKey()
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
-            col.addView(View(this).apply { background = bg(if (mins >= 5) GREEN else SAND, 6) },
-                LinearLayout.LayoutParams(dp(18), dp(8 + minOf(mins, 10) * 4)))
-            col.addView(tv(SimpleDateFormat("EEE", Locale.US).format(c2.time).take(2), 10f, false, MUTED), lp(4))
+            col.addView(tv(if (isFuture) "" else "$mins", 10f, isToday, if (isToday) GREEN else MUTED))
+            col.addView(View(this).apply { background = bg(when {
+                isFuture -> BORDER; mins >= 5 -> GREEN; mins > 0 -> SAND; else -> BORDER }, 6) },
+                LinearLayout.LayoutParams(dp(18), dp(8 + minOf(mins, 5) * 7)))
+            col.addView(tv(SimpleDateFormat("EEE", Locale.US).format(c2.time).take(2), 10f, isToday,
+                if (isToday) GREEN else MUTED), lp(4))
             bars.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
         }
         goal.addView(bars, lp(12)); add(content, goal, 14)
@@ -855,34 +884,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         cr.addView(ccol, LinearLayout.LayoutParams(0, -2, 1f))
         cr.addView(icon3("play", 52, "Start lesson").apply { setOnClickListener {
             bounce(this); lessonIdx = current; itemIdx = 0; selected = -1; answered = false; show("lesson") } })
-        cont.addView(cr); add(content, cont, 14)
-        // All lessons (dropdown keeps Today clean)
-        val lessonNames = LESSONS.mapIndexed { i, l -> "Lesson ${i + 1} · ${l.title}${if (done.contains(i)) " ✓" else ""}" }
-        add(content, tv("All lessons", 13f, true, MUTED), 16)
-        add(content, spinner(lessonNames, current) { pos ->
-            if (pos != current || screen == "learn") { /* selection only; open with button below */ }
-            lessonIdx = pos }, 6)
-        add(content, btn("Open selected lesson", SURFACE, GREEN, 46) {
-            itemIdx = 0; selected = -1; answered = false; show("lesson") }, 8)
-        // Smart review
-        val due = dueReviewKeys()
-        val rev = card(SANDSOFT, 22, 16)
-        val rr = row()
-        rr.addView(tv("Smart review due", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
-        rr.addView(tv("${due.size} words", 13f, true, SAND))
-        rev.addView(rr)
-        rev.addView(tv("1 / 3 / 7-day repeat · weak sounds: ${weakLetterGlyphs()}", 12f, false, MUTED), lp(6))
-        val weakRow = row()
-        for (g in listOf("غ", "خ", "ع")) {
-            val t = tv(g, 22f, true, CLAY).apply { gravity = Gravity.CENTER; background = bg(SURFACE, 14)
-                setOnClickListener { val li = LETTERS.indexOfFirst { it.glyph == g }
-                    if (li >= 0) { letterIdx = li; show("letter") } } }
-            weakRow.addView(t, LinearLayout.LayoutParams(dp(48), dp(48)).apply { rightMargin = dp(8) })
-        }
-        weakRow.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
-        weakRow.addView(btn("Review now", GREEN, WHITE, 44) { quizIdx = 0; quizAnswered = false; quizSelected = -1; show("review") },
-            LinearLayout.LayoutParams(dp(130), dp(44)))
-        rev.addView(weakRow, lp(10)); add(content, rev, 14)
+        cont.addView(cr)
+        cont.setOnClickListener { lessonIdx = current; itemIdx = 0; selected = -1; answered = false; show("lesson") }
+        add(content, cont, 14)
+        add(content, btn("All lessons ›", SURFACE, GREEN, 46) { show("lessons") }, 10)
         // Reading progress
         val learned = lettersLearned(); val nextLetter = (0 until 28).firstOrNull { !learned.contains(it) } ?: 27
         val read = card(SURFACE, 22, 16)
@@ -895,28 +900,69 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         nr.addView(tv(" ${LETTERS[nextLetter].glyph} ", 24f, true, GREEN))
         nr.addView(tv("${LETTERS[nextLetter].name} · ${LETTERS[nextLetter].ne} ›", 13f, true))
         read.addView(nr, lp(8)); add(content, read, 14)
+        // Smart review
+        val due = dueReviewKeys()
+        val rev = card(SANDSOFT, 22, 16)
+        val rr = row()
+        rr.addView(tv("Smart review due", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
+        rr.addView(tv("${due.size} words", 13f, true, SAND))
+        rev.addView(rr)
+        rev.addView(tv(if (due.isEmpty()) "No words due today. Wrong quiz answers return after 1, 3, then 7 days."
+            else "1 / 3 / 7-day repeat · weak sounds: ${weakLetterGlyphs()}", 12.5f, false, MUTED), lp(6))
+        val weakRow = row()
+        for (g in if (weakWrongCount() > 0) listOf("ع", "خ", "غ") else emptyList()) {
+            val t = tv(g, 22f, true, CLAY).apply { gravity = Gravity.CENTER; background = bg(SURFACE, 14)
+                setOnClickListener { val li = LETTERS.indexOfFirst { it.glyph == g }
+                    if (li >= 0) { letterIdx = li; show("letter") } } }
+            weakRow.addView(t, LinearLayout.LayoutParams(dp(48), dp(48)).apply { rightMargin = dp(8) })
+        }
+        weakRow.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
+        weakRow.addView(btn("Review now", if (due.isEmpty()) BORDER else GREEN,
+            if (due.isEmpty()) MUTED else WHITE, 44) {
+            if (due.isEmpty()) toast("No words due today. Practice a quiz first.")
+            else { quizIdx = 0; quizAnswered = false; quizSelected = -1; show("review") } },
+            LinearLayout.LayoutParams(dp(130), dp(44)))
+        rev.addView(weakRow, lp(10)); add(content, rev, 14)
         // Quiz variety entry
         add(content, tv("Practice quizzes", 15f, true), 18)
-        val qrow = row()
+        var qrow = row(); var qcount = 0
         for ((type, label) in listOf("listening" to "Listening", "matching" to "Matching",
                 "building" to "Build sentence", "letters" to "Letters")) {
+            if (qcount == 2) { add(content, qrow, 10); qrow = row(); qcount = 0 }
             qrow.addView(chip(label, false) { quizType = type; quizIdx = 0; quizAnswered = false
                 quizSelected = -1; matchLeft = -1; matchDone = mutableSetOf(); buildPicked = mutableListOf(); show("quiz") },
-                LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(6) })
+                LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(8) }); qcount++
         }
         add(content, qrow, 10)
     }
 
+    fun lessonsScreen() {
+        screenHeader("All lessons", "Level 1 (1–12) · Level 2 (13–20) · tap to open", "book", back = true)
+        val done = doneSet()
+        for ((i, l) in LESSONS.withIndex()) {
+            val c = card(SURFACE, 18, 14); val r = row()
+            val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            col.addView(tv("Lesson ${i + 1} · ${l.title}", 15f, true))
+            col.addView(tv("${l.unit} · ${l.items.size} phrases", 12f, false, MUTED), lp(2))
+            r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
+            r.addView(tv(if (done.contains(i)) "✓ Done" else "Start ›", 12f, true,
+                if (done.contains(i)) GREEN else SAND).apply { background = bg(
+                if (done.contains(i)) GREENSOFT else SANDSOFT, 999); setPadding(dp(10), dp(4), dp(10), dp(4)) })
+            c.addView(r)
+            c.setOnClickListener { lessonIdx = i; itemIdx = 0; selected = -1; answered = false; show("lesson") }
+            add(content, c, 10)
+        }
+    }
     fun basicsSectionRow(num: Int, title: String, sub: String, badge: String, screenName: String) {
         val c = card(SURFACE, 20, 14); val r = row()
         r.addView(tv("$num", 15f, true, WHITE).apply { gravity = Gravity.CENTER
-            background = bg(if (num == 1) GREEN else SANDSOFT, 999)
-            if (num != 1) setTextColor(INK) }, LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(12) })
+            background = bg(GREEN, 999) }, LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(12) })
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        col.addView(tv(title, 16f, true)); col.addView(tv(sub, 12f, false, MUTED), lp(2))
+        col.addView(tv(title, 16f, true)); col.addView(tv(sub, 13f, false, MUTED), lp(2))
         r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
         r.addView(tv(badge, 11f, true, GREEN).apply { background = bg(GREENSOFT, 999)
             setPadding(dp(10), dp(4), dp(10), dp(4)) })
+        r.addView(tv("›", 22f, true, MUTED).apply { setPadding(dp(8), 0, 0, 0) })
         c.addView(r); c.setOnClickListener { show(screenName) }
         add(content, c, 10)
     }
@@ -928,36 +974,47 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         sr.addView(tv("YOUR LETTERS", 11f, true, SANDSOFT), LinearLayout.LayoutParams(0, -2, 1f))
         sr.addView(tv("${learned.size} / 28 learned", 12f, true, WHITE))
         strip.addView(sr)
-        var lrow = row()
+        var lrow = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }
         for ((i, l) in LETTERS.withIndex()) {
-            if (i > 0 && i % 10 == 0) { strip.addView(lrow, lp(8)); lrow = row() }
-            val t = tv(l.glyph, 18f, true, if (learned.contains(i)) GREEN else INK).apply {
-                gravity = Gravity.CENTER; background = bg(WHITE, 12)
+            if (i > 0 && i % 10 == 0) { strip.addView(lrow, lp(8))
+                lrow = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL } }
+            val isLearned = learned.contains(i)
+            val t = tv(if (isLearned) "${l.glyph} ✓" else l.glyph, 17f, true,
+                if (isLearned) WHITE else INK).apply {
+                gravity = Gravity.CENTER; background = bg(if (isLearned) SAND else WHITE, 12)
                 setOnClickListener { letterIdx = i; show("letter") } }
             lrow.addView(t, LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(5) })
         }
-        strip.addView(lrow, lp(8)); strip.addView(thinProgress(learned.size, 28), lp(12))
+        repeat(10 - (LETTERS.size % 10)) {
+            lrow.addView(View(this), LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(5) }) }
+        strip.addView(lrow, lp(8))
+        strip.addView(thinProgress(learned.size, 28, SAND, GREENDARK), lp(12))
         add(content, strip, 16)
-        basicsSectionRow(1, "Letters · अक्षरहरू", "28 letters · Nepali + Roman sound · 4 forms", "${learned.size}/28", "letters")
-        basicsSectionRow(2, "Vowel sounds · स्वर", "fatha, kasra, damma, sukun, shadda, tanwin — अ आ इ उ ए ओ", "Start", "vowels")
-        basicsSectionRow(3, "Joining letters · जोड्ने", "Right-to-left, letters that don't join forward, word breakdown", "Start", "joining")
-        basicsSectionRow(4, "Grammar basics · व्याकरण", "ana / anta / huwa · al- (the) · question words", "Start", "grammar")
-        basicsSectionRow(5, "Reading practice · पढाइ", "Join letter tiles, build the word, read aloud", "Daily", "reading")
-        basicsSectionRow(6, "Whiteboard · लेख्ने अभ्यास", "Trace letters with your finger, see % matched", "Write", "whiteboard")
+        basicsSectionRow(1, "Letters · अक्षरहरू", "२८ अक्षर · नेपाली आवाज · ४ आकार", "${learned.size}/28 ›", "letters")
+        basicsSectionRow(2, "Vowel sounds · स्वर", "ब ba · बि bi · बु bu · बा baa — छोटो र लामो स्वर", "Start ›", "vowels")
+        basicsSectionRow(3, "Joining letters · जोड्ने", "दायाँबाट बायाँ · नजोडिने ६ अक्षर · शब्द तोड्ने", "Start ›", "joining")
+        basicsSectionRow(4, "Grammar basics · व्याकरण", "म / तिमी / ऊ · al- भनेको 'त्यो' · प्रश्न शब्द", "Start ›", "grammar")
+        basicsSectionRow(5, "Reading practice · पढाइ", "टाइल जोड, शब्द बनाऊ, ठूलो स्वरमा पढ", "Start ›", "reading")
+        basicsSectionRow(6, "Whiteboard · लेख्ने अभ्यास", "औंलाले अक्षर लेख, कति % मिल्यो हेर", "Start ›", "whiteboard")
     }
     fun lettersScreen() {
         screenHeader("Letters · अक्षरहरू", "28 letters · tap a letter to learn it", "book", back = true)
         val learned = lettersLearned()
         add(content, tv("Similar shapes together: ب ت ث · ج ح خ · د ذ · ر ز · س ش · ص ض · ط ظ · ع غ · ف ق", 12f, false, MUTED), 12)
-        var r = row(); var count = 0
+        var r = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }; var count = 0
         for ((i, l) in LETTERS.withIndex()) {
-            if (count == 4) { add(content, r, 10); r = row(); count = 0 }
-            val c = card(if (learned.contains(i)) GREENSOFT else SURFACE, 18, 10)
+            if (count == 4) { add(content, r, 10)
+                r = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }; count = 0 }
+            val isLearned = learned.contains(i)
+            val c = card(if (isLearned) GREENSOFT else SURFACE, 18, 10)
             c.addView(tv(l.glyph, 34f, true, GREEN).apply { gravity = Gravity.CENTER })
-            c.addView(tv("${l.name} · ${l.ne}", 11f, true).apply { gravity = Gravity.CENTER }, lp(4))
+            c.addView(tv("${l.name} · ${l.ne}${if (isLearned) " ✓" else ""}", 11f, true,
+                if (isLearned) GREEN else INK).apply { gravity = Gravity.CENTER }, lp(4))
             c.setOnClickListener { letterIdx = i; show("letter") }
             r.addView(c, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) }); count++
         }
+        while (count in 1..3) { r.addView(View(this),
+            LinearLayout.LayoutParams(0, 1, 1f).apply { rightMargin = dp(8) }); count++ }
         add(content, r, 10)
     }
     fun joinExercise(word: JoinWord, onDone: () -> Unit) {
@@ -1140,8 +1197,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
     fun favHeart(key: String): ImageView {
         val fav = favSet().contains(key)
-        return icon3("heart", 40, "Save to favourites").apply {
-            alpha = if (fav) 1f else 0.35f
+        return icon3("heart", 40, if (fav) "Saved. Tap to remove" else "Save to favourites").apply {
+            alpha = if (fav) 1f else 0.8f
+            background = bg(if (fav) SANDSOFT else SURFACE, 999, if (fav) SAND else BORDER)
             setOnClickListener { bounce(this); toggleFav(key); show(screen) } }
     }
     fun speakSlow(text: String) {
@@ -1481,6 +1539,16 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     var gameGen = 0; var gameAnswered = false; var gameStreak = 0
     var gameTimeLeft = 30
     var memFlipped = mutableListOf<Int>(); var memMatched = mutableSetOf<Int>(); var memCards = listOf<Pair<Int, Boolean>>()
+    fun gameBest(id: String): Int = store.optInt("best:$id", -1)
+    fun gamePlays(id: String): Int = store.optInt("plays:$id", 0)
+    fun gameUnlocked(id: String): Boolean {
+        val learned = lettersLearned().size; val done = doneSet().size
+        return when (id) { "builder" -> learned >= 3; "memory" -> done >= 1
+            "conversation" -> done >= 2; else -> true } }
+    fun dailyGameId(): String {
+        val ids = listOf("catch", "builder", "listen", "memory", "conversation", "numbers")
+        val picked = ids[(epochDay() % 6).toInt()]
+        return if (gameUnlocked(picked)) picked else "catch" }
     fun coins(): Int = store.optInt("coins", 0)
     fun addCoins(n: Int) { store.put("coins", coins() + n); save() }
     fun shake(v: View) { if (!reducedMotion()) v.animate().translationX(dp(8).toFloat()).setDuration(55)
@@ -1495,14 +1563,18 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         r.addView(tv("Score $gameScore", 14f, true, WHITE), LinearLayout.LayoutParams(0, -2, 1f))
         r.addView(icon3("flame", 22, "Streak"))
         r.addView(tv("$gameStreak", 14f, true, WHITE))
-        r.addView(tv("  ♥ $gameLives", 14f, true, WHITE))
-        r.addView(tv("  ● ${coins()}", 14f, true, SANDSOFT))
+        r.addView(icon3("heart", 22, "Lives").apply { setPadding(dp(6), dp(2), dp(2), dp(2)) })
+        r.addView(tv("$gameLives", 14f, true, WHITE))
+        r.addView(icon3("coin", 22, "Coins").apply { setPadding(dp(6), dp(2), dp(2), dp(2)) })
+        r.addView(tv("${coins()}", 14f, true, SANDSOFT))
         hud.addView(r); hud.addView(thinProgress(gameRound, totalRounds), lp(8))
         add(content, hud, 14)
     }
     fun gameOver(title: String, totalRounds: Int) {
         gameGen++
-        val daily = listOf("catch", "builder", "listen", "memory", "conversation", "numbers")[(epochDay() % 6).toInt()]
+        if (gameScore > gameBest(gameId)) store.put("best:$gameId", gameScore)
+        store.put("plays:$gameId", gamePlays(gameId) + 1); save()
+        val daily = dailyGameId()
         var bonus = 0
         if (gameId == daily && store.optString("dailyGameDone") != todayKey()) {
             bonus = 20; addCoins(20); store.put("dailyGameDone", todayKey()); save() }
@@ -1511,7 +1583,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val check = tv("✓", 54f, true, GREEN).apply { gravity = Gravity.CENTER }
         c.addView(check); pop(check)
         c.addView(tv("$title finished!", 20f, true).apply { gravity = Gravity.CENTER }, lp(8))
-        c.addView(tv("Score $gameScore · Coins ${coins()}${if (bonus > 0) " · Daily challenge +20 coins" else ""}",
+        c.addView(tv("Score $gameScore · Best ${gameBest(gameId)} · Coins ${coins()}${if (bonus > 0) " · Daily challenge +20 coins" else ""}",
             14f, true, GREEN).apply { gravity = Gravity.CENTER }, lp(6))
         c.addView(tv("Mistakes will return in Smart review after 1, 3, then 7 days.", 12f, false, MUTED)
             .apply { gravity = Gravity.CENTER }, lp(6))
@@ -1526,27 +1598,30 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
     fun gamesScreen() {
         screenHeader("Games", "Learn by playing · offline · no ads", "games")
-        val dailyIds = listOf("catch", "builder", "listen", "memory", "conversation", "numbers")
-        val dailyNames = listOf("Letter Catch", "Word Builder", "Listen & Tap", "Memory Match", "Conversation Choice", "Number Rush")
-        val di = (epochDay() % 6).toInt()
+        val dailyNames = mapOf("catch" to "Letter Catch", "builder" to "Word Builder",
+            "listen" to "Listen & Tap", "memory" to "Memory Match",
+            "conversation" to "Conversation Choice", "numbers" to "Number Rush")
+        val dailyId = dailyGameId()
         val daily = card(GREEN, 24, 18)
         val dr = row()
         val dcol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         dcol.addView(tv("DAILY CHALLENGE", 11f, true, SANDSOFT))
-        dcol.addView(tv(dailyNames[di], 20f, true, WHITE), lp(4))
+        dcol.addView(tv(dailyNames[dailyId] ?: "Letter Catch", 20f, true, WHITE), lp(4))
         dcol.addView(tv(if (store.optString("dailyGameDone") == todayKey()) "Done today · +20 coins earned"
-            else "Finish it today for +20 bonus coins", 12f, false, WHITE), lp(2))
+            else "Finish it today for +20 bonus coins", 12.5f, false, WHITE), lp(2))
         dr.addView(dcol, LinearLayout.LayoutParams(0, -2, 1f))
-        dr.addView(icon3("games", 64, "Daily challenge"))
+        dr.addView(icon3("coin", 60, "Bonus coins"))
         daily.addView(dr)
-        daily.addView(btn("Play daily challenge", SURFACE, GREEN, 48) { startGame(dailyIds[di]) }, lp(12))
+        daily.addView(btn("Play daily challenge", SAND, INK, 50) { startGame(dailyId) }
+            .apply { textSize = 15f }, lp(12))
         add(content, daily, 16)
         val stats = row()
-        stats.addView(tv("● Coins ${coins()}", 14f, true, SAND), LinearLayout.LayoutParams(0, -2, 1f))
-        stats.addView(icon3("flame", 22, "Streak"))
-        stats.addView(tv("${store.optInt("streak")}-day streak", 13f, true))
+        stats.addView(icon3("coin", 28, "Coins"))
+        stats.addView(tv("Coins ${coins()}", 15f, true, SAND).apply { setPadding(dp(6), 0, 0, 0) },
+            LinearLayout.LayoutParams(0, -2, 1f))
+        stats.addView(icon3("flame", 26, "Streak"))
+        stats.addView(tv("${store.optInt("streak")}-day streak", 14f, true).apply { setPadding(dp(6), 0, 0, 0) })
         add(content, stats, 14)
-        val learned = lettersLearned().size; val done = doneSet().size
         val games = listOf(
             Triple("catch", "Letter Catch", "Hear a letter, catch it falling"),
             Triple("builder", "Word Builder", "Join tiles, build the word"),
@@ -1555,26 +1630,45 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             Triple("conversation", "Conversation Choice", "Boss asks, you answer right"),
             Triple("numbers", "Number Rush", "Hear the number, tap fast"),
             Triple("write", "Write It", "Whiteboard tracing, % matched"))
-        val unlocks = listOf(0, 3, 0, 1, 2, 0, 0)
-        val icons = listOf("book", "book", "headphones", "heart", "chat", "calendar", "book")
+        val unlocks = mapOf("builder" to 3, "memory" to 1, "conversation" to 2)
+        val icons = mapOf("catch" to "catch", "builder" to "builder", "listen" to "listen",
+            "memory" to "memory", "conversation" to "conversation", "numbers" to "numbers",
+            "write" to "write")
         var grow = row(); var count = 0
-        for ((gi, g) in games.withIndex()) {
+        for (g in games) {
             if (count == 2) { add(content, grow, 12); grow = row(); count = 0 }
-            val need = unlocks[gi]
-            val unlocked = when (g.first) { "builder" -> learned >= need; "memory", "conversation" -> done >= need; else -> true }
-            val c = card(SURFACE, 22, 14)
-            c.addView(icon3(icons[gi], 56, g.second))
+            val need = unlocks[g.first] ?: 0
+            val unlocked = gameUnlocked(g.first)
+            val c = card(SURFACE, 22, 14); c.minimumHeight = dp(196)
+            if (!unlocked) c.alpha = 0.62f
+            c.addView(icon3(icons[g.first] ?: "games", 56, g.second))
             c.addView(tv(g.second, 15f, true), lp(8))
-            c.addView(tv(g.third, 11f, false, MUTED), lp(2))
-            c.addView(tv(if (unlocked) "Play ›" else when (g.first) {
-                "builder" -> "🔒 Learn $need letters"; else -> "🔒 Finish $need lessons" },
-                12f, true, if (unlocked) GREEN else SAND), lp(8))
+            c.addView(tv(g.third, 12f, false, MUTED).apply { minLines = 2 }, lp(2))
+            val best = gameBest(g.first)
+            c.addView(tv(if (best >= 0) "Best $best · played ${gamePlays(g.first)}×" else "Not played yet",
+                11.5f, true, SAND), lp(4))
+            if (unlocked) {
+                c.addView(btn("Play", GREEN, WHITE, 42) {
+                    if (g.first == "write") { wbLevel = 0; wbIdx = 0; wbScore = -1; show("whiteboard") }
+                    else startGame(g.first) }, lp(8))
+            } else {
+                val lockRow = row()
+                lockRow.addView(ImageView(this).apply {
+                    materialIcon("ic_m_lock", SAND, 18)?.let { setImageDrawable(it) }
+                    layoutParams = LinearLayout.LayoutParams(dp(20), dp(20)) })
+                val needText = if (g.first == "builder") "Learn $need letters to unlock"
+                    else "Finish $need ${if (need == 1) "lesson" else "lessons"} to unlock"
+                lockRow.addView(tv(needText, 12f, true, SAND).apply { setPadding(dp(6), 0, 0, 0) })
+                c.addView(lockRow, lp(10))
+            }
             c.setOnClickListener { bounce(c)
                 if (unlocked) { if (g.first == "write") { wbLevel = 0; wbIdx = 0; wbScore = -1; show("whiteboard") } else startGame(g.first) }
                 else toast(if (g.first == "builder") "Learn $need letters in Basics first."
-                    else "Finish $need lessons first.") }
+                    else "Finish $need ${if (need == 1) "lesson" else "lessons"} first.") }
             grow.addView(c, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(10) }); count++
         }
+        if (count == 1) grow.addView(View(this),
+            LinearLayout.LayoutParams(0, 1, 1f).apply { rightMargin = dp(10) })
         add(content, grow, 12)
     }
     fun gameScreen() {
@@ -1932,11 +2026,24 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         r.addView(labelTv, LinearLayout.LayoutParams(0, -2, 1f))
         val b = btn(playPauseLabel(key), GREEN, WHITE, 44) { play() }
         rowPlayBtns[key] = b
-        r.addView(b, LinearLayout.LayoutParams(dp(104), dp(44)))
+        r.addView(b, LinearLayout.LayoutParams(dp(118), dp(46)))
         parent.addView(r, lp(8))
     }
+    fun buildUpNext(holder: LinearLayout) {
+        holder.removeAllViews()
+        val items = audioItems()
+        val upNext = items.drop(audioItem + 1).take(3)
+        if (upNext.isEmpty()) holder.addView(tv("End of this selection", 12f, false, MUTED), lp(8))
+        for (item in upNext) {
+            val c = card(SURFACE, 16, 12); val r = row()
+            r.addView(tv("${item.roman} · ${item.ne}", 13.5f, false, INK), LinearLayout.LayoutParams(0, -2, 1f))
+            r.addView(tv(item.ar, 20f, true))
+            c.addView(r); holder.addView(c, lp(8))
+        }
+    }
     fun audioScreen() {
-        screenHeader("Audio class", "Hands-free · earphones on, no tapping", "headphones")
+        screenHeader("Audio class", "Hands-free · tap headphone to play/pause", "headphones",
+            iconClick = { toggleSteps({ fullSteps(audioItem) }, selectionKey()); updateAudioUi() })
         val items = audioItems()
         if (items.isEmpty()) { add(content, infoBubble("No audio items in this selection."), 16); return }
         audioItem = audioItem.coerceIn(0, items.size - 1)
@@ -1951,10 +2058,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             setPadding(dp(12), dp(5), dp(12), dp(5)); gravity = Gravity.CENTER })
         arTv = tv(p.ar, 40f, true).apply { gravity = Gravity.CENTER }
         now.addView(arTv!!, lp(14))
-        subTv = tv("${p.roman} · ${p.ne}", 14f, true, GREEN).apply { gravity = Gravity.CENTER }
+        subTv = tv("${p.roman} · ${p.ne}", 15.5f, true, INK).apply { gravity = Gravity.CENTER }
         now.addView(subTv!!, lp(4))
         statusTv = tv(when { audioPlaying && audioPaused -> "Paused"; audioPlaying -> "Playing"
-            else -> "Arabic → Nepali meaning → Arabic" }, 12f, false, MUTED).apply { gravity = Gravity.CENTER }
+            else -> "Arabic → Nepali meaning → Arabic" }, 13f, false, MUTED).apply { gravity = Gravity.CENTER }
         now.addView(statusTv!!, lp(8))
         if (meaningVoiceNote.isNotEmpty()) now.addView(tv(meaningVoiceNote, 11f, false, SAND)
             .apply { gravity = Gravity.CENTER }, lp(4))
@@ -1963,27 +2070,28 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, now, 16)
         // Controls
         val controls = row().apply { gravity = Gravity.CENTER }
-        controls.addView(tv("⏮", 26f, true, INK).apply { gravity = Gravity.CENTER; contentDescription = "Previous"
-            setOnClickListener { val was = audioPlaying && !audioPaused; stopAudio()
-                audioItem = maxOf(0, audioItem - 1); chunkIdx = audioItem / chunkSize(); show("audio")
-                if (was) startSteps(fullSteps(audioItem), selectionKey()) } },
-            LinearLayout.LayoutParams(dp(64), dp(64)))
-        mainPlayBtn = btn(if (audioPlaying && !audioPaused) "❚❚" else "▶", GREEN, WHITE, 72) {
-            toggleSteps({ fullSteps(audioItem) }, selectionKey()); show("audio") }
-        mainPlayBtn!!.textSize = 24f; mainPlayBtn!!.background = bg(GREEN, 999)
-        controls.addView(mainPlayBtn!!, LinearLayout.LayoutParams(dp(76), dp(76)).apply {
-            leftMargin = dp(16); rightMargin = dp(16) })
-        controls.addView(tv("⏭", 26f, true, INK).apply { gravity = Gravity.CENTER; contentDescription = "Next"
-            setOnClickListener { val was = audioPlaying && !audioPaused; stopAudio()
-                audioItem = minOf(items.size - 1, audioItem + 1); chunkIdx = audioItem / chunkSize(); show("audio")
-                if (was) startSteps(fullSteps(audioItem), selectionKey()) } },
-            LinearLayout.LayoutParams(dp(64), dp(64)))
+        controls.addView(btn("‹ Prev", SURFACE, GREEN, 56) {
+            val was = audioPlaying && !audioPaused; stopAudio()
+            audioItem = maxOf(0, audioItem - 1); chunkIdx = audioItem / chunkSize(); show("audio")
+            if (was) startSteps(fullSteps(audioItem), selectionKey()) },
+            LinearLayout.LayoutParams(dp(92), dp(56)))
+        mainPlayBtn = btn(playPauseLabel(selectionKey()), GREEN, WHITE, 64) {
+            toggleSteps({ fullSteps(audioItem) }, selectionKey()); updateAudioUi() }
+        mainPlayBtn!!.textSize = 17f
+        controls.addView(mainPlayBtn!!, LinearLayout.LayoutParams(dp(136), dp(64)).apply {
+            leftMargin = dp(12); rightMargin = dp(12) })
+        controls.addView(btn("Next ›", SURFACE, GREEN, 56) {
+            val was = audioPlaying && !audioPaused; stopAudio()
+            audioItem = minOf(items.size - 1, audioItem + 1); chunkIdx = audioItem / chunkSize(); show("audio")
+            if (was) startSteps(fullSteps(audioItem), selectionKey()) },
+            LinearLayout.LayoutParams(dp(92), dp(56)))
         add(content, controls, 14)
         val base = chunkIdx * chunkSize()
         progBar = thinProgress(audioItem - base + 1, chunkItems().size)
-        add(content, progBar!!, 10)
-        countTv = tv("Word ${audioItem - base + 1} of ${chunkItems().size} · chunk ${chunkIdx + 1} of ${chunkCount()}",
-            12f, false, MUTED).apply { gravity = Gravity.CENTER }
+        content.addView(progBar!!, LinearLayout.LayoutParams(-1, dp(8)).apply {
+            topMargin = dp(12); leftMargin = dp(6); rightMargin = dp(6) })
+        countTv = tv("Phrase ${audioItem - base + 1} of ${chunkItems().size} in this chunk · chunk ${chunkIdx + 1} of ${chunkCount()}",
+            12.5f, false, MUTED).apply { gravity = Gravity.CENTER }
         add(content, countTv!!, 6)
         if (chunkCount() > 1) {
             val chunkRow = row()
@@ -1997,22 +2105,25 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         // Repeat + speed + hands-free
         val repRow = row()
-        repRow.addView(tv("Repeat Arabic", 14f, true), LinearLayout.LayoutParams(0, -2, 1f))
+        repRow.addView(tv("Repeat", 14f, true), LinearLayout.LayoutParams(dp(56), -2))
+        repRow.addView(tv("Arabic before meaning", 12f, false, MUTED), LinearLayout.LayoutParams(0, -2, 1f))
         for (n in listOf(1, 2, 3)) repRow.addView(chip("${n}×", repeatCount == n) {
             repeatCount = n; store.put("repeatCount", n); save(); show("audio") },
             LinearLayout.LayoutParams(dp(56), dp(42)).apply { leftMargin = dp(8) })
         add(content, repRow, 16)
         val spdRow = row()
-        spdRow.addView(tv("Speed", 14f, true), LinearLayout.LayoutParams(0, -2, 1f))
-        for ((label, v) in listOf("0.75 slow" to 0.75f, "1.0 normal" to 1.0f, "1.15 fast" to 1.15f))
+        spdRow.addView(tv("Speed", 14f, true), LinearLayout.LayoutParams(dp(56), -2))
+        for ((label, v) in listOf("0.75× slow" to 0.75f, "1.0× normal" to 1.0f, "1.15× fast" to 1.15f))
             spdRow.addView(chip(label, audioSpeed == v) { audioSpeed = v
                 store.put("audioSpeed", v.toDouble()); save(); show("audio") },
-                LinearLayout.LayoutParams(0, dp(42), 1f).apply { leftMargin = dp(8) })
+                LinearLayout.LayoutParams(0, dp(44), 1f).apply { leftMargin = dp(8) })
         add(content, spdRow, 10)
         val hf = row()
         hf.addView(tv("Hands-free auto-next", 14f, true), LinearLayout.LayoutParams(0, -2, 1f))
+        hf.setPadding(0, 0, dp(6), 0)
         hf.addView(Switch(this).apply { isChecked = handsFree; contentDescription = "Hands-free auto-next"
-            setOnCheckedChangeListener { _, v -> handsFree = v } })
+            minimumWidth = dp(56); setOnCheckedChangeListener { _, v -> handsFree = v } },
+            LinearLayout.LayoutParams(dp(60), -2))
         add(content, hf, 12)
         // Conversation Audio modes
         if (audioLesson <= -2) {
@@ -2026,22 +2137,20 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             shCol.addView(tv("Shadow gap", 14f, true))
             shCol.addView(tv("Pause after Arabic line to repeat aloud", 12f, false, MUTED))
             sh.addView(shCol, LinearLayout.LayoutParams(0, -2, 1f))
+            sh.setPadding(0, 0, dp(6), 0)
             sh.addView(Switch(this).apply { isChecked = shadowGap; contentDescription = "Shadow gap"
-                setOnCheckedChangeListener { _, v -> shadowGap = v; store.put("shadowGap", v); save() } })
+                minimumWidth = dp(56)
+                setOnCheckedChangeListener { _, v -> shadowGap = v; store.put("shadowGap", v); save() } },
+                LinearLayout.LayoutParams(dp(60), -2))
             add(content, sh, 12)
             add(content, btn("Repeat whole conversation", SURFACE, GREEN, 48) {
                 audioItem = 0; startSteps(fullSteps(0), selectionKey()) }, 12)
         }
-        // Up next
+        // Up next (rebuilt as playback advances: never shows the current phrase)
         add(content, tv("Up next", 15f, true), 18)
-        val upNext = items.drop(audioItem + 1).take(3)
-        if (upNext.isEmpty()) add(content, tv("End of this selection", 12f, false, MUTED), 8)
-        for (item in upNext) {
-            val c = card(SURFACE, 16, 12); val r = row()
-            r.addView(tv("${item.roman} · ${item.ne}", 13f, false, MUTED), LinearLayout.LayoutParams(0, -2, 1f))
-            r.addView(tv(item.ar, 20f, true))
-            c.addView(r); add(content, c, 8)
-        }
+        upNextHolder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        add(content, upNextHolder!!)
+        buildUpNext(upNextHolder!!)
         // Source pickers (dropdowns)
         add(content, tv("Choose class", 15f, true), 20)
         add(content, tv("Conversation Audio — two people, Arabic then Nepali line by line", 12f, true, GREEN), 8)
@@ -2088,13 +2197,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             if (item.tip.isNotEmpty()) col.addView(tv(item.tip, 11f, true, GREEN))
             col.addView(tv(item.ar, 22f, true))
-            col.addView(tv("${item.roman} · ${item.ne}", 12f, false, MUTED))
+            col.addView(tv("${item.roman} · ${item.ne}", 13f, false, INK))
             r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
             val pitch = if (audioLesson <= -2) (if (item.tip == "You") 1.12f else 0.88f) else 1.0f
             val b = btn(playPauseLabel(key), GREEN, WHITE, 44) {
                 audioItem = i; toggleSteps({ itemSteps(item, i, pitch) }, key) }
             rowPlayBtns[key] = b
-            r.addView(b, LinearLayout.LayoutParams(dp(104), dp(44)))
+            r.addView(b, LinearLayout.LayoutParams(dp(118), dp(46)))
             add(content, r, 8)
         }
     }
@@ -2112,44 +2221,79 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val words = loadVocab()
         screenHeader("Words", "${words.size} words · Arabic + Roman + Nepali + English", "book")
         val search = EditText(this).apply {
-            hint = "Search English, Nepali, Arabic or Roman…"; setText(vocabQuery)
-            textSize = 14f; background = bg(SURFACE, 999); setPadding(dp(18), dp(12), dp(18), dp(12))
+            hint = "Type to search English, Nepali, Arabic or Roman…"; setText(vocabQuery)
+            textSize = 14f; background = bg(SURFACE, 999, BORDER); setPadding(dp(18), dp(12), dp(18), dp(12))
             setSingleLine(true) }
         add(content, search, 14)
-        val sr = row()
-        sr.addView(btn("Search", GREEN, WHITE, 46) { vocabQuery = search.text.toString().trim(); show("vocab") },
-            LinearLayout.LayoutParams(0, dp(46), 1f).apply { rightMargin = dp(8) })
-        sr.addView(btn("Saved ♥ ${favSet().size}", SURFACE, GREEN, 46) { show("saved") },
-            LinearLayout.LayoutParams(0, dp(46), 1f))
-        add(content, sr, 8)
+        val savedRow = row(); savedRow.background = bg(SURFACE, 999, BORDER)
+        savedRow.setPadding(dp(16), dp(6), dp(16), dp(6))
+        savedRow.addView(icon3("heart", 30, "Saved words"))
+        savedRow.addView(tv("Saved words · ${favSet().size}", 14f, true, GREEN).apply {
+            setPadding(dp(8), 0, 0, 0) }, LinearLayout.LayoutParams(0, -2, 1f))
+        savedRow.addView(tv("›", 20f, true, MUTED))
+        savedRow.setOnClickListener { bounce(savedRow); show("saved") }
+        add(content, savedRow, 10)
         val cats = listOf("All") + words.map { it.optString("category") }.distinct()
+        add(content, tv("Category", 12f, true, MUTED), 14)
         add(content, spinner(cats, cats.indexOf(vocabCat).coerceAtLeast(0)) { pos ->
-            if (cats[pos] != vocabCat) { vocabCat = cats[pos]; show("vocab") } }, 12)
-        val q = vocabQuery.lowercase()
-        val filtered = words.filter { w ->
+            if (cats[pos] != vocabCat) { vocabCat = cats[pos]; show("vocab") } }, 6)
+        val holder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        add(content, holder)
+        buildVocabResults(holder)
+        // Live search: results update as you type, keyboard/focus stay put.
+        var pending: Runnable? = null
+        search.addTextChangedListener(object : android.text.TextWatcher {
+            override fun afterTextChanged(t: android.text.Editable?) {
+                pending?.let { handler.removeCallbacks(it) }
+                val r = Runnable { vocabQuery = t?.toString()?.trim() ?: ""
+                    if (screen == "vocab") buildVocabResults(holder) }
+                pending = r; handler.postDelayed(r, 300)
+            }
+            override fun beforeTextChanged(t: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(t: CharSequence?, a: Int, b: Int, c: Int) {}
+        })
+        if (vocabQuery.isNotEmpty()) search.setSelection(search.text.length)
+    }
+    fun buildVocabResults(holder: LinearLayout) {
+        holder.removeAllViews()
+        val words = loadVocab(); val q = vocabQuery.lowercase()
+        var filtered = words.filter { w ->
             (vocabCat == "All" || w.optString("category") == vocabCat) &&
             (q.isEmpty() || listOf("en", "ne", "ar", "roman").any { w.optString(it).lowercase().contains(q) }) }
-        add(content, tv("${filtered.size} words shown", 12f, true, GREEN), 14)
-        if (filtered.isEmpty()) add(content, infoBubble("No word found. Try another search."), 16)
+        if (vocabCat == "All" && q.isEmpty()) {
+            // Mixed order: round-robin across categories, not Numbers first.
+            val byCat = filtered.groupBy { it.optString("category") }.values.map { it.toMutableList() }
+            val mixed = mutableListOf<JSONObject>(); var added = true
+            while (added) { added = false
+                for (g in byCat) if (g.isNotEmpty()) { mixed.add(g.removeAt(0)); added = true } }
+            filtered = mixed
+        }
+        holder.addView(tv("${filtered.size} words shown" +
+            if (vocabCat == "All" && q.isEmpty()) " · mixed categories" else "",
+            12.5f, true, GREEN), lp(14))
+        if (filtered.isEmpty()) holder.addView(infoBubble("No word found. Try another search."), lp(14))
         for (w in filtered.take(120)) {
-            val c = card(SURFACE, 18, 12); val r = row()
-            r.addView(tv(w.optString("icon"), 24f).apply { gravity = Gravity.CENTER; background = bg(GREENSOFT, 16) },
-                LinearLayout.LayoutParams(dp(54), dp(54)).apply { rightMargin = dp(12) })
-            val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-            col.addView(tv(w.optString("ar"), 24f, true))
-            col.addView(tv("${w.optString("roman")} · ${w.optString("en")} · ${w.optString("ne")}", 12f, false, MUTED))
-            col.addView(tv(w.optString("category"), 11f, true, GREEN))
-            r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
+            val c = card(SURFACE, 18, 10); val r = row()
+            r.addView(tv(w.optString("ar").take(1), 22f, true, GREEN).apply {
+                gravity = Gravity.CENTER; background = bg(SANDSOFT, 16) },
+                LinearLayout.LayoutParams(dp(46), dp(46)).apply { rightMargin = dp(10) })
+            val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
+            col.addView(tv(w.optString("ar"), 22f, true).apply {
+                setSingleLine(true); ellipsize = android.text.TextUtils.TruncateAt.END })
+            col.addView(tv("${w.optString("roman")} · ${w.optString("en")} · ${w.optString("ne")}", 13f, false, INK).apply {
+                setSingleLine(true); ellipsize = android.text.TextUtils.TruncateAt.END })
+            if (vocabCat == "All") col.addView(tv(w.optString("category"), 11f, true, GREEN))
+            r.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) })
             val vKey = "vocab:" + w.optString("ar")
             val vBtn = btn(playPauseLabel(vKey), GREEN, WHITE, 44) {
                 togglePhraseRow(Phrase(w.optString("ar"), w.optString("roman"),
                     "${w.optString("ne")} · ${w.optString("en")}"), vKey) }
             rowPlayBtns[vKey] = vBtn
-            r.addView(vBtn, LinearLayout.LayoutParams(dp(96), dp(44)).apply { rightMargin = dp(4) })
-            r.addView(favHeart("vocab:" + w.optString("ar")), LinearLayout.LayoutParams(dp(44), dp(44)))
-            c.addView(r); add(content, c, 10)
+            r.addView(vBtn, LinearLayout.LayoutParams(dp(112), dp(44)).apply { rightMargin = dp(6) })
+            r.addView(favHeart("vocab:" + w.optString("ar")), LinearLayout.LayoutParams(dp(42), dp(42)))
+            c.addView(r); holder.addView(c, lp(8))
         }
-        if (filtered.size > 120) add(content, tv("Showing first 120. Search to narrow down.", 12f, false, MUTED), 12)
+        if (filtered.size > 120) holder.addView(tv("Showing first 120. Search to narrow down.", 12f, false, MUTED), lp(12))
     }
 
     // ---------- Conversation AI ----------
@@ -2235,22 +2379,24 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 aiPrefs().edit().putString("model", aiModel).apply(); aiStatus = note; show("aisettings") }
         }.start()
     }
-    fun aiComplete(userText: String, onResult: (Boolean, String) -> Unit) {
+    fun aiComplete(userText: String, systemOverride: String? = null,
+                   history: List<Pair<Boolean, String>>? = null,
+                   onResult: (Boolean, String) -> Unit) {
         val provider = PROVIDERS[aiProviderIdx]; val key = aiKey()
         if (key.isEmpty()) { onResult(false, "No API key saved. Open Conversation AI settings and add your own key."); return }
         if (aiModel.isEmpty()) { onResult(false, "No model selected."); return }
         Thread {
             try {
-                val system = "You are a kind Arabic teacher for a complete Nepali beginner living in the UAE. " +
+                val system = systemOverride ?: ("You are a kind Arabic teacher for a complete Nepali beginner living in the UAE. " +
                     "Conversation continues line by line: the user gives ONE line in Nepali or English (sometimes Roman Nepali or Arabic). " +
                     "Reply with the SAME meaning first, then continue the conversation naturally with one short next line or question, " +
                     "so the user can answer the next line. Use this exact format:\n" +
                     "Arabic: <user's line in simple Gulf-friendly Arabic>\nRoman: <pronunciation>\nNepali: <same meaning in Nepali Devanagari>\n" +
                     "Next Arabic: <one short next conversation line or question in Arabic>\nNext Roman: <pronunciation>\nNext Nepali: <Nepali meaning>\n" +
-                    "Keep every line short and beginner-simple. Remember earlier lines in this conversation."
+                    "Keep every line short and beginner-simple. Remember earlier lines in this conversation.")
                 val (code, text) = if (provider.name == "Anthropic") {
                     val hist = JSONArray()
-                    for ((mine, msg) in aiChat.takeLast(12)) if (msg != "Thinking…")
+                    for ((mine, msg) in (history ?: aiChat).takeLast(12)) if (msg != "Thinking…")
                         hist.put(JSONObject().put("role", if (mine) "user" else "assistant").put("content", msg))
                     if (hist.length() == 0 || hist.optJSONObject(hist.length() - 1)?.optString("content") != userText)
                         hist.put(JSONObject().put("role", "user").put("content", userText))
@@ -2259,7 +2405,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     httpJson(provider.base + "/messages", "POST", body, aiHeaders(provider, key))
                 } else {
                     val msgs = JSONArray().put(JSONObject().put("role", "system").put("content", system))
-                    for ((mine, msg) in aiChat.takeLast(12)) if (msg != "Thinking…")
+                    for ((mine, msg) in (history ?: aiChat).takeLast(12)) if (msg != "Thinking…")
                         msgs.put(JSONObject().put("role", if (mine) "user" else "assistant").put("content", msg))
                     if (msgs.optJSONObject(msgs.length() - 1)?.optString("content") != userText)
                         msgs.put(JSONObject().put("role", "user").put("content", userText))
@@ -2278,6 +2424,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
     fun spinner(items: List<String>, selected: Int, onPick: (Int) -> Unit): Spinner {
         val sp = Spinner(this)
+        sp.background = bg(SURFACE, 16, BORDER); sp.minimumHeight = dp(54)
+        sp.setPadding(dp(16), dp(6), dp(16), dp(6))
         sp.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, items)
         val initial = selected.coerceIn(0, maxOf(0, items.size - 1))
         sp.setSelection(initial)
@@ -2327,53 +2475,302 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, card, 14)
         add(content, btn("Open Conversation AI", GREEN, WHITE) { show("ai") }, 12)
     }
+    // ---------- Talk: voice-first scenario roleplay ----------
+    data class TalkScenario(val id: String, val title: String, val role: String, val icon: String,
+        val goal: String, val tasks: List<String>,
+        val openAr: String, val openRoman: String, val openNe: String,
+        val chips: List<Triple<String, String, String>>)
+    val TALK_SCENARIOS = listOf(
+        TalkScenario("boss", "Boss at work", "AI is your boss (mudir)", "chat",
+            "Greet, say you are ready, ask about overtime",
+            listOf("Greet the boss", "Say you are ready / finished work", "Ask about overtime or leave"),
+            "صباح الخير، هل أنت جاهز للعمل؟", "Sabah al-khayr, hal anta jahiz lil-amal?",
+            "शुभ बिहान, कामका लागि तयार हुनुहुन्छ?",
+            listOf(Triple("صباح الخير، أنا جاهز", "Sabah al-khayr, ana jahiz", "शुभ बिहान, म तयार छु"),
+                Triple("انتهيت من العمل", "Intahaytu min al-amal", "मैले काम सकेँ"),
+                Triple("هل يوجد عمل إضافي؟", "Hal yujad amal idafi?", "ओभरटाइम काम छ?"))),
+        TalkScenario("salesman", "Salesman & customer", "You are the salesman, AI is customer", "coin",
+            "Greet customer, tell price, offer discount",
+            listOf("Greet the customer", "Tell the price", "Offer a discount / close the sale"),
+            "مرحبا، كم سعر هذا؟", "Marhaba, kam si'r hadha?", "नमस्ते, यसको मूल्य कति हो?",
+            listOf(Triple("أهلا وسهلا، تفضل", "Ahlan wa sahlan, tafaddal", "स्वागत छ, आउनुहोस्"),
+                Triple("السعر خمسون درهما", "As-si'r khamsun dirhaman", "मूल्य पचास दिराम हो"),
+                Triple("يوجد خصم اليوم", "Yujad khasm al-yawm", "आज छुट छ"))),
+        TalkScenario("shop", "At the shop", "AI is the shopkeeper", "coin",
+            "Ask price, say it is expensive, pay",
+            listOf("Ask the price", "Say it is expensive / ask discount", "Pay and say thank you"),
+            "أهلا بك، ماذا تريد؟", "Ahlan bik, madha turid?", "स्वागत छ, के चाहियो?",
+            listOf(Triple("كم السعر؟", "Kam as-si'r?", "मूल्य कति हो?"),
+                Triple("غالي جدا، هل يوجد خصم؟", "Ghali jiddan, hal yujad khasm?", "धेरै महँगो, छुट छ?"),
+                Triple("شكرا، هذا كل شيء", "Shukran, hadha kullu shay'", "धन्यवाद, यति नै हो"))),
+        TalkScenario("hospital", "Hospital / clinic", "AI is the doctor / reception", "heart",
+            "Say you are sick, where it hurts, ask medicine",
+            listOf("Say you are sick", "Say where it hurts", "Ask about medicine"),
+            "مرحبا، ما المشكلة؟", "Marhaba, ma al-mushkila?", "नमस्ते, के समस्या छ?",
+            listOf(Triple("أنا مريض", "Ana marid", "म बिरामी छु"),
+                Triple("عندي ألم هنا", "Indi alam huna", "मलाई यहाँ दुख्छ"),
+                Triple("متى آخذ الدواء؟", "Mata aakhudh ad-dawaa'?", "औषधि कहिले खाने?"))),
+        TalkScenario("taxi", "Taxi / street", "AI is the taxi driver", "calendar",
+            "Say where to go, ask fare, say stop here",
+            listOf("Say where you want to go", "Ask the fare", "Say stop here"),
+            "إلى أين تريد؟", "Ila ayn turid?", "कहाँ जान चाहनुहुन्छ?",
+            listOf(Triple("إلى السوق من فضلك", "Ila as-suq min fadlak", "बजारतिर कृपया"),
+                Triple("كم الأجرة؟", "Kam al-ujra?", "भाडा कति हो?"),
+                Triple("قف هنا من فضلك", "Qif huna min fadlak", "यहाँ रोक्नुहोस् कृपया"))),
+        TalkScenario("salary", "Salary / leave", "AI is your boss / HR", "chat",
+            "Ask when salary comes, ask leave politely",
+            listOf("Greet politely", "Ask when salary comes", "Ask for leave / a rest day"),
+            "تفضل، كيف أقدر أساعدك؟", "Tafaddal, kayf aqdir asa'iduk?", "आउनुहोस्, कसरी मद्दत गरूँ?",
+            listOf(Triple("متى ينزل الراتب؟", "Mata yanzil ar-ratib?", "तलब कहिले आउँछ?"),
+                Triple("أحتاج إجازة", "Ahtaju ijaza", "मलाई बिदा चाहियो"),
+                Triple("شكرا جزيلا", "Shukran jazeelan", "धेरै धन्यवाद"))))
+    var talkScenarioIdx = -1; var talkState = "ready"
+    var talkShowMeaning = true; var talkEnded = false
+    val talkTurns = mutableListOf<Triple<Boolean, String, String>>() // mine, arabic, roman+ne
+    val talkHistory = mutableListOf<Pair<Boolean, String>>()
+    val talkTasksDone = mutableSetOf<Int>()
+    val talkMistakes = mutableListOf<String>()
+    val talkNewWords = mutableListOf<Triple<String, String, String>>()
+    var talkHints = listOf<Triple<String, String, String>>()
+    fun talkSystem(sc: TalkScenario): String =
+        "You are roleplaying in a Gulf Arabic speaking practice for a complete Nepali beginner in the UAE. " +
+        "Scenario: ${sc.title}. ${sc.role}. Goal: ${sc.goal}. Tasks: " +
+        sc.tasks.mapIndexed { i, t -> "${i + 1}. $t" }.joinToString("; ") + ". " +
+        "The user speaks Arabic (sometimes Nepali/English when stuck). Stay in character. Reply in simple Gulf-friendly Arabic, " +
+        "one or two short lines, then ask one short question so the user speaks next. Correct gently inside your reply: " +
+        "first repeat the user's line in correct Arabic if it had a mistake, kindly, then continue. " +
+        "Use this exact format:\n" +
+        "Correction: <user's line corrected in Arabic + Roman, or - if it was fine>\n" +
+        "Arabic: <your reply in Arabic>\nRoman: <pronunciation>\nNepali: <Nepali meaning of your reply>\n" +
+        "Task: <number of task the user just completed, or ->\n" +
+        "New word: <one useful new Arabic word | roman | Nepali meaning, or ->"
+    fun startTalk(idx: Int) {
+        talkScenarioIdx = idx; talkEnded = false; talkState = "ready"; talkHints = emptyList()
+        talkTurns.clear(); talkHistory.clear(); talkTasksDone.clear()
+        talkMistakes.clear(); talkNewWords.clear()
+        val sc = TALK_SCENARIOS[idx]
+        talkTurns.add(Triple(false, sc.openAr, "${sc.openRoman} · ${sc.openNe}"))
+        talkHistory.add(false to "Arabic: ${sc.openAr}\nRoman: ${sc.openRoman}\nNepali: ${sc.openNe}")
+        show("ai"); speakArabic(sc.openAr)
+    }
+    fun sendTalkLine(text: String, displayAr: String = text, displaySub: String = "") {
+        val sc = TALK_SCENARIOS.getOrNull(talkScenarioIdx) ?: return
+        if (aiKey().isEmpty()) { toast("Add your own API key first (gear icon). No fake replies.")
+            show("aisettings"); return }
+        talkTurns.add(Triple(true, displayAr, displaySub))
+        talkHistory.add(true to text); talkState = "thinking"; talkHints = emptyList(); show("ai")
+        aiComplete(text, talkSystem(sc), talkHistory) { ok, msg ->
+            talkState = "ready"
+            if (!ok) { talkTurns.add(Triple(false, "…", msg)); show("ai"); return@aiComplete }
+            fun field(name: String): String = msg.lineSequence()
+                .firstOrNull { it.startsWith("$name:") }?.removePrefix("$name:")?.trim() ?: ""
+            val correction = field("Correction"); val ar = field("Arabic")
+            val roman = field("Roman"); val ne = field("Nepali")
+            val taskNum = field("Task").filter { it.isDigit() }.toIntOrNull()
+            if (taskNum != null && taskNum in 1..sc.tasks.size) talkTasksDone.add(taskNum - 1)
+            if (correction.isNotEmpty() && correction != "-") talkMistakes.add(correction)
+            val nw = field("New word")
+            if (nw.isNotEmpty() && nw != "-") {
+                val parts = nw.split("|").map { it.trim() }
+                if (parts.size >= 3 && talkNewWords.none { it.first == parts[0] })
+                    talkNewWords.add(Triple(parts[0], parts[1], parts[2]))
+            }
+            talkHistory.add(false to msg)
+            talkTurns.add(Triple(false, ar.ifEmpty { msg },
+                listOf(roman, ne).filter { it.isNotEmpty() }.joinToString(" · ") +
+                    if (correction.isNotEmpty() && correction != "-") "\nCorrection: $correction" else ""))
+            talkState = "speaking"; show("ai")
+            if (ar.isNotEmpty()) speakArabic(ar)
+            handler.postDelayed({ if (screen == "ai" && talkState == "speaking") {
+                talkState = "ready"; show("ai") } }, 3500)
+        }
+    }
+    fun endTalk() {
+        val sc = TALK_SCENARIOS.getOrNull(talkScenarioIdx) ?: return
+        talkEnded = true; talkState = "ready"; addGoal(2)
+        // New words into smart review (due tomorrow, then 3/7 days)
+        val arr = store.optJSONArray("talkWords") ?: JSONArray()
+        for ((ar, roman, ne) in talkNewWords) {
+            var exists = false
+            for (i in 0 until arr.length()) if (arr.optJSONObject(i)?.optString("ar") == ar) exists = true
+            if (!exists) arr.put(JSONObject().put("ar", ar).put("roman", roman).put("ne", ne))
+            val r = reviewObj()
+            if (!r.has("talk:$ar")) r.put("talk:$ar", JSONObject()
+                .put("due", epochDay() + 1).put("stage", 0).put("wrong", 0))
+        }
+        store.put("talkWords", arr)
+        val sessions = store.optJSONArray("talkSessions") ?: JSONArray()
+        sessions.put(JSONObject().put("date", todayKey()).put("scenario", sc.title)
+            .put("turns", talkTurns.count { it.first })
+            .put("tasks", "${talkTasksDone.size}/${sc.tasks.size}"))
+        while (sessions.length() > 10) sessions.remove(0)
+        store.put("talkSessions", sessions); save(); show("ai")
+    }
     fun aiChatScreen() {
         aiLoadSaved()
-        screenHeader("Talk · Conversation AI", "${PROVIDERS[aiProviderIdx].name} · $aiModel", "chat")
-        add(content, btn("API settings", SURFACE, GREEN, 44) { show("aisettings") }, 12)
-        if (aiChat.isEmpty()) add(content, infoBubble("Give one line in Nepali or English. I reply the same meaning in Arabic + Roman + Nepali, then the next conversation line."), 14)
-        for ((mine, msg) in aiChat) {
-            val c = card(if (mine) GREENSOFT else WHITE, 18, 12)
-            c.addView(tv(if (mine) "You" else "Arabic teacher", 11f, true, GREENDARK))
-            c.addView(tv(msg, 15f), lp(4))
-            if (!mine && msg != "Thinking…") {
-                val arabic = msg.lineSequence().firstOrNull { it.startsWith("Arabic:") }
-                    ?.removePrefix("Arabic:")?.trim() ?: msg
+        val sc = TALK_SCENARIOS.getOrNull(talkScenarioIdx)
+        screenHeader("Talk · Conversation AI", "Voice-first roleplay · Arabic speaking practice",
+            "gear", iconClick = { show("aisettings") })
+        if (sc == null) {
+            if (aiKey().isEmpty()) {
+                val c = card(SANDSOFT, 20, 16)
+                c.addView(tv("Your own API key needed", 15f, true))
+                c.addView(tv("Talk uses your own AI key (OpenAI, Gemini, Anthropic and more), stored encrypted on this phone. No key = no AI replies, we never fake them. Scenarios below show what you will practise.",
+                    13f, false, MUTED), lp(6))
+                c.addView(btn("Add API key", GREEN, WHITE, 48) { show("aisettings") }, lp(10))
+                add(content, c, 16)
+            } else {
+                add(content, infoBubble("Pick a real-life scenario. The AI speaks Arabic first, you answer by voice. Hint gives you 3 reply choices when stuck."), 16)
+            }
+            add(content, tv("Scenarios", 16f, true), 18)
+            var srow = row(); var scount = 0
+            for ((i, s2) in TALK_SCENARIOS.withIndex()) {
+                if (scount == 2) { add(content, srow, 12); srow = row(); scount = 0 }
+                val c = card(SURFACE, 22, 14); c.minimumHeight = dp(168)
+                c.addView(icon3(s2.icon, 52, s2.title))
+                c.addView(tv(s2.title, 15f, true), lp(8))
+                c.addView(tv(s2.role, 11.5f, false, MUTED), lp(2))
+                c.addView(tv(s2.goal, 11.5f, false, INK), lp(4))
+                c.addView(btn("Start talking", GREEN, WHITE, 42) { startTalk(i) }, lp(8))
+                c.setOnClickListener { startTalk(i) }
+                srow.addView(c, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(10) }); scount++
+            }
+            add(content, srow, 12)
+            val sessions = store.optJSONArray("talkSessions") ?: JSONArray()
+            if (sessions.length() > 0) {
+                add(content, tv("Recent sessions", 16f, true), 20)
+                for (i in sessions.length() - 1 downTo 0) {
+                    val o = sessions.optJSONObject(i) ?: continue
+                    val c = card(SURFACE, 16, 12); val r = row()
+                    r.addView(tv(o.optString("scenario"), 14f, true), LinearLayout.LayoutParams(0, -2, 1f))
+                    r.addView(tv("${o.optString("date")} · ${o.optInt("turns")} lines · tasks ${o.optString("tasks")}",
+                        12f, false, MUTED))
+                    c.addView(r); add(content, c, 8)
+                }
+            }
+            return
+        }
+        // Active session
+        val head = row()
+        head.addView(tv(sc.title, 17f, true), LinearLayout.LayoutParams(0, -2, 1f))
+        head.addView(chip(if (talkShowMeaning) "Meaning: on" else "Meaning: off", talkShowMeaning) {
+            talkShowMeaning = !talkShowMeaning; show("ai") })
+        add(content, head, 14)
+        val goalCard = card(SANDSOFT, 18, 12)
+        goalCard.addView(tv("Goal: ${sc.goal}", 13f, true))
+        for ((i, t) in sc.tasks.withIndex())
+            goalCard.addView(tv("${if (talkTasksDone.contains(i)) "✓" else "○"}  ${i + 1}. $t", 12.5f,
+                talkTasksDone.contains(i), if (talkTasksDone.contains(i)) GREEN else INK), lp(4))
+        add(content, goalCard, 10)
+        for ((mine, ar, sub) in talkTurns) {
+            val c = card(if (mine) GREENSOFT else SURFACE, 18, 12)
+            c.addView(tv(if (mine) "You" else sc.role.substringBefore("(").trim(), 11f, true, GREENDARK))
+            c.addView(tv(ar, 24f, true, if (mine) INK else GREEN), lp(4))
+            if (talkShowMeaning && sub.isNotEmpty()) c.addView(tv(sub, 13f, false, INK), lp(4))
+            if (!mine) {
                 val actions = row()
-                actions.addView(btn("Play audio", GREEN, WHITE, 42) { speakArabic(arabic) },
+                actions.addView(btn("Repeat", GREEN, WHITE, 42) { speakArabic(ar) },
                     LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(8) })
-                actions.addView(favHeart("ai:" + arabic), LinearLayout.LayoutParams(dp(48), dp(42)))
+                actions.addView(btn("Slow", SURFACE, GREEN, 42) { speakSlow(ar) },
+                    LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(8) })
+                actions.addView(favHeart("ai:" + ar), LinearLayout.LayoutParams(dp(46), dp(42)))
                 c.addView(actions, lp(8))
             }
             add(content, c, 10)
         }
-        val input = EditText(this).apply { hint = "Nepali, English or Arabic…"; textSize = 15f
-            background = bg(WHITE, 18); setPadding(dp(16), dp(14), dp(16), dp(14)); minLines = 2 }
-        add(content, input, 14)
-        val r = row()
-        r.addView(btn("Voice", TEAL, WHITE, 48) { startAiVoice(input) },
+        if (talkEnded) {
+            val c = card(GREENSOFT, 22, 16)
+            c.addView(tv("Session report", 17f, true, GREEN))
+            c.addView(tv("Tasks done: ${talkTasksDone.size} of ${sc.tasks.size} · You spoke ${talkTurns.count { it.first }} lines",
+                13.5f, true), lp(6))
+            if (talkMistakes.isNotEmpty()) {
+                c.addView(tv("Corrections to remember:", 13f, true), lp(10))
+                for (m in talkMistakes.distinct().take(5)) c.addView(tv("• $m", 13f, false, INK), lp(4))
+            }
+            if (talkNewWords.isNotEmpty()) {
+                c.addView(tv("New words added to Smart review:", 13f, true), lp(10))
+                for ((ar, roman, ne) in talkNewWords)
+                    c.addView(tv("• $ar · $roman · $ne", 13f, false, INK), lp(4))
+            }
+            add(content, c, 16)
+            add(content, btn("Talk again", GREEN, WHITE, 52) { startTalk(talkScenarioIdx) }, 12)
+            add(content, btn("All scenarios", SURFACE, GREEN, 50) {
+                talkScenarioIdx = -1; talkEnded = false; show("ai") }, 10)
+            return
+        }
+        // State + big mic
+        val stateText = when (talkState) { "listening" -> "Listening… speak Arabic now"
+            "thinking" -> "AI is thinking…"; "speaking" -> "AI is speaking… listen"
+            else -> "Tap the mic and answer in Arabic" }
+        add(content, tv(stateText, 13f, true, GREEN).apply { gravity = Gravity.CENTER }, 16)
+        val micWrap = row().apply { gravity = Gravity.CENTER }
+        val mic = icon3("mic", 104, "Speak Arabic").apply {
+            alpha = if (talkState == "thinking") 0.45f else 1f
+            background = bg(if (talkState == "listening") SANDSOFT else GREENSOFT, 999)
+            setOnClickListener { bounce(this); if (talkState != "thinking") startTalkVoice() } }
+        micWrap.addView(mic); add(content, micWrap, 8)
+        if (talkState == "listening" && !reducedMotion())
+            mic.animate().scaleX(1.12f).scaleY(1.12f).setDuration(450)
+                .withEndAction { mic.animate().scaleX(1f).scaleY(1f).setDuration(450).start() }.start()
+        // Hint + suggested replies
+        val hintRow = row()
+        hintRow.addView(btn("Hint: 3 replies", SAND, INK, 48) { requestTalkHint() },
             LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(8) })
-        r.addView(btn("Send", GREEN, WHITE, 48) {
-            val text = input.text.toString().trim(); if (text.isEmpty()) return@btn
-            aiChat.add(true to text); aiChat.add(false to "Thinking…"); show("ai")
-            aiComplete(text) { ok, msg ->
-                if (aiChat.isNotEmpty() && aiChat.last().second == "Thinking…") aiChat.removeAt(aiChat.size - 1)
-                aiChat.add(false to msg); show("ai")
-                if (ok) { val arabic = msg.lineSequence().firstOrNull { it.startsWith("Arabic:") }
-                    ?.removePrefix("Arabic:")?.trim(); if (!arabic.isNullOrEmpty()) speakArabic(arabic) } }
-        }, LinearLayout.LayoutParams(0, dp(48), 1f))
-        add(content, r, 10)
+        hintRow.addView(btn("End session", SURFACE, CLAY, 48) { endTalk() },
+            LinearLayout.LayoutParams(0, dp(48), 1f))
+        add(content, hintRow, 14)
+        val choices = if (talkHints.isNotEmpty()) talkHints else sc.chips
+        add(content, tv(if (talkHints.isNotEmpty()) "Hint replies — tap one to say it:"
+            else "Suggested replies — tap one to say it:", 12.5f, true, MUTED), 14)
+        for ((ar, roman, ne) in choices) {
+            val b = btn("$ar · $roman", SURFACE, INK, 52) {
+                sendTalkLine(ar, ar, "$roman · $ne") }
+            b.gravity = Gravity.CENTER_VERTICAL or Gravity.START; b.setPadding(dp(16), 0, dp(16), 0)
+            add(content, b, 8)
+        }
+        // Type fallback
+        val input = EditText(this).apply { hint = "Or type Arabic / Nepali / English…"; textSize = 14f
+            background = bg(SURFACE, 18, BORDER); setPadding(dp(16), dp(12), dp(16), dp(12)) }
+        add(content, input, 14)
+        add(content, btn("Send typed line", GREEN, WHITE, 48) {
+            val text = input.text.toString().trim(); if (text.isNotEmpty()) sendTalkLine(text) }, 8)
     }
-    fun startAiVoice(input: EditText) {
+    fun requestTalkHint() {
+        val sc = TALK_SCENARIOS.getOrNull(talkScenarioIdx) ?: return
+        if (aiKey().isEmpty()) { toast("Hint needs your API key. Suggested replies below work as examples.")
+            show("aisettings"); return }
+        talkState = "thinking"; show("ai")
+        aiComplete("Give me 3 short reply choices I can say next in this scenario. " +
+            "Format each on its own line: Arabic | Roman | Nepali meaning. Nothing else.",
+            talkSystem(sc), talkHistory) { ok, msg ->
+            talkState = "ready"
+            if (ok) {
+                val parsed = msg.lineSequence().map { it.trim().trimStart('-', '•', ' ') }
+                    .filter { it.contains("|") }.map { line ->
+                        val parts = line.split("|").map { it.trim() }
+                        Triple(parts.getOrElse(0) { "" }, parts.getOrElse(1) { "" }, parts.getOrElse(2) { "" }) }
+                    .filter { it.first.isNotEmpty() }.take(3).toList()
+                if (parsed.isNotEmpty()) talkHints = parsed
+                else toast("Hint not clear. Use suggested replies below.")
+            } else toast(msg)
+            show("ai")
+        }
+    }
+    fun startTalkVoice() {
         if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 7); return }
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) { toast("Speech recognition not available on this phone"); return }
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            toast("Speech recognition not available. Tap a suggested reply or type."); return }
+        talkState = "listening"; show("ai")
         val rec = SpeechRecognizer.createSpeechRecognizer(this)
         rec.setRecognitionListener(object : RecognitionListener {
             override fun onResults(results: Bundle?) {
                 val heard = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: ""
-                if (heard.isNotEmpty()) input.setText(heard); rec.destroy() }
-            override fun onError(error: Int) { toast("Voice error $error"); rec.destroy() }
+                rec.destroy()
+                if (heard.isNotEmpty()) sendTalkLine(heard)
+                else { talkState = "ready"; toast("Could not hear. Try again."); show("ai") } }
+            override fun onError(error: Int) { rec.destroy(); talkState = "ready"
+                toast("Voice error $error. Tap a suggested reply or type."); show("ai") }
             override fun onReadyForSpeech(p: Bundle?) {}; override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(v: Float) {}; override fun onBufferReceived(b: ByteArray?) {}
             override fun onEndOfSpeech() {}; override fun onPartialResults(p: Bundle?) {}
@@ -2381,8 +2778,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         })
         rec.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ne-NP") })
-        toast("Listening… speak Nepali or English")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ar-AE")
+            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true) })
     }
     fun savedScreen() {
         screenHeader("Saved", "Words you loved, ready to replay", "heart", back = true)
@@ -2417,7 +2814,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 val fKey = "fav:$key"
                 val fBtn = btn(playPauseLabel(fKey), GREEN, WHITE, 48) { togglePhraseRow(p, fKey) }
                 rowPlayBtns[fKey] = fBtn
-                r.addView(fBtn, LinearLayout.LayoutParams(dp(96), dp(48)).apply { rightMargin = dp(12) })
+                r.addView(fBtn, LinearLayout.LayoutParams(dp(112), dp(48)).apply { rightMargin = dp(12) })
                 val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
                 col.addView(tv(p.ar, 24f, true))
                 col.addView(tv("${p.roman} · ${p.ne}", 12f, false, MUTED))
