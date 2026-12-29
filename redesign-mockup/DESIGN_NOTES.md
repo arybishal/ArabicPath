@@ -204,3 +204,25 @@ paper), book's right page tip is very slightly clipped in the crop.
 - Record button pulse ring while recording; score count-up.
 All transform/alpha only (no layout thrash, no blur), 60fps on cheap phones,
 respect system reduced-motion / animator duration scale = 0.
+
+## v0.5.6 token update (29 Dec 2026, App Design Playbook safe fixes)
+- Tokens as shipped in code: PAPER #FAF6EF, SURFACE #FFFDF8, INK #1E2A26,
+  MUTED #4E5D54 (darkened from #6B7A72 — old value failed AA), GREEN #0E5F56,
+  GREENSOFT #DCECE7, SAND #C9964A (fills/badges only, 2.45:1 as text),
+  SANDINK #8A5E1F (sand-coloured text, 5.27:1 on PAPER), SANDSOFT #F3E5CC,
+  CLAY #C4573B (large/bold only), BORDER #E7DECF. Flat solid, no gradients.
+- Caption floor 12sp everywhere (nav labels included). Pure-Arabic text is
+  explicitly RTL even inside LTR rows; mixed lines keep bidi shaping.
+- Touch targets: chips, back chevron and nav items are 48dp hit areas.
+- Disabled buttons: GREENSOFT fill, MUTED text, not clickable (no alpha-only
+  fake-disabled). Talk send/hint/choices disable while AI is thinking.
+- Keyboard: adjustResize + scroll-to-focus on Talk/Words/API-key fields;
+  bottom nav hides while typing; no double IME padding.
+- Icon two-tier rule: generated 3D clay = identity/nav/games/hero; Material
+  glyphs = tiny state marks only (play/pause/lock/check). Decorative icons
+  beside a text label carry empty contentDescription; a missing icon drawable
+  shows a visible sand fallback circle, never blank.
+- Empty states share one component (icon + title + line + optional action):
+  Words search, Saved, Smart review.
+- NOT changed: card-heavy prototype identity, spacing/radius values, light
+  theme only. Flattening wrappers needs a mockup Bishal approves first.

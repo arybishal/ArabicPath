@@ -43,7 +43,8 @@ val GREENSOFT = Color.parseColor("#DCECE7"); val INK = Color.parseColor("#1E2A26
 val MUTED = Color.parseColor("#4E5D54"); val BORDER = Color.parseColor("#E7DECF")
 val SAND = Color.parseColor("#C9964A"); val SANDSOFT = Color.parseColor("#F3E5CC")
 val CLAY = Color.parseColor("#C4573B"); val TEAL = GREEN
-val YELLOW = SAND; val ORANGE = SAND; val RED = CLAY; val WHITE = Color.WHITE
+// SAND is a fill/badge colour only (2.45:1 as text); SANDINK is the AA text version (5.27:1 on PAPER).
+val SANDINK = Color.parseColor("#8A5E1F"); val WHITE = Color.WHITE
 
 data class Phrase(val ar: String, val roman: String, val ne: String, val tip: String = "", val neSpeak: String = "")
 data class AudioStep(val text: String, val lang: String, val pitch: Float, val gapAfter: Long, val itemIdx: Int, val status: String, val enText: String = "", val rateMul: Float = 1f)
@@ -355,8 +356,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // string: v0.5.4 shipped with appVersion="0.5.3", so the updater thought
     // 0.5.4 was always newer and re-prompted on every open (updater loop).
     val appVersion: String by lazy {
-        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.5.5" }
-        catch (e: Exception) { "0.5.5" } }
+        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.5.6" }
+        catch (e: Exception) { "0.5.6" } }
     var updateCardShowing = false
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
@@ -369,6 +370,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     val playIconViews = mutableMapOf<String, ImageView>()
     val playTextBtns = mutableMapOf<String, Pair<Button, String>>()
     var headerIconWrap: FrameLayout? = null
+    var bottomNavView: LinearLayout? = null; var imeBottom = 0
     var stepStartMs = 0L; var recPlayer: MediaPlayer? = null; var recPlaying = false; var recPaused = false
     var buildingScreen = false; var pendingShow: String? = null
     var audioStepToken = 0; var nextScheduledToken = -1
@@ -383,7 +385,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (edge != 0) setStroke(dp(2), edge)
     }
     fun tv(text: String, size: Float = 15f, bold: Boolean = false, color: Int = INK): TextView = TextView(this).apply {
-        this.text = text; textSize = size; setTextColor(color)
+        // Caption floor 12sp: smaller text clips first at large font scale.
+        this.text = text; textSize = maxOf(12f, size); setTextColor(color)
+        // Pure-Arabic text reads RTL even inside LTR rows; mixed lines keep bidi.
+        if (text.any { it in '\u0600'..'\u06FF' } && text.none { it in 'A'..'Z' || it in 'a'..'z' })
+            textDirection = View.TEXT_DIRECTION_RTL
         typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         setLineSpacing(0f, 1.18f); includeFontPadding = true
     }
@@ -393,14 +399,15 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val d = getDrawable(id)?.mutate() ?: return null
         d.setTint(tint); d.setBounds(0, 0, dp(sizeDp), dp(sizeDp)); return d
     }
-    fun btn(rawText: String, fill: Int = GREEN, fg: Int = WHITE, h: Int = 48, click: () -> Unit): Button = Button(this).apply {
+    fun btn(rawText: String, fill: Int = GREEN, fg: Int = WHITE, h: Int = 48, enabled: Boolean = true, click: () -> Unit): Button = Button(this).apply {
         val text = rawText.replace(Regex("^[\\u2190-\\u2BFF\\uD83C-\\uDBFF\\uDC00-\\uDFFF\\uFE0F\\u25B6\\u23F8\\u2699\\u2764\\u2665\\u2661\\s]+"), "").trim().ifEmpty { rawText.trim() }
-        this.text = text; textSize = 14f; setTextColor(fg); isAllCaps = false
-        typeface = Typeface.DEFAULT_BOLD; background = bg(fill, 999)
+        this.text = text; textSize = 14f; setTextColor(if (enabled) fg else MUTED); isAllCaps = false
+        typeface = Typeface.DEFAULT_BOLD; background = bg(if (enabled) fill else GREENSOFT, 999)
+        isEnabled = enabled; alpha = if (enabled) 1f else 0.75f
         stateListAnimator = null; minHeight = dp(h); contentDescription = text
         setSingleLine(true); ellipsize = android.text.TextUtils.TruncateAt.END
         setPadding(dp(14), 0, dp(14), 0)
-        setOnClickListener { bounce(this); click() }
+        if (enabled) setOnClickListener { bounce(this); click() }
         val lower = text.lowercase()
         val iconName = when { lower == "play" || lower == "resume" -> "ic_m_play"; lower == "pause" -> "ic_m_pause"; else -> null }
         if (iconName != null) { compoundDrawablePadding = dp(6); setCompoundDrawables(materialIcon(iconName, fg, 18), null, null, null) }
@@ -420,14 +427,15 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun floatAnim(v: View) { if (!reducedMotion()) v.animate().translationY(-dp(4).toFloat()).setDuration(1500)
         .withEndAction { v.animate().translationY(0f).setDuration(1500)
             .withEndAction { if (v.isAttachedToWindow) floatAnim(v) }.start() }.start() }
-    fun icon3(name: String, sizeDp: Int, desc: String = name): ImageView = ImageView(this).apply {
+    fun icon3(name: String, sizeDp: Int, desc: String = ""): ImageView = ImageView(this).apply {
         val id = resources.getIdentifier("ic3_" + name, "drawable", packageName)
         if (id != 0) setImageResource(id)
+        else background = bg(SANDSOFT, 999, SAND) // visible fallback: a typo'd icon name must not ship invisible
         scaleType = ImageView.ScaleType.FIT_CENTER; contentDescription = desc
         val pad = dp(maxOf(2, sizeDp / 12)); setPadding(pad, pad, pad, pad)
         layoutParams = LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp)) }
     fun chip(text: String, sel: Boolean, click: () -> Unit): Button =
-        btn(text, if (sel) GREEN else SURFACE, if (sel) WHITE else INK, 40, click).apply {
+        btn(text, if (sel) GREEN else SURFACE, if (sel) WHITE else INK, 48, click = click).apply {
             textSize = 13f; if (!sel) background = bg(SURFACE, 999, BORDER) }
     fun thinProgress(done: Int, total: Int, tint: Int = GREEN, track: Int = BORDER): ProgressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
         max = maxOf(1, total); progress = done.coerceIn(0, maxOf(1, total))
@@ -439,7 +447,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val r = row()
         if (back) r.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
             contentDescription = "Back"; setOnClickListener { goBack() } },
-            LinearLayout.LayoutParams(dp(36), dp(48)))
+            LinearLayout.LayoutParams(dp(48), dp(48)))
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(tv(title, 24f, true)); col.addView(tv(sub, 13f, false, MUTED), lp(2))
         r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
@@ -447,7 +455,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val wrap = FrameLayout(this).apply { background = bg(GREENSOFT, 999)
                 if (iconClick != null) setOnClickListener { bounce(this); iconClick() } }
             if (iconClick != null) headerIconWrap = wrap
-            wrap.addView(icon3(icon, 44, title), FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER))
+            wrap.addView(icon3(icon, 44, ""), FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER))
             r.addView(wrap, LinearLayout.LayoutParams(dp(52), dp(52)))
         }
         add(content, r)
@@ -505,6 +513,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         super.onCreate(b); load(); repeatCount = store.optInt("repeatCount", 2).coerceIn(1, 3); audioSpeed = store.optDouble("audioSpeed", 1.0).toFloat(); convMode = store.optString("convMode", "bilingual"); shadowGap = store.optBoolean("shadowGap", false)
         root = FrameLayout(this); root.setBackgroundColor(PAPER); setContentView(root)
         root.setOnApplyWindowInsetsListener { v, insets ->
+            // adjustResize already shrinks the window for the keyboard, so pad
+            // only system bars here (IME padding on top would double-pad).
+            // Track IME height just to hide the bottom nav while typing.
+            imeBottom = if (android.os.Build.VERSION.SDK_INT >= 30)
+                insets.getInsets(android.view.WindowInsets.Type.ime()).bottom else 0
+            bottomNavView?.visibility = if (imeBottom > dp(80)) View.GONE else View.VISIBLE
             v.setPadding(0, insets.systemWindowInsetTop, 0, insets.systemWindowInsetBottom); insets }
         root.requestApplyInsets()
         tts = TextToSpeech(this, this)
@@ -571,7 +585,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         return iv
     }
     fun playTextBtn(key: String, label: String, fill: Int, fg: Int, h: Int, click: () -> Unit): Button {
-        val b = btn(label, fill, fg, h, click)
+        val b = btn(label, fill, fg, h, click = click)
         playTextBtns[key] = b to label
         refreshPlayControls()
         return b
@@ -868,7 +882,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         root.removeAllViews()
         scrollView = scroll; root.addView(scroll)
         scroll.post { scroll.scrollTo(0, scrollPos[s] ?: 0) }
-        root.addView(bottomNav(), FrameLayout.LayoutParams(-1, dp(68)).apply { gravity = Gravity.BOTTOM })
+        val nav = bottomNav(); bottomNavView = nav
+        nav.visibility = if (imeBottom > dp(80)) View.GONE else View.VISIBLE
+        root.addView(nav, FrameLayout.LayoutParams(-1, dp(68)).apply { gravity = Gravity.BOTTOM })
         pendingShow?.let { p -> pendingShow = null; if (p != s) handler.post { show(p) } }
     }
     fun goBack() {
@@ -891,7 +907,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 contentDescription = label
                 setOnClickListener { bounce(this); if (screen != key) show(key) } }
             val pill = FrameLayout(this).apply { if (sel) background = bg(GREENSOFT, 999) }
-            pill.addView(icon3(icon, 27, label), FrameLayout.LayoutParams(dp(27), dp(27), Gravity.CENTER))
+            pill.addView(icon3(icon, 27, ""), FrameLayout.LayoutParams(dp(27), dp(27), Gravity.CENTER))
             col.addView(pill, LinearLayout.LayoutParams(dp(46), dp(34)))
             col.addView(tv(label, 11f, sel, if (sel) GREEN else MUTED).apply { gravity = Gravity.CENTER })
             nav.addView(col, LinearLayout.LayoutParams(0, dp(56), 1f))
@@ -900,6 +916,25 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
     fun infoBubble(text: String): LinearLayout {
         val c = card(GREENSOFT, 20, 14); c.addView(tv(text, 14f)); return c
+    }
+    fun emptyState(icon: String, title: String, msg: String,
+                   actionLabel: String? = null, action: (() -> Unit)? = null): LinearLayout {
+        val c = card(SURFACE, 22, 18); c.gravity = Gravity.CENTER_HORIZONTAL
+        c.addView(icon3(icon, 56, ""))
+        c.addView(tv(title, 16f, true).apply { gravity = Gravity.CENTER }, lp(8))
+        c.addView(tv(msg, 13f, false, MUTED).apply { gravity = Gravity.CENTER }, lp(4))
+        if (actionLabel != null && action != null)
+            c.addView(btn(actionLabel, GREEN, WHITE, 48) { action() }, lp(12))
+        return c
+    }
+    // Keyboard: bring the focused field into view above the IME (adjustResize
+    // shrinks the window; this scrolls the field clear of the keyboard).
+    fun focusScroll(v: EditText) {
+        v.setOnFocusChangeListener { _, has ->
+            if (has) v.postDelayed({
+                v.requestRectangleOnScreen(android.graphics.Rect(0, 0, v.width, v.height + dp(96)), true)
+            }, 280)
+        }
     }
     fun learnScreen() {
         val done = doneSet()
@@ -934,7 +969,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         gr.addView(tv("${minOf(goalToday(), 5)} / 5 min", 13f, true, GREEN))
         goal.addView(gr); goal.addView(thinProgress(goalToday(), 5), lp(10))
         val sr = row()
-        sr.addView(icon3("flame", 22, "Streak"))
+        sr.addView(icon3("flame", 22, ""))
         sr.addView(tv("${store.optInt("streak")}-day streak · keep it gentle", 12f, false, MUTED)
             .apply { setPadding(dp(6), 0, 0, 0) })
         goal.addView(sr, lp(8))
@@ -990,7 +1025,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val rev = card(SANDSOFT, 22, 16)
         val rr = row()
         rr.addView(tv("Smart review due", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
-        rr.addView(tv("${due.size} words", 13f, true, SAND))
+        rr.addView(tv("${due.size} words", 13f, true, SANDINK))
         rev.addView(rr)
         rev.addView(tv(if (due.isEmpty()) "No words due today. Wrong quiz answers return after 1, 3, then 7 days."
             else "1 / 3 / 7-day repeat · weak sounds: ${weakLetterGlyphs()}", 12.5f, false, MUTED), lp(6))
@@ -1002,11 +1037,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             weakRow.addView(t, LinearLayout.LayoutParams(dp(48), dp(48)).apply { rightMargin = dp(8) })
         }
         weakRow.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
-        weakRow.addView(btn("Review now", if (due.isEmpty()) BORDER else GREEN,
-            if (due.isEmpty()) MUTED else WHITE, 44) {
-            if (due.isEmpty()) toast("No words due today. Practice a quiz first.")
-            else { quizIdx = 0; quizAnswered = false; quizSelected = -1; show("review") } },
-            LinearLayout.LayoutParams(dp(130), dp(44)))
+        weakRow.addView(btn("Review now", GREEN, WHITE, 48, enabled = due.isNotEmpty()) {
+            quizIdx = 0; quizAnswered = false; quizSelected = -1; show("review") },
+            LinearLayout.LayoutParams(dp(130), dp(48)))
         rev.addView(weakRow, lp(10)); add(content, rev, 14)
         // Quiz variety entry
         add(content, tv("Practice quizzes", 15f, true), 18)
@@ -1112,7 +1145,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             col.addView(tv(tile, 30f, true, GREEN).apply { gravity = Gravity.CENTER })
             col.addView(tv(sound, 11f, false, MUTED).apply { gravity = Gravity.CENTER })
             tiles.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(6); rightMargin = dp(6) })
-            if (tile != word.tiles.last().first) tiles.addView(tv("+", 18f, true, SAND))
+            if (tile != word.tiles.last().first) tiles.addView(tv("+", 18f, true, SANDINK))
         }
         c.addView(tiles, lp(10))
         val result = tv(if (joinDone) "${word.ar}   ${word.tiles.joinToString(" + ") { it.second.substringBefore(" ·") }} = ${word.roman} · ${word.ne}"
@@ -1138,7 +1171,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val l = LETTERS[letterIdx.coerceIn(0, 27)]
         val head = row()
         head.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
-            setOnClickListener { goBack() } }, LinearLayout.LayoutParams(dp(36), dp(48)))
+            setOnClickListener { goBack() } }, LinearLayout.LayoutParams(dp(48), dp(48)))
         head.addView(tv("Letter ${letterIdx + 1} of 28", 20f, true), LinearLayout.LayoutParams(0, -2, 1f))
         head.addView(tv(LETTERS.filter { it.glyph in listOf("ب", "ت", "ث") }.joinToString(" ") { it.glyph }, 16f, false, MUTED))
         add(content, head)
@@ -1273,11 +1306,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val r = row()
         r.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
             contentDescription = "Back"; setOnClickListener { goBack() } },
-            LinearLayout.LayoutParams(dp(36), dp(48)))
+            LinearLayout.LayoutParams(dp(48), dp(48)))
         val bar = thinProgress(itemIdx, LESSONS[lessonIdx].items.size)
         r.addView(bar, LinearLayout.LayoutParams(0, dp(8), 1f).apply { rightMargin = dp(12) })
-        r.addView(icon3("flame", 22, "Streak"))
-        r.addView(tv("${store.optInt("streak")}", 13f, true, SAND))
+        r.addView(icon3("flame", 22, ""))
+        r.addView(tv("${store.optInt("streak")}", 13f, true, SANDINK))
         add(content, r)
     }
     fun favHeart(key: String): ImageView {
@@ -1292,9 +1325,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val lesson = LESSONS[lessonIdx]; val p = lesson.items[itemIdx]
         val head = row()
         head.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
-            setOnClickListener { goBack() } }, LinearLayout.LayoutParams(dp(36), dp(48)))
+            setOnClickListener { goBack() } }, LinearLayout.LayoutParams(dp(48), dp(48)))
         head.addView(tv("Lesson ${lessonIdx + 1}", 20f, true), LinearLayout.LayoutParams(0, -2, 1f))
-        head.addView(tv(if (favSet().contains("$lessonIdx:$itemIdx")) "Saved" else "Save", 12f, true, SAND))
+        head.addView(tv(if (favSet().contains("$lessonIdx:$itemIdx")) "Saved" else "Save", 12f, true, SANDINK))
         head.addView(favHeart("$lessonIdx:$itemIdx"))
         add(content, head)
         add(content, tv("${lesson.title} · question ${itemIdx + 1} of ${lesson.items.size}", 12f, false, MUTED), 2)
@@ -1451,7 +1484,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 "building" to "Build", "letters" to "Letters")) {
             types.addView(chip(label, quizType == type) { quizType = type; quizIdx = 0; quizAnswered = false
                 quizSelected = -1; matchLeft = -1; matchDone = mutableSetOf(); buildPicked = mutableListOf(); show("quiz") },
-                LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(6) })
+                LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(6) })
         }
         add(content, types, 14)
         when (quizType) {
@@ -1555,13 +1588,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         screenHeader("Smart review", "Wrong words return after 1, 3, then 7 days", "flame", back = true)
         val due = dueReviewKeys().mapNotNull { k -> phraseForKey(k)?.let { k to it } }
         if (due.isEmpty()) {
-            add(content, infoBubble("No words due today. When a quiz answer is wrong, that word comes back tomorrow, then after 3 days, then 7 days. Practice weak sounds غ خ ع in Basics meanwhile."), 16)
+            add(content, emptyState("flame", "No words due today",
+                "When a quiz answer is wrong, that word comes back tomorrow, then after 3 days, then 7 days. Practice weak sounds غ خ ع in Basics meanwhile."), 16)
             add(content, btn("Letter quiz", GREEN, WHITE, 50) { quizType = "letters"; quizIdx = 0
                 quizAnswered = false; quizSelected = -1; show("quiz") }, 14)
             return
         }
         val (key, p) = due[quizIdx % due.size]
-        add(content, tv("Due today: ${due.size} · card ${(quizIdx % due.size) + 1}", 13f, true, SAND), 14)
+        add(content, tv("Due today: ${due.size} · card ${(quizIdx % due.size) + 1}", 13f, true, SANDINK), 14)
         val player = card(GREEN, 24, 18)
         val pr = row().apply { gravity = Gravity.CENTER }
         pr.addView(playIcon("single:" + md5Hex(p.ar), 72, "Listen") { toggleSingle(p.ar, "single:" + md5Hex(p.ar)) })
@@ -1654,7 +1688,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         screenHeader(title, "Round ${gameRound + 1} of $totalRounds · 2–3 minutes", "games", back = true)
         val hud = card(GREEN, 20, 12); val r = row()
         r.addView(tv("Score $gameScore", 14f, true, WHITE), LinearLayout.LayoutParams(0, -2, 1f))
-        r.addView(icon3("flame", 22, "Streak"))
+        r.addView(icon3("flame", 22, ""))
         r.addView(tv("$gameStreak", 14f, true, WHITE))
         r.addView(icon3("heart", 22, "Lives").apply { setPadding(dp(6), dp(2), dp(2), dp(2)) })
         r.addView(tv("$gameLives", 14f, true, WHITE))
@@ -1709,10 +1743,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             .apply { textSize = 15f }, lp(12))
         add(content, daily, 16)
         val stats = row()
-        stats.addView(icon3("coin", 28, "Coins"))
-        stats.addView(tv("Coins ${coins()}", 15f, true, SAND).apply { setPadding(dp(6), 0, 0, 0) },
+        stats.addView(icon3("coin", 28, ""))
+        stats.addView(tv("Coins ${coins()}", 15f, true, SANDINK).apply { setPadding(dp(6), 0, 0, 0) },
             LinearLayout.LayoutParams(0, -2, 1f))
-        stats.addView(icon3("flame", 26, "Streak"))
+        stats.addView(icon3("flame", 26, ""))
         stats.addView(tv("${store.optInt("streak")}-day streak", 14f, true).apply { setPadding(dp(6), 0, 0, 0) })
         add(content, stats, 14)
         val games = listOf(
@@ -1739,7 +1773,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             c.addView(tv(g.third, 12f, false, MUTED).apply { minLines = 2 }, lp(2))
             val best = gameBest(g.first)
             c.addView(tv(if (best >= 0) "Best $best · played ${gamePlays(g.first)}×" else "Not played yet",
-                11.5f, true, SAND), lp(4))
+                11.5f, true, SANDINK), lp(4))
             if (unlocked) {
                 c.addView(btn("Play", GREEN, WHITE, 42) {
                     if (g.first == "write") { wbLevel = 0; wbIdx = 0; wbScore = -1; show("whiteboard") }
@@ -1751,7 +1785,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     layoutParams = LinearLayout.LayoutParams(dp(20), dp(20)) })
                 val needText = if (g.first == "builder") "Learn $need letters to unlock"
                     else "Finish $need ${if (need == 1) "lesson" else "lessons"} to unlock"
-                lockRow.addView(tv(needText, 12f, true, SAND).apply { setPadding(dp(6), 0, 0, 0) })
+                lockRow.addView(tv(needText, 12f, true, SANDINK).apply { setPadding(dp(6), 0, 0, 0) })
                 c.addView(lockRow, lp(10))
             }
             c.setOnClickListener { bounce(c)
@@ -1942,9 +1976,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val lines = scene.optJSONArray("lines")!!
         val askIdx = (gameRound % 3) * 2
         val ask = lines.getJSONObject(askIdx); val correct = lines.getJSONObject(askIdx + 1)
-        add(content, tv("${scene.optString("category")} · ${scene.optString("title")}", 12f, true, SAND), 14)
+        add(content, tv("${scene.optString("category")} · ${scene.optString("title")}", 12f, true, SANDINK), 14)
         val askCard = card(SANDSOFT, 22, 16)
-        askCard.addView(tv("${ask.optString("speaker")} says:", 12f, true, SAND))
+        askCard.addView(tv("${ask.optString("speaker")} says:", 12f, true, SANDINK))
         askCard.addView(tv(ask.optString("ar"), 32f, true).apply { gravity = Gravity.CENTER }, lp(8))
         askCard.addView(tv("${ask.optString("roman")} · ${ask.optString("ne")}", 13f, false, MUTED)
             .apply { gravity = Gravity.CENTER }, lp(4))
@@ -2024,7 +2058,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val lrow = row()
         for ((i, label) in levels.withIndex()) lrow.addView(chip(label, wbLevel == i) {
             wbLevel = i; wbIdx = 0; wbScore = -1; show("whiteboard") },
-            LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(6) })
+            LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(6) })
         add(content, lrow, 14)
         val targets: List<Triple<String, String, String>> = when (wbLevel) {
             1 -> listOf(Triple("بـ", "Baa at start", "बा सुरुमा"), Triple("ـبـ", "Baa middle", "बा बीचमा"),
@@ -2156,7 +2190,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         statusTv = tv(when { audioPlaying && audioPaused -> "Paused"; audioPlaying -> "Playing"
             else -> "Arabic → Nepali meaning → Arabic" }, 13f, false, MUTED).apply { gravity = Gravity.CENTER }
         now.addView(statusTv!!, lp(8))
-        if (meaningVoiceNote.isNotEmpty()) now.addView(tv(meaningVoiceNote, 11f, false, SAND)
+        if (meaningVoiceNote.isNotEmpty()) now.addView(tv(meaningVoiceNote, 11f, false, SANDINK)
             .apply { gravity = Gravity.CENTER }, lp(4))
         waveView = WaveView(this).apply { barColor = GREEN; active = audioPlaying && !audioPaused }
         now.addView(waveView!!, LinearLayout.LayoutParams(-1, dp(40)).apply { topMargin = dp(8) })
@@ -2317,7 +2351,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             hint = "Type to search English, Nepali, Arabic or Roman…"; setText(vocabQuery)
             textSize = 14f; background = bg(SURFACE, 999, BORDER); setPadding(dp(18), dp(12), dp(18), dp(12))
             setSingleLine(true) }
-        add(content, search, 14)
+        focusScroll(search); add(content, search, 14)
         val savedRow = row(); savedRow.background = bg(SURFACE, 999, BORDER)
         savedRow.setPadding(dp(16), dp(6), dp(16), dp(6))
         savedRow.addView(icon3("heart", 30, "Saved words"))
@@ -2364,7 +2398,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         holder.addView(tv("${filtered.size} words shown" +
             if (vocabCat == "All" && q.isEmpty()) " · mixed categories" else "",
             12.5f, true, GREEN), lp(14))
-        if (filtered.isEmpty()) holder.addView(infoBubble("No word found. Try another search."), lp(14))
+        if (filtered.isEmpty()) holder.addView(emptyState("book", "No word found",
+            "Try another search, or clear it to see all words.", "Clear search") {
+            vocabQuery = ""; vocabCat = "All"; show("vocab") }, lp(14))
         for (w in filtered.take(120)) {
             val c = card(SURFACE, 18, 10); val r = row()
             r.addView(tv(w.optString("ar").take(1), 22f, true, GREEN).apply {
@@ -2550,7 +2586,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val keyInput = EditText(this).apply { hint = if (aiKey().isEmpty()) "Paste your API key" else "Key saved •••••••• (paste to replace)"
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
             textSize = 14f; background = bg(BORDER, 14); setPadding(dp(14), dp(12), dp(14), dp(12)) }
-        card.addView(keyInput, lp(8))
+        focusScroll(keyInput); card.addView(keyInput, lp(8))
         card.addView(btn("Save key encrypted on device", GREEN, WHITE, 46) {
             val k = keyInput.text.toString().trim()
             if (k.isEmpty()) { toast("Paste a key first"); return@btn }
@@ -2647,6 +2683,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         show("ai"); speakArabic(sc.openAr)
     }
     fun sendTalkLine(text: String, displayAr: String = text, displaySub: String = "") {
+        if (talkState == "thinking") return // duplicate-submit guard
         val sc = TALK_SCENARIOS.getOrNull(talkScenarioIdx) ?: return
         if (aiKey().isEmpty()) { toast("Add your own API key first (gear icon). No fake replies.")
             show("aisettings"); return }
@@ -2808,7 +2845,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 .withEndAction { mic.animate().scaleX(1f).scaleY(1f).setDuration(450).start() }.start()
         // Hint + suggested replies
         val hintRow = row()
-        hintRow.addView(btn("Hint: 3 replies", SAND, INK, 48) { requestTalkHint() },
+        hintRow.addView(btn("Hint: 3 replies", SAND, INK, 48, enabled = talkState != "thinking") { requestTalkHint() },
             LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(8) })
         hintRow.addView(btn("End session", SURFACE, CLAY, 48) { endTalk() },
             LinearLayout.LayoutParams(0, dp(48), 1f))
@@ -2817,7 +2854,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, tv(if (talkHints.isNotEmpty()) "Hint replies — tap one to say it:"
             else "Suggested replies — tap one to say it:", 12.5f, true, MUTED), 14)
         for ((ar, roman, ne) in choices) {
-            val b = btn("$ar · $roman", SURFACE, INK, 52) {
+            val b = btn("$ar · $roman", SURFACE, INK, 52, enabled = talkState != "thinking") {
                 sendTalkLine(ar, ar, "$roman · $ne") }
             b.gravity = Gravity.CENTER_VERTICAL or Gravity.START; b.setPadding(dp(16), 0, dp(16), 0)
             add(content, b, 8)
@@ -2825,11 +2862,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         // Type fallback
         val input = EditText(this).apply { hint = "Or type Arabic / Nepali / English…"; textSize = 14f
             background = bg(SURFACE, 18, BORDER); setPadding(dp(16), dp(12), dp(16), dp(12)) }
-        add(content, input, 14)
-        add(content, btn("Send typed line", GREEN, WHITE, 48) {
+        focusScroll(input); add(content, input, 14)
+        add(content, btn("Send typed line", GREEN, WHITE, 48, enabled = talkState != "thinking") {
             val text = input.text.toString().trim(); if (text.isNotEmpty()) sendTalkLine(text) }, 8)
     }
     fun requestTalkHint() {
+        if (talkState == "thinking") return
         val sc = TALK_SCENARIOS.getOrNull(talkScenarioIdx) ?: return
         if (aiKey().isEmpty()) { toast("Hint needs your API key. Suggested replies below work as examples.")
             show("aisettings"); return }
@@ -2880,7 +2918,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val chips = row()
         for (f in listOf("All", "Words", "Sentences", "Roleplay")) {
             chips.addView(chip(f, favFilter == f) { favFilter = f; show("saved") },
-                LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(6) })
+                LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(6) })
         }
         add(content, chips, 16)
         val favs = favSet()
@@ -2901,7 +2939,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             "Words" -> !it.third.ar.contains(" "); "Sentences" -> it.third.ar.contains(" ")
             "Roleplay" -> it.first.split(":").firstOrNull()?.toIntOrNull() in listOf(2, 4, 5); else -> true } }
         if (filtered.isEmpty()) {
-            add(content, infoBubble("Tap the heart on any word to save it here."), 24)
+            add(content, emptyState("heart", "Nothing saved yet",
+                "Tap the heart on any word to save it here.", "Browse words") { show("vocab") }, 24)
         } else {
             for ((key, _, p) in filtered) {
                 val c = card(SURFACE, 20, 14); val r = row()
@@ -2954,7 +2993,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         for ((label, v) in listOf("0.75" to 0.75f, "1.0" to 1.0f, "1.15" to 1.15f))
             spd.addView(chip(label, audioSpeed == v) { audioSpeed = v
                 store.put("audioSpeed", v.toDouble()); save(); show("more") },
-                LinearLayout.LayoutParams(dp(58), dp(40)).apply { leftMargin = dp(6) })
+                LinearLayout.LayoutParams(dp(58), dp(48)).apply { leftMargin = dp(6) })
         settingRow("Audio speed", "Natural 1.0 is default", spd)
         val rep = row()
         for (n in listOf(1, 2, 3)) rep.addView(chip("${n}×", repeatCount == n) {
