@@ -59,6 +59,8 @@ val SANDINK = Color.parseColor("#8A5E1F"); val WHITE = Color.WHITE
 object Motion {
     val EASE_OUT = PathInterpolator(0.23f, 1f, 0.32f, 1f)
     val EASE_IN_OUT = PathInterpolator(0.77f, 0f, 0.175f, 1f)
+    val IOS = PathInterpolator(0.32f, 0.72f, 0f, 1f) // sheet curve
+    const val SCREEN = 280L
     const val PRESS = 120L; const val POP = 200L; const val SHAKE = 180L
     const val DIALOG_IN = 200L; const val DIALOG_OUT = 160L; const val SLIDE = 200L
 }
@@ -389,8 +391,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // string: v0.5.4 shipped with appVersion="0.5.3", so the updater thought
     // 0.5.4 was always newer and re-prompted on every open (updater loop).
     val appVersion: String by lazy {
-        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.5.9" }
-        catch (e: Exception) { "0.5.9" } }
+        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.6.0" }
+        catch (e: Exception) { "0.6.0" } }
     var updateCardShowing = false
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
@@ -410,6 +412,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     var cachedScenes: List<JSONObject>? = null; var cachedNumbers: List<JSONObject>? = null
     var cachedVocab: List<JSONObject>? = null
     var vocabLimit = 30; var talkScrollBottom = false
+    var sheetOverlay: FrameLayout? = null; var sheetPanel: LinearLayout? = null
+    var sheetScrim: View? = null; var sheetDismissing = false
+    var largeTitleTv: TextView? = null; var largeSubTv: TextView? = null; var largeHairline: View? = null
     val wbCoinAwarded = mutableSetOf<String>()
     fun fmt(n: Int): String = java.text.NumberFormat.getIntegerInstance(Locale.US).format(n)
     fun plural(n: Int, one: String, many: String) = "$n " + if (n == 1) one else many
@@ -547,13 +552,17 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         progressBackgroundTintList = android.content.res.ColorStateList.valueOf(track)
         layoutParams = LinearLayout.LayoutParams(-1, dp(8)) }
     fun screenHeader(title: String, sub: String, icon: String? = null, back: Boolean = false,
-                     iconClick: (() -> Unit)? = null) {
+                     iconClick: (() -> Unit)? = null, large: Boolean = false) {
         val r = row()
         if (back) r.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
             contentDescription = "Back"; setOnClickListener { goBack() } },
             LinearLayout.LayoutParams(dp(48), dp(48)))
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        col.addView(tv(title, 24f, true)); col.addView(tv(sub, 13f, false, MUTED), lp(2))
+        val titleTv = tv(title, if (large) 34f else 24f, true)
+        val subTv = tv(sub, 13f, false, MUTED)
+        if (large) { largeTitleTv = titleTv; largeSubTv = subTv
+            titleTv.pivotX = 0f; titleTv.pivotY = 0f }
+        col.addView(titleTv); col.addView(subTv, lp(2))
         r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
         if (icon != null) {
             val wrap = FrameLayout(this).apply { background = bg(GREENSOFT, 999)
@@ -563,6 +572,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             r.addView(wrap, LinearLayout.LayoutParams(dp(52), dp(52)))
         }
         add(content, r)
+        if (large) { val hair = View(this).apply { setBackgroundColor(BORDER); alpha = 0f }
+            largeHairline = hair
+            content.addView(hair, LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(8) }) }
     }
     fun todayKey(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
     fun epochDay(): Long = System.currentTimeMillis() / 86400000L
@@ -1015,6 +1027,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (s != prev && audioPlaying) stopAudio()
         if (s != prev) { try { recPlayer?.release() } catch (e: Exception) {}; recPlayer = null; recPlaying = false; recPaused = false }
         rowPlayBtns.clear(); playIconViews.clear(); playTextBtns.clear(); headerIconWrap = null
+        largeTitleTv = null; largeSubTv = null; largeHairline = null
+        sheetOverlay = null; sheetPanel = null; sheetScrim = null; sheetDismissing = false
         audioRowViews.clear(); waveView = null; upNextHolder = null; gameGen++
         statusTv = null; arTv = null; subTv = null; countTv = null; progBar = null; mainPlayBtn = null
         scrollView?.let { scrollPos[screen] = it.scrollY }
@@ -1039,25 +1053,68 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 else -> learnScreen()
             }
         } finally { buildingScreen = false }
+        // Spatial direction (Phase 4A): drill-in slides from the right with
+        // the old screen parallaxing left; Back reverses it. Tab-to-tab and
+        // same-screen rebuilds stay instant (frequency gate). The new screen
+        // is still built detached and swapped in one step — the old layer is
+        // only kept underneath for the slide, then removed (no ghosting).
+        val tabs = setOf("learn", "basics", "vocab", "audio", "games", "ai")
+        val spatial = s != prev && !(s in tabs && prev in tabs)
+        val oldScroll = scrollView
         cancelAnims(root)
         root.removeAllViews()
-        scrollView = scroll; root.addView(scroll)
+        scrollView = scroll
+        if (spatial && oldScroll != null && oldScroll !== scroll) {
+            oldScroll.tag = "oldLayer"; root.addView(oldScroll)
+        }
+        root.addView(scroll)
         scroll.post {
             if (s == "ai" && talkScrollBottom) { talkScrollBottom = false
                 scroll.fullScroll(View.FOCUS_DOWN) }
             else scroll.scrollTo(0, if (wasBack || s == prev) scrollPos[s] ?: 0 else 0) }
+        // Large-title collapse (Phase 4D): scroll-linked shrink + hairline.
+        if (largeTitleTv != null) {
+            val title = largeTitleTv!!; val sub = largeSubTv; val hair = largeHairline
+            scroll.viewTreeObserver.addOnScrollChangedListener {
+                val f = (scroll.scrollY.toFloat() / dp(80)).coerceIn(0f, 1f)
+                val scale = 1f - 0.32f * f
+                title.scaleX = scale; title.scaleY = scale
+                sub?.alpha = 1f - f; hair?.alpha = f
+            }
+        }
         val nav = bottomNav(); bottomNavView = nav
         nav.visibility = if (imeBottom > dp(80)) View.GONE else View.VISIBLE
         root.addView(nav, FrameLayout.LayoutParams(-1, -2).apply { gravity = Gravity.BOTTOM })
+        if (spatial && oldScroll != null && oldScroll !== scroll) {
+            val w = resources.displayMetrics.widthPixels.toFloat()
+            if (reducedMotion()) {
+                scroll.alpha = 0f
+                scroll.animate().alpha(1f).setDuration(150).setInterpolator(Motion.EASE_OUT)
+                    .withEndAction { root.removeView(oldScroll) }.start()
+            } else {
+                val dir = if (wasBack) -1f else 1f
+                scroll.translationX = w * dir
+                scroll.animate().translationX(0f).setDuration(Motion.SCREEN)
+                    .setInterpolator(Motion.EASE_OUT)
+                    .withEndAction { root.removeView(oldScroll); oldScroll.translationX = 0f }.start()
+                oldScroll.animate().translationX(-w * 0.18f * dir).setDuration(Motion.SCREEN)
+                    .setInterpolator(Motion.EASE_OUT).start()
+            }
+        }
         pendingShow?.let { p -> pendingShow = null; if (p != s) handler.post { show(p) } }
     }
     fun goBack() {
+        if (sheetOverlay != null) { dismissSheet(); return } // Back closes sheet = one step
         if (history.isEmpty()) { if (screen != "learn") { navigatingBack = true; show("learn") } else finish(); return }
         navigatingBack = true; show(history.removeAt(history.size - 1))
     }
     override fun onBackPressed() { goBack() }
     fun bottomNav(): LinearLayout {
-        val nav = row().apply { background = bg(SURFACE, 0); setPadding(dp(8), dp(6), dp(8), dp(6))
+        val nav = row().apply {
+            background = GradientDrawable().apply { shape = GradientDrawable.RECTANGLE
+                setColor(if (reducedMotion()) SURFACE else Color.argb(216, 255, 253, 248))
+                setStroke(dp(1), Color.argb(160, 255, 255, 255)) }
+            setPadding(dp(8), dp(6), dp(8), dp(6))
             minimumHeight = dp(68); elevation = dp(6).toFloat() }
         val items = listOf(Triple("learn", "Today", "calendar"), Triple("basics", "Basics", "book"),
             Triple("vocab", "Words", "chat"), Triple("audio", "Audio", "headphones"),
@@ -1108,14 +1165,19 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val dayName = SimpleDateFormat("EEEE d MMM", Locale.US).format(Date())
         val head = row()
         val hcol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        hcol.addView(tv("Namaste, Bishal", 24f, true))
-        hcol.addView(tv("$dayName · Dubai", 13f, false, MUTED), lp(2))
+        val titleTv = tv("Namaste, Bishal", 32f, true).apply { pivotX = 0f; pivotY = 0f }
+        val subTv = tv("$dayName · Dubai", 13f, false, MUTED)
+        largeTitleTv = titleTv; largeSubTv = subTv
+        hcol.addView(titleTv); hcol.addView(subTv, lp(2))
         head.addView(hcol, LinearLayout.LayoutParams(0, -2, 1f))
         val gearWrap = FrameLayout(this).apply { background = bg(GREENSOFT, 999)
             pressable(this); setOnClickListener { show("more") } }
         gearWrap.addView(icon3("gear", 36, "Settings"), FrameLayout.LayoutParams(dp(36), dp(36), Gravity.CENTER))
         head.addView(gearWrap, LinearLayout.LayoutParams(dp(48), dp(48)))
         add(content, head)
+        val hair = View(this).apply { setBackgroundColor(BORDER); alpha = 0f }
+        largeHairline = hair
+        content.addView(hair, LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(8) })
         // Today's word hero
         val hero = card(GREEN, 24, 18)
         val hr = row()
@@ -1442,24 +1504,103 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun readingScreen() {
         screenHeader("Reading practice · पढाइ", "Tiles जोड, word बनाऊ, ठूलो स्वरमा पढ", "book", back = true)
         val word = JOIN_WORDS[joinWordIdx % JOIN_WORDS.size]
-        add(content, tv("Tap the tiles in reading order (right to left first).", 13f, false, MUTED), 12)
+        add(content, tv("Drag each tile to its slot, or tap in reading order (right to left first).", 13f, false, MUTED), 12)
+        // Slots in reading order, right-to-left (Phase 4C drag-to-slot).
+        val slotRow = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }
+        val slotViews = mutableListOf<LinearLayout>()
+        for (i in word.tiles.indices) {
+            val filled = i < joinPicked.size
+            val slot = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER; minimumHeight = dp(76)
+                background = bg(if (filled) GREENSOFT else SANDSOFT, 16,
+                    if (filled) GREEN else SAND)
+                setPadding(dp(8), dp(10), dp(8), dp(10)) }
+            slot.addView(tv(if (filled) word.tiles[i].first else "·", 32f, true,
+                if (filled) GREEN else SANDINK).apply { gravity = Gravity.CENTER })
+            slot.addView(tv(if (filled) word.tiles[i].second else "slot ${i + 1}", 11f, false, MUTED)
+                .apply { gravity = Gravity.CENTER })
+            slotViews.add(slot)
+            slotRow.addView(slot, LinearLayout.LayoutParams(0, -2, 1f)
+                .apply { leftMargin = dp(4); rightMargin = dp(4) })
+        }
+        add(content, slotRow, 14)
+        fun commitTile(ti: Int, from: View) {
+            if (gameBusy || joinPicked.contains(ti)) return
+            if (ti == joinPicked.size) { joinPicked.add(ti); pop(from); haptic(from, "tick")
+                speakArabic(word.tiles[ti].first)
+                if (joinPicked.size == word.tiles.size) { joinDone = true; addGoal(1) }
+                gameBusy = true
+                handler.postDelayed({ gameBusy = false
+                    if (screen == "reading") show("reading") }, Motion.POP) }
+            else { shake(from)
+                toast("That tile comes later. Start from the right, first sound: ${word.tiles[joinPicked.size].second}") }
+        }
         val shuffled = word.tiles.indices.shuffled(Random((joinWordIdx * 31 + 7).toLong()))
         val trow = row()
         for (ti in shuffled) {
             val picked = joinPicked.contains(ti)
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
                 background = bg(if (picked) GREENSOFT else SURFACE, 16, if (picked) GREEN else SAND)
-                setPadding(dp(8), dp(10), dp(8), dp(10)); pressable(this)
-                setOnClickListener {
-                    if (gameBusy) return@setOnClickListener
-                    if (ti == joinPicked.size) { joinPicked.add(ti); pop(this); haptic(this, "tick"); speakArabic(word.tiles[ti].first)
-                        if (joinPicked.size == word.tiles.size) { joinDone = true; addGoal(1) }
-                        gameBusy = true
-                        handler.postDelayed({ gameBusy = false; if (screen == "reading") show("reading") }, Motion.POP) }
-                    else { shake(this)
-                        toast("That tile comes later. Start from the right, first sound: ${word.tiles[joinPicked.size].second}") } } }
+                setPadding(dp(8), dp(10), dp(8), dp(10)); alpha = if (picked) 0.45f else 1f }
             col.addView(tv(word.tiles[ti].first, 32f, true, GREEN).apply { gravity = Gravity.CENTER })
             col.addView(tv(word.tiles[ti].second, 11f, false, MUTED).apply { gravity = Gravity.CENTER })
+            if (!picked) {
+                // 1:1 drag with scroll disambiguation; a small movement is a
+                // tap (fallback), a real drag must land near the next slot.
+                var downX = 0f; var downY = 0f; var dragging = false
+                col.setOnTouchListener { v, e ->
+                    when (e.actionMasked) {
+                        MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY
+                            dragging = false; v.elevation = dp(8).toFloat(); true }
+                        MotionEvent.ACTION_MOVE -> {
+                            val dx = e.rawX - downX; val dy = e.rawY - downY
+                            if (!dragging && kotlin.math.hypot(dx, dy) > dp(10)) {
+                                dragging = true
+                                v.parent?.requestDisallowInterceptTouchEvent(true) }
+                            if (dragging) { v.translationX = dx; v.translationY = dy
+                                val next = slotViews.getOrNull(joinPicked.size)
+                                if (next != null) {
+                                    val loc = IntArray(2); v.getLocationOnScreen(loc)
+                                    val sloc = IntArray(2); next.getLocationOnScreen(sloc)
+                                    val near = kotlin.math.hypot(
+                                        (loc[0] + v.width / 2 - sloc[0] - next.width / 2).toFloat(),
+                                        (loc[1] + v.height / 2 - sloc[1] - next.height / 2).toFloat()) < dp(80)
+                                    next.background = bg(if (near) GREENSOFT else SANDSOFT, 16,
+                                        if (near) GREEN else SAND) } }
+                            true }
+                        MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                            v.parent?.requestDisallowInterceptTouchEvent(false)
+                            v.elevation = 0f
+                            if (!dragging) { commitTile(ti, v) } // tap fallback
+                            else {
+                                val next = slotViews.getOrNull(joinPicked.size)
+                                val loc = IntArray(2); v.getLocationOnScreen(loc)
+                                val sloc = IntArray(2); next?.getLocationOnScreen(sloc)
+                                val near = next != null && ti == joinPicked.size &&
+                                    kotlin.math.hypot(
+                                        (loc[0] + v.width / 2 - sloc[0] - next.width / 2).toFloat(),
+                                        (loc[1] + v.height / 2 - sloc[1] - next.height / 2).toFloat()) < dp(80)
+                                if (near && next != null) {
+                                    // Snap onto the slot, then commit (rebuild
+                                    // shows it filled). Haptic tick in commit.
+                                    val dx = (sloc[0] + next.width / 2 - loc[0] - v.width / 2).toFloat()
+                                    val dy = (sloc[1] + next.height / 2 - loc[1] - v.height / 2).toFloat()
+                                    v.animate().translationX(v.translationX + dx)
+                                        .translationY(v.translationY + dy)
+                                        .setDuration(160).setInterpolator(Motion.EASE_OUT)
+                                        .withEndAction { commitTile(ti, v) }.start()
+                                } else {
+                                    if (ti != joinPicked.size && next != null &&
+                                        kotlin.math.hypot(
+                                            (loc[0] + v.width / 2 - sloc[0] - next.width / 2).toFloat(),
+                                            (loc[1] + v.height / 2 - sloc[1] - next.height / 2).toFloat()) < dp(80))
+                                        commitTile(ti, v) // wrong tile on slot: shake + hint
+                                    v.animate().translationX(0f).translationY(0f)
+                                        .setDuration(200).setInterpolator(Motion.EASE_OUT).start()
+                                } }
+                            true }
+                        else -> false } }
+            }
             trow.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) })
         }
         add(content, trow, 14)
@@ -2488,7 +2629,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             add(content, tv("Conversation Audio mode", 14f, true), 16)
             val modes = listOf("bilingual" to "Arabic → Nepali (line by line)",
                 "arabic" to "Arabic only (test yourself)", "whole" to "Whole dialogue, then Nepali")
-            add(content, spinner(modes.map { it.second }, modes.indexOfFirst { it.first == convMode }.coerceAtLeast(0)) { pos ->
+            add(content, spinner(modes.map { it.second }, modes.indexOfFirst { it.first == convMode }.coerceAtLeast(0), "Conversation Audio mode") { pos ->
                 convMode = modes[pos].first; store.put("convMode", convMode); save() }, 8)
             val sh = row()
             val shCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -2524,14 +2665,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         catScroll.addView(catRow); add(content, catScroll, 8)
         val catScenes = scenes.withIndex().filter { it.value.optString("category") == convCat }
         add(content, spinner(catScenes.map { it.value.optString("title") },
-            catScenes.indexOfFirst { it.index == -audioLesson - 2 }.coerceAtLeast(0)) { pos ->
+            catScenes.indexOfFirst { it.index == -audioLesson - 2 }.coerceAtLeast(0), "Choose conversation") { pos ->
             val sceneIdx = catScenes.getOrNull(pos)?.index ?: 0
             if (audioLesson != -sceneIdx - 2) { stopAudio(); audioLesson = -sceneIdx - 2; audioItem = 0; chunkIdx = 0; show("audio") } }, 8)
         add(content, btn("Play Conversation Audio", GREEN, WHITE, 50) {
             if (audioLesson > -2) { val first = roleplayScenes().indexOfFirst { it.optString("category") == convCat }; audioLesson = -(if (first >= 0) first else 0) - 2; audioItem = 0; chunkIdx = 0 }
             toggleSteps({ fullSteps(0) }, selectionKey()); show("audio") }, 8)
         add(content, tv("Numbers", 12f, true, GREEN), 14)
-        add(content, spinner(NUMBER_CATS.map { "Numbers ${it.first}" }, numberCat) { pos ->
+        add(content, spinner(NUMBER_CATS.map { "Numbers ${it.first}" }, numberCat, "Numbers class") { pos ->
             if (!(audioLesson == -1 && numberCat == pos)) { stopAudio(); audioLesson = -1; numberCat = pos
                 audioItem = 0; chunkIdx = 0; show("audio") } }, 6)
         add(content, btn("Play numbers class", SURFACE, GREEN, 48) {
@@ -2539,7 +2680,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             toggleSteps({ fullSteps(0) }, selectionKey()); show("audio") }, 8)
         add(content, tv("Lessons", 12f, true, GREEN), 14)
         add(content, spinner(LESSONS.mapIndexed { i, l -> "Lesson ${i + 1} · ${l.title}" },
-            if (audioLesson >= 0) audioLesson else 0) { pos ->
+            if (audioLesson >= 0) audioLesson else 0, "Lesson class") { pos ->
             if (audioLesson != pos) { stopAudio(); audioLesson = pos; audioItem = 0; chunkIdx = 0; show("audio") } }, 6)
         add(content, btn("Play lesson class", SURFACE, GREEN, 48) {
             if (audioLesson < 0) { audioLesson = 0; audioItem = 0; chunkIdx = 0 }
@@ -2578,7 +2719,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
     fun vocabScreen() {
         val words = loadVocab()
-        screenHeader("Words", "${fmt(words.size)} words · Arabic + Roman + Nepali + English", "book")
+        screenHeader("Words", "${fmt(words.size)} words · Arabic + Roman + Nepali + English", "book", large = true)
         val search = EditText(this).apply {
             hint = "Type to search English, Nepali, Arabic or Roman…"; setText(vocabQuery)
             textSize = 14f; background = bg(SURFACE, 999, BORDER); setPadding(dp(18), dp(12), dp(18), dp(12))
@@ -2595,7 +2736,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, savedRow, 10)
         val cats = listOf("All") + words.map { it.optString("category") }.distinct()
         add(content, tv("Category", 12f, true, MUTED), 14)
-        add(content, spinner(cats, cats.indexOf(vocabCat).coerceAtLeast(0)) { pos ->
+        add(content, spinner(cats, cats.indexOf(vocabCat).coerceAtLeast(0), "Category") { pos ->
             if (cats[pos] != vocabCat) { vocabCat = cats[pos]; vocabLimit = 30; show("vocab") } }, 6)
         val holder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         add(content, holder)
@@ -2811,26 +2952,110 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 else "Could not reach the AI company. Try again in a moment.") } }
         }.start()
     }
-    fun spinner(items: List<String>, selected: Int, onPick: (Int) -> Unit): Spinner {
-        val sp = Spinner(this)
-        sp.background = bg(SURFACE, 16, BORDER); sp.minimumHeight = dp(54)
-        sp.setPadding(dp(16), dp(6), dp(16), dp(6))
-        sp.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, items)
-        val initial = selected.coerceIn(0, maxOf(0, items.size - 1))
-        sp.setSelection(initial)
-        // Android fires onItemSelected once for the initial selection when the
-        // spinner attaches. Acting on it rebuilt the Audio screen forever
-        // (each picker flipped the selection and called show("audio") again),
-        // which hung the app with overlapping screens. Only real changes count.
-        var lastPos = initial
-        sp.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) {
-                if (pos == lastPos) return
-                lastPos = pos; onPick(pos)
-            }
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
+    // Bottom-sheet picker (Phase 4B) replacing every system Spinner.
+    // Callback guard: onPick fires only for a real change, after the sheet
+    // is dismissed — the old spinner initial-callback rebuild loop (v0.5.1
+    // hang) cannot recur because opening/selecting never rebuilds by itself.
+    fun spinner(items: List<String>, selected: Int, title: String = "Choose",
+                onPick: (Int) -> Unit): View {
+        val sel = selected.coerceIn(0, maxOf(0, items.size - 1))
+        val field = row().apply { background = bg(SURFACE, 16, BORDER)
+            setPadding(dp(16), dp(6), dp(16), dp(6)); minimumHeight = dp(54)
+            contentDescription = "$title: ${items.getOrNull(sel) ?: ""}"
+            pressable(this); setOnClickListener { openSheet(title, items, sel, onPick) } }
+        field.addView(tv(items.getOrNull(sel) ?: "", 15f, true),
+            LinearLayout.LayoutParams(0, -2, 1f))
+        field.addView(tv("⌄", 20f, true, GREEN))
+        return field
+    }
+    fun openSheet(title: String, items: List<String>, selected: Int, onPick: (Int) -> Unit) {
+        if (sheetOverlay != null || items.isEmpty()) return
+        val overlay = FrameLayout(this)
+        val scrim = View(this).apply { setBackgroundColor(Color.argb(115, 20, 30, 26)); alpha = 0f
+            setOnClickListener { dismissSheet() } }
+        overlay.addView(scrim, FrameLayout.LayoutParams(-1, -1))
+        val panel = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply { shape = GradientDrawable.RECTANGLE
+                setColor(SURFACE); cornerRadii = floatArrayOf(dp(24).toFloat(), dp(24).toFloat(),
+                    dp(24).toFloat(), dp(24).toFloat(), 0f, 0f, 0f, 0f) }
+            setPadding(dp(20), dp(10), dp(20), dp(24)); elevation = dp(12).toFloat() }
+        val handle = View(this).apply { background = bg(BORDER, 999) }
+        panel.addView(handle, LinearLayout.LayoutParams(dp(44), dp(5)).apply {
+            gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(12) })
+        panel.addView(tv(title, 17f, true))
+        val opts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        for ((i, item) in items.withIndex()) {
+            val r = row().apply { setPadding(dp(14), dp(12), dp(14), dp(12))
+                minimumHeight = dp(52)
+                if (i == selected) background = bg(GREENSOFT, 14)
+                pressable(this)
+                setOnClickListener {
+                    val changed = i != selected
+                    dismissSheet { if (changed) handler.post { onPick(i) } } } }
+            r.addView(tv(item, 15f, i == selected, if (i == selected) GREEN else INK),
+                LinearLayout.LayoutParams(0, -2, 1f))
+            if (i == selected) r.addView(tv("✓", 16f, true, GREEN))
+            opts.addView(r, lp(4))
         }
-        return sp
+        val optScroll = ScrollView(this).apply { addView(opts)
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) } }
+        panel.addView(optScroll)
+        overlay.addView(panel, FrameLayout.LayoutParams(-1, -2).apply {
+            gravity = Gravity.BOTTOM; topMargin = dp(120) })
+        sheetOverlay = overlay; sheetPanel = panel; sheetScrim = scrim; sheetDismissing = false
+        root.addView(overlay, FrameLayout.LayoutParams(-1, -1))
+        panel.post {
+            val h = panel.height.toFloat()
+            if (reducedMotion()) { scrim.alpha = 1f }
+            else { panel.translationY = h
+                panel.animate().translationY(0f).setDuration(420).setInterpolator(Motion.IOS).start()
+                scrim.animate().alpha(1f).setDuration(300).setInterpolator(Motion.EASE_OUT).start() }
+            // Cap options height so long lists scroll inside the sheet.
+            val maxH = (resources.displayMetrics.heightPixels * 0.55f).toInt()
+            if (optScroll.height > maxH) optScroll.layoutParams =
+                LinearLayout.LayoutParams(-1, maxH).apply { topMargin = dp(10) }
+        }
+        // Drag-to-dismiss on handle/title zone: 1:1 tracking down,
+        // rubber-band up, velocity-or-distance release decision.
+        var downY = 0f; var tracker: VelocityTracker? = null; var dragging = false
+        panel.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    if (e.y > dp(72)) return@setOnTouchListener false
+                    downY = e.rawY; dragging = true
+                    tracker = VelocityTracker.obtain().also { it.addMovement(e) }; true }
+                MotionEvent.ACTION_MOVE -> {
+                    if (!dragging) return@setOnTouchListener false
+                    tracker?.addMovement(e)
+                    val dy = e.rawY - downY
+                    v.translationY = if (dy >= 0) dy else dy * 0.25f // rubber-band top
+                    val prog = (v.translationY / maxOf(1f, v.height.toFloat())).coerceIn(0f, 1f)
+                    scrim.alpha = 1f - prog; true }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (!dragging) return@setOnTouchListener false
+                    dragging = false
+                    tracker?.computeCurrentVelocity(1000)
+                    val vy = tracker?.yVelocity ?: 0f; tracker?.recycle(); tracker = null
+                    if (v.translationY > dp(90) || vy > dp(800)) dismissSheet()
+                    else { v.animate().translationY(0f).setDuration(320)
+                            .setInterpolator(Motion.IOS).start()
+                        scrim.animate().alpha(1f).setDuration(200)
+                            .setInterpolator(Motion.EASE_OUT).start() }
+                    true }
+                else -> false } }
+    }
+    fun dismissSheet(after: () -> Unit = {}) {
+        val overlay = sheetOverlay ?: run { after(); return }
+        if (sheetDismissing) return; sheetDismissing = true
+        val panel = sheetPanel; val scrim = sheetScrim
+        fun finish() { root.removeView(overlay)
+            if (sheetOverlay === overlay) { sheetOverlay = null; sheetPanel = null; sheetScrim = null }
+            sheetDismissing = false; after() }
+        if (reducedMotion() || panel == null) finish()
+        else { panel.animate().translationY(panel.height.toFloat()).setDuration(300)
+                .setInterpolator(Motion.IOS).withEndAction { finish() }.start()
+            scrim?.animate()?.alpha(0f)?.setDuration(220)
+                ?.setInterpolator(Motion.EASE_OUT)?.start() }
     }
     fun aiSettingsScreen() {
         aiLoadSaved()
@@ -2838,7 +3063,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, tv("Your API key is stored encrypted on this phone only. It is never sent to us or GitHub, only to the company you choose.", 12f, false, MUTED), 6)
         val card = card(WHITE, 20, 16)
         card.addView(tv("AI company", 13f, true))
-        card.addView(spinner(PROVIDERS.map { it.name }, aiProviderIdx) { pos ->
+        card.addView(spinner(PROVIDERS.map { it.name }, aiProviderIdx, "AI company") { pos ->
             if (pos != aiProviderIdx) { aiProviderIdx = pos; aiModels = PROVIDERS[pos].curated
                 aiModel = aiModels.firstOrNull() ?: ""
                 aiPrefs().edit().putInt("provider", pos).putString("model", aiModel).apply() } }, lp(8))
@@ -2856,7 +3081,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             aiStatus = "Key saved encrypted. Now load models."; show("aisettings") }, lp(10))
         card.addView(btn("Load top 10 models", TEAL, WHITE, 46) { loadModels() }, lp(8))
         card.addView(tv("Model", 13f, true), lp(14))
-        card.addView(spinner(aiModels, aiModels.indexOf(aiModel).coerceAtLeast(0)) { pos ->
+        card.addView(spinner(aiModels, aiModels.indexOf(aiModel).coerceAtLeast(0), "Model") { pos ->
             aiModel = aiModels.getOrNull(pos) ?: ""; aiPrefs().edit().putString("model", aiModel).apply() }, lp(8))
         card.addView(btn("Test model", INK, WHITE, 46) {
             aiStatus = "Testing $aiModel…"; show("aisettings")
