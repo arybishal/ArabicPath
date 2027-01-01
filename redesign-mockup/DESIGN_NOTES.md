@@ -248,3 +248,15 @@ respect system reduced-motion / animator duration scale = 0.
   race-guarded, Paint reused. Stroke tracking unchanged (1:1, smoothing).
 - NOT changed: screen-transition direction and game-over stagger (mockup-first),
   identity, cards, features.
+
+## Taste profile — Bishal's rules 1-10 (learn-taste, 1 Jan 2027)
+1. Prototype v2 identity is law: warm paper #FAF6EF, deep teal #0E5F56, sand accent, flat solid, no gradients/blue/crimson/pink/yellowish.
+2. Generated 3D clay icons for identity; never emoji, never primitive shape-drawn art; Material glyphs only for tiny state marks.
+3. Mockup/prototype first for any visible change; approval, then build exactly that. Safe invisible fixes may go direct.
+4. Reading is core, equal to listening/speaking: nursery-style letters, four forms, joining, whiteboard writing with honest score.
+5. Nepali-first explanations, big Arabic letterforms, Roman + Nepali meaning always reachable; Arabic explicitly RTL, never letter-spaced.
+6. One Back = one step, never exit from a sub-screen; crowded options in dropdown/sheet; Settings minimalist.
+7. Honest states only: no fake replies/scores/metrics, disabled means disabled, empty states say what to do next.
+8. Motion purposeful and fast: press feedback on touch-down, strong ease-out, under 300ms, delight only at rare moments (game-over).
+9. Every release: GitHub push + Release with APK named AppName-vX.Y.Z.apk, in-app updater card, same signer, progress kept on install-over.
+10. Never invent a feature and call it his order; when corrected, own it, drop it, and visibly do the thing he actually ordered.

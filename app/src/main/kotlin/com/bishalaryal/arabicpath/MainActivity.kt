@@ -391,12 +391,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // string: v0.5.4 shipped with appVersion="0.5.3", so the updater thought
     // 0.5.4 was always newer and re-prompted on every open (updater loop).
     val appVersion: String by lazy {
-        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.6.0" }
-        catch (e: Exception) { "0.6.0" } }
+        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.6.1" }
+        catch (e: Exception) { "0.6.1" } }
     var updateCardShowing = false
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
     var quizType = "listening"; var quizIdx = 0; var quizAnswered = false; var quizSelected = -1
+    var reviewSpeakKey = ""; var reviewSpeakScore = -1
     var matchLeft = -1; var matchDone = mutableSetOf<Int>(); var buildPicked = mutableListOf<Int>()
     var chunkIdx = 0; var audioSpeed = 1.0f; var convMode = "bilingual"; var shadowGap = false; var convCat = "Office (Boss / Supervisor)"
     var meaningVoiceNote = ""; val audioRowViews = mutableMapOf<Int, LinearLayout>()
@@ -585,16 +586,51 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         store.put("letters", JSONArray(st.toList())); addGoal(1); save() } }
     fun goalMap(): JSONObject = store.optJSONObject("goalDays") ?: JSONObject().also { store.put("goalDays", it) }
     fun goalToday(): Int = goalMap().optInt(todayKey(), 0)
-    fun addGoal(min: Int) { val g = goalMap(); g.put(todayKey(), minOf(30, g.optInt(todayKey(), 0) + min)); save() }
+    fun addGoal(min: Int) { val g = goalMap(); g.put(todayKey(), minOf(30, g.optInt(todayKey(), 0) + min)); touchActivity(); save() }
+    fun weekKey(): String { val c = Calendar.getInstance(); c.firstDayOfWeek = Calendar.MONDAY
+        return "${c.get(Calendar.YEAR)}-W${c.get(Calendar.WEEK_OF_YEAR)}" }
+    fun freezeLeft(): Int { if (store.optString("freezeWeek") != weekKey()) {
+            store.put("freezeWeek", weekKey()); store.put("freezeLeft", 2); save() }
+        return store.optInt("freezeLeft", 2) }
+    // Any real activity counts: lesson, review, game, audio (via addGoal /
+    // addCoins / startSteps). Missed days auto-use up to 2 free freezes/week.
+    fun touchActivity() {
+        val today = epochDay(); val last = store.optLong("lastActiveDay", -1L)
+        if (last == today) return
+        if (last < 0L) { store.put("lastActiveDay", today)
+            if (store.optInt("streak") < 1) store.put("streak", 1); return }
+        val gap = today - last
+        if (gap <= 1L) store.put("streak", store.optInt("streak") + 1)
+        else { val missed = (gap - 1).toInt(); val use = minOf(missed, freezeLeft())
+            if (use > 0) { store.put("freezeLeft", freezeLeft() - use)
+                toast("Streak freeze used ($use) — streak safe. ${freezeLeft()} left this week.") }
+            store.put("streak", if (use >= missed) store.optInt("streak") + 1 else 1) }
+        store.put("lastActiveDay", today); store.put("lastDay", todayKey()); save() }
     fun reviewObj(): JSONObject = store.optJSONObject("review") ?: JSONObject().also { store.put("review", it) }
+    // Ladder 1/3/7/14/30/60 days. Existing entries keep their due date and
+    // stage (0-2 from the old ladder map onto the same first intervals);
+    // correct answers now keep climbing instead of graduating at 7 days.
+    val reviewLadder = listOf(1L, 3L, 7L, 14L, 30L, 60L)
     fun scheduleReview(key: String, correct: Boolean) {
         val r = reviewObj(); val cur = r.optJSONObject(key)
         if (!correct) { r.put(key, JSONObject().put("due", epochDay() + 1).put("stage", 0).put("wrong", (cur?.optInt("wrong") ?: 0) + 1)) }
         else if (cur != null) { val stage = cur.optInt("stage") + 1
-            if (stage >= 3) r.remove(key)
-            else r.put(key, JSONObject().put("due", epochDay() + listOf(1L, 3L, 7L)[stage]).put("stage", stage).put("wrong", cur.optInt("wrong"))) }
+            if (stage >= reviewLadder.size) r.remove(key)
+            else r.put(key, JSONObject().put("due", epochDay() + reviewLadder[stage]).put("stage", stage).put("wrong", cur.optInt("wrong"))) }
         save()
     }
+    fun reviewStage(key: String): Int = reviewObj().optJSONObject(key)?.optInt("stage") ?: 0
+    fun nextReviewLabel(key: String): String? {
+        val o = reviewObj().optJSONObject(key) ?: return null
+        val d = o.optLong("due") - epochDay()
+        return when { d <= 0L -> "Review due today"; d == 1L -> "Next review tomorrow"
+            else -> "Next review in $d days" } }
+    fun reviewDueByArabic(): Map<String, String> { val out = mutableMapOf<String, String>()
+        val r = reviewObj(); val it = r.keys()
+        while (it.hasNext()) { val k = it.next(); val ph = phraseForKey(k)
+            val label = nextReviewLabel(k)
+            if (ph != null && label != null) out[ph.ar] = label }
+        return out }
     fun dueReviewKeys(): List<String> { val r = reviewObj(); val out = mutableListOf<String>()
         val it = r.keys(); while (it.hasNext()) { val k = it.next()
             if ((r.optJSONObject(k)?.optLong("due") ?: Long.MAX_VALUE) <= epochDay()) out.add(k) }
@@ -715,13 +751,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         store = if (f.exists()) try { JSONObject(f.readText()) } catch (e: Exception) { JSONObject() } else JSONObject()
         if (!store.has("xp")) { store.put("xp", 0); store.put("hearts", 5); store.put("done", JSONArray())
             store.put("favs", JSONArray()); store.put("streak", 0); store.put("lastDay", "") }
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-        if (store.optString("lastDay") != today) {
-            val cal = Calendar.getInstance(); cal.add(Calendar.DAY_OF_YEAR, -1)
-            val yesterday = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(cal.time)
-            store.put("streak", if (store.optString("lastDay") == yesterday) store.optInt("streak") + 1 else 1)
-            store.put("lastDay", today); save()
-        }
+        // Streak now counts real activity, not app opens. Migration: old
+        // lastDay counted as active, so existing streaks carry over intact.
+        if (!store.has("lastActiveDay")) {
+            store.put("lastActiveDay", if (store.optInt("streak") > 0) epochDay() else -1L); save() }
+        freezeLeft() // refill 2 free freezes when a new week starts
     }
     fun save() { File(filesDir, "store.json").writeText(store.toString()) }
     fun doneSet(): MutableSet<Int> { val s = mutableSetOf<Int>(); val a = store.optJSONArray("done") ?: JSONArray()
@@ -834,6 +868,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         return (from until minOf(items.size, base + chunkSize())).flatMap { itemSteps(items[it], it) }
     }
     fun startSteps(steps: List<AudioStep>, key: String) {
+        touchActivity()
         if (steps.isEmpty()) return
         audioGen++; try { bundledPlayer?.release() } catch (e: Exception) {}; bundledPlayer = null
         try { tts?.stop() } catch (e: Exception) {}
@@ -1198,7 +1233,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         goal.addView(gr); goal.addView(thinProgress(goalToday(), 5), lp(10))
         val sr = row()
         sr.addView(icon3("flame", 22, ""))
-        sr.addView(tv("${store.optInt("streak")}-day streak · keep it gentle", 12f, false, MUTED)
+        sr.addView(tv("${store.optInt("streak")}-day streak · ${freezeLeft()} freeze left this week", 12f, false, MUTED)
             .apply { setPadding(dp(6), 0, 0, 0) })
         goal.addView(sr, lp(8))
         val bars = row().apply { gravity = Gravity.BOTTOM }
@@ -1255,8 +1290,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         rr.addView(tv("Smart review due", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
         rr.addView(tv("${due.size} words", 13f, true, SANDINK))
         rev.addView(rr)
-        rev.addView(tv(if (due.isEmpty()) "No words due today. Wrong quiz answers return after 1, 3, then 7 days."
-            else "1 / 3 / 7-day repeat · weak sounds: ${weakLetterGlyphs()}", 12.5f, false, MUTED), lp(6))
+        rev.addView(tv(if (due.isEmpty()) "No words due today. Wrong answers return tomorrow, then 3, 7, 14, 30, 60 days."
+            else "1/3/7/14/30/60-day repeat · weak sounds: ${weakLetterGlyphs()}", 12.5f, false, MUTED), lp(6))
         val weakRow = row()
         for (g in if (weakWrongCount() > 0) listOf("ع", "خ", "غ") else emptyList()) {
             val t = tv(g, 22f, true, CLAY).apply { gravity = Gravity.CENTER; background = bg(SURFACE, 14)
@@ -1896,21 +1931,52 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
     fun reviewScreen() {
-        screenHeader("Smart review", "Wrong words return after 1, 3, then 7 days", "flame", back = true)
+        screenHeader("Smart review", "1 · 3 · 7 · 14 · 30 · 60-day ladder", "flame", back = true)
         val due = dueReviewKeys().mapNotNull { k -> phraseForKey(k)?.let { k to it } }
         if (due.isEmpty()) {
             add(content, emptyState("flame", "No words due today",
-                "When a quiz answer is wrong, that word comes back tomorrow, then after 3 days, then 7 days. Practice weak sounds غ خ ع in Basics meanwhile."), 16)
+                "Wrong answers return tomorrow, then after 3, 7, 14, 30 and 60 days. Practice weak sounds غ خ ع in Basics meanwhile."), 16)
             add(content, btn("Letter quiz", GREEN, WHITE, 50) { quizType = "letters"; quizIdx = 0
                 quizAnswered = false; quizSelected = -1; show("quiz") }, 14)
             return
         }
         val (key, p) = due[quizIdx % due.size]
-        add(content, tv("Due today: ${due.size} · card ${(quizIdx % due.size) + 1}", 13f, true, SANDINK), 14)
+        // Mode rotates by ladder stage: listen -> read -> speak -> listen...
+        val mode = listOf("listen", "read", "speak")[reviewStage(key) % 3]
+        add(content, tv("Due today: ${due.size} · card ${(quizIdx % due.size) + 1} · ${mode.replaceFirstChar { it.uppercase() }} mode", 13f, true, SANDINK), 14)
+        nextReviewLabel(key)?.let { add(content, tv(it, 12f, false, MUTED), 4) }
         val player = card(GREEN, 24, 18)
         val pr = row().apply { gravity = Gravity.CENTER }
-        pr.addView(playIcon("single:" + md5Hex(p.ar), 72, "Listen") { toggleSingle(p.ar, "single:" + md5Hex(p.ar)) })
-        player.addView(pr); add(content, player, 12)
+        when (mode) {
+            "listen" -> { pr.addView(playIcon("single:" + md5Hex(p.ar), 72, "Listen") { toggleSingle(p.ar, "single:" + md5Hex(p.ar)) })
+                player.addView(pr)
+                player.addView(tv("Listen. Choose the Nepali meaning.", 12f, true, WHITE)
+                    .apply { gravity = Gravity.CENTER }, lp(8)) }
+            "read" -> { player.addView(tv(p.ar, 44f, true, WHITE).apply { gravity = Gravity.CENTER })
+                player.addView(tv("Read it. Choose the Nepali meaning.", 12f, true, WHITE)
+                    .apply { gravity = Gravity.CENTER }, lp(8)) }
+            else -> { player.addView(tv(p.ne, 22f, true, WHITE).apply { gravity = Gravity.CENTER })
+                player.addView(tv("Say this in Arabic out loud.", 12f, true, WHITE)
+                    .apply { gravity = Gravity.CENTER }, lp(8)) }
+        }
+        add(content, player, 12)
+        if (mode == "speak") {
+            if (!quizAnswered) {
+                add(content, btn("Say it — check my Arabic", GREEN, WHITE, 52) {
+                    reviewSpeakKey = key; reviewSpeakScore = -1; startSpeaking(p) }, 12)
+                add(content, btn("I cannot speak now — show answer", SURFACE, GREEN, 48) {
+                    quizAnswered = true; reviewSpeakScore = 0; scheduleReview(key, false); addGoal(1); show("review") }, 10)
+            } else {
+                val ok = reviewSpeakScore >= 60
+                add(content, tv("${if (ok) "✓" else "✗"} ${p.ar} · ${p.roman} · score $reviewSpeakScore%", 16f, true,
+                    if (ok) GREEN else CLAY), 14)
+                add(content, tv(if (ok) "Next review: ${nextReviewLabel(key) ?: "graduated — word learned"}"
+                    else "This word returns tomorrow.", 13f, false, MUTED), 4)
+                add(content, btn("Next review card", GREEN, WHITE, 50) {
+                    quizIdx++; quizAnswered = false; quizSelected = -1; reviewSpeakScore = -1; show("review") }, 12)
+            }
+            return
+        }
         val all = LESSONS.flatMap { it.items }
         val opts = (listOf(p.ne) + (1..3).map { all[(quizIdx * 9 + it * 13) % all.size].ne }.distinct())
             .shuffled(Random((quizIdx * 29 + 6).toLong()))
@@ -1923,8 +1989,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         if (quizAnswered) {
             val ok = opts.getOrNull(quizSelected) == p.ne
-            add(content, tv(if (ok) "✓ Correct — next review in 3, then 7 days" else "Wrong — this word returns tomorrow",
-                14f, true, if (ok) GREEN else CLAY), 14)
+            add(content, tv(if (ok) "✓ Correct — ${nextReviewLabel(key) ?: "graduated — word learned"}"
+                else "Wrong — this word returns tomorrow", 14f, true, if (ok) GREEN else CLAY), 14)
             add(content, btn("Next review card", GREEN, WHITE, 50) {
                 quizIdx++; quizAnswered = false; quizSelected = -1; show("review") }, 12)
         }
@@ -1988,7 +2054,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val picked = ids[(epochDay() % 6).toInt()]
         return if (gameUnlocked(picked)) picked else "catch" }
     fun coins(): Int = store.optInt("coins", 0)
-    fun addCoins(n: Int) { store.put("coins", coins() + n); save() }
+    fun addCoins(n: Int) { store.put("coins", coins() + n); touchActivity(); save() }
     // Single retargeting animator from the current presentation value:
     // re-tapping mid-shake/pop redirects smoothly instead of jumping,
     // and the last keyframe is exactly rest (translation 0 / scale 1).
@@ -2067,7 +2133,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val goScore = tv("Score ${fmt(gameScore)} · Best ${fmt(gameBest(gameId))} · Coins ${fmt(coins())}${if (bonus > 0) " · Daily challenge +20 coins" else ""}",
             14f, true, GREEN).apply { gravity = Gravity.CENTER }
         c.addView(goScore, lp(6)); staggerIn(goScore, 110)
-        val goMistakes = tv("Mistakes will return in Smart review after 1, 3, then 7 days.", 12f, false, MUTED)
+        val goMistakes = tv("Mistakes return in Smart review: tomorrow, then 3, 7, 14, 30, 60 days.", 12f, false, MUTED)
             .apply { gravity = Gravity.CENTER }
         c.addView(goMistakes, lp(6)); staggerIn(goMistakes, 150)
         add(content, c, 18)
@@ -2780,6 +2846,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (filtered.isEmpty()) holder.addView(emptyState("book", "No word found",
             "Try another search, or clear it to see all words.", "Clear search") {
             vocabQuery = ""; vocabCat = "All"; show("vocab") }, lp(14))
+        val reviewLabels = reviewDueByArabic()
         for (w in filtered.take(vocabLimit)) {
             val c = card(SURFACE, 18, 10); val r = row()
             r.addView(tv(w.optString("ar").take(1), 22f, true, GREEN).apply {
@@ -2791,6 +2858,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             col.addView(tv("${w.optString("roman")} · ${w.optString("en")} · ${w.optString("ne")}", 13f, false, INK).apply {
                 maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END })
             if (vocabCat == "All") col.addView(tv(w.optString("category"), 11f, true, GREEN))
+            reviewLabels[w.optString("ar")]?.let { col.addView(tv(it, 11f, true, SANDINK)) }
             r.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) })
             val vKey = "vocab:" + w.optString("ar")
             val vBtn = btn(playPauseLabel(vKey), GREEN, WHITE, 44) {
@@ -3206,7 +3274,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun endTalk() {
         val sc = TALK_SCENARIOS.getOrNull(talkScenarioIdx) ?: return
         talkEnded = true; talkState = "ready"; addGoal(2)
-        // New words into smart review (due tomorrow, then 3/7 days)
+        // New words into smart review (due tomorrow, then 3/7/14/30/60 days)
         val arr = store.optJSONArray("talkWords") ?: JSONArray()
         for ((ar, roman, ne) in talkNewWords) {
             var exists = false
@@ -3687,6 +3755,15 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 400) {
             val results = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            if (screen == "review" && reviewSpeakKey.isNotEmpty()) {
+                val ph = phraseForKey(reviewSpeakKey)
+                if (resultCode == RESULT_OK && !results.isNullOrEmpty() && ph != null) {
+                    reviewSpeakScore = results.maxOf { scoreSpeech(it, ph.ar) }
+                    quizAnswered = true; scheduleReview(reviewSpeakKey, reviewSpeakScore >= 60); addGoal(1)
+                    toast("Heard: ${results[0]}")
+                } else toast("Could not hear Arabic. Try again.")
+                show("review"); return
+            }
             if (resultCode == RESULT_OK && !results.isNullOrEmpty()) {
                 val p = LESSONS[lessonIdx].items[itemIdx]
                 speakScore = results.maxOf { scoreSpeech(it, p.ar) }
