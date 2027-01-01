@@ -226,3 +226,25 @@ respect system reduced-motion / animator duration scale = 0.
   Words search, Saved, Smart review.
 - NOT changed: card-heavy prototype identity, spacing/radius values, light
   theme only. Flattening wrappers needs a mockup Bishal approves first.
+
+## v0.5.7 motion update (1 Jan 2027, Emil design-eng audit, safe fixes)
+- Motion tokens in code (`Motion` object): EASE_OUT PathInterpolator(0.23,1,0.32,1)
+  for entrances/press/pop, EASE_IN_OUT (0.77,0,0.175,1) for morphs/pulse only;
+  PRESS 120ms, POP 200ms, SHAKE 180ms, DIALOG in 200 / out 160, SLIDE 200.
+  UI motion under 300ms; Letter Catch gravity fall is the game mechanic, exempt.
+- Press feedback on ACTION_DOWN: scale 0.97, 120ms ease-out, on buttons, cards,
+  rows, tiles, nav, icons (clickable views only). Click-time bounce removed —
+  the screen swap cancelled it before it rendered.
+- Game feedback renders before rebuild: Memory flip ~300ms, shake/pop ~200ms,
+  double-tap guarded while feedback plays.
+- Pop starts 0.92, no overshoot; overshoot only on game-over check (delight).
+- Hero letter float loop removed (high-frequency screen, frequency gate).
+- Waveform: Choreographer frame callback, reused Paint, static under reduced motion.
+- Mic pulse repeats at scale 1.06 while recording/listening, stops with the state.
+- Toasts LENGTH_SHORT; duplicate game toasts dropped where shake/text already says it.
+- Update-card swipe: 1:1 tracking, velocity-aware, dp threshold, 200ms slide.
+- Dialogs enter scale 0.96 + fade 200ms, exit 160ms.
+- Whiteboard: ACTION_CANCEL discards stroke, second finger ignored, demo loop
+  race-guarded, Paint reused. Stroke tracking unchanged (1:1, smoothing).
+- NOT changed: screen-transition direction and game-over stagger (mockup-first),
+  identity, cards, features.
