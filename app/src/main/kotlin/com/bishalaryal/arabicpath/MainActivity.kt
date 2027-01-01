@@ -391,8 +391,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // string: v0.5.4 shipped with appVersion="0.5.3", so the updater thought
     // 0.5.4 was always newer and re-prompted on every open (updater loop).
     val appVersion: String by lazy {
-        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.6.1" }
-        catch (e: Exception) { "0.6.1" } }
+        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.6.2" }
+        catch (e: Exception) { "0.6.2" } }
     var updateCardShowing = false
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
@@ -413,6 +413,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     var cachedScenes: List<JSONObject>? = null; var cachedNumbers: List<JSONObject>? = null
     var cachedVocab: List<JSONObject>? = null
     var vocabLimit = 30; var talkScrollBottom = false
+    var obStep = 0; var obScript = ""; var obGoal = ""; var obMinutes = 10
+    var planDraftMin = -1; var planDraftHour = -1; var planDraftMinute = -1
     var sheetOverlay: FrameLayout? = null; var sheetPanel: LinearLayout? = null
     var sheetScrim: View? = null; var sheetDismissing = false
     var largeTitleTv: TextView? = null; var largeSubTv: TextView? = null; var largeHairline: View? = null
@@ -650,12 +652,148 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         return wrong }
     fun weakLetterGlyphs(): String { val wrong = weakWrongCount()
         return if (wrong == 0) "none yet" else "ع · خ · غ ($wrong mistakes)" }
+
+    // ---- Phase 5: study plan, onboarding, letter order ----
+    fun planMinutes(): Int = store.optInt("planMinutes", 5).let { if (it in listOf(5,10,20)) it else 5 }
+    fun planHour(): Int = store.optInt("planHour", 19).coerceIn(0, 23)
+    fun planMinute(): Int = store.optInt("planMinute", 0).coerceIn(0, 59)
+    fun planTimeLabel(h: Int = planHour(), m: Int = planMinute()): String = "%02d:%02d".format(h, m)
+    // Honest estimate, shown as such: Level 1 ≈ 600 study minutes
+    // (12 lessons × 30 + 28 letters × 5 + Basics sections ≈ 100).
+    // Done minutes come from real progress only: finished Level 1
+    // lessons and learned letters. Missed days push the date out.
+    fun level1DoneMinutes(): Int =
+        doneSet().count { it < 12 } * 30 + lettersLearned().size * 5
+    fun level1RemainingMinutes(): Int = maxOf(0, 600 - level1DoneMinutes())
+    fun finishDateLabel(minutesPerDay: Int): String {
+        val left = level1RemainingMinutes()
+        if (left <= 0) return "Level 1 study target reached — keep reviewing"
+        val days = (left + minutesPerDay - 1) / minutesPerDay
+        val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, days) }
+        val date = SimpleDateFormat("d MMM yyyy", Locale.US).format(cal.time)
+        return "Finish Level 1 by ~$date · $days days at $minutesPerDay min/day ($left of ~600 min left)"
+    }
+    fun hasProgress(): Boolean = doneSet().isNotEmpty() || lettersLearned().isNotEmpty() ||
+        store.optInt("xp") > 0 || store.optInt("streak") > 0 ||
+        (store.optJSONObject("goalDays")?.length() ?: 0) > 0
+    val freqGlyphs = listOf("ا","ل","م","ن","ه","ي","ر","ب","ت","و")
+    fun letterOrderFreq(): Boolean = store.optString("letterOrder", "freq") != "alpha"
+    fun letterOrderIndices(): List<Int> {
+        if (!letterOrderFreq()) return (0 until 28).toList()
+        val first = freqGlyphs.mapNotNull { g -> LETTERS.indexOfFirst { it.glyph == g }.takeIf { it >= 0 } }
+        return first + (0 until 28).filter { it !in first }
+    }
+    fun letterOrderToggle() {
+        val r = row()
+        r.addView(chip("Most used first", letterOrderFreq()) {
+            store.put("letterOrder", "freq"); save(); show(screen) },
+            LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(8) })
+        r.addView(chip("ا ب ت order", !letterOrderFreq()) {
+            store.put("letterOrder", "alpha"); save(); show(screen) },
+            LinearLayout.LayoutParams(0, dp(48), 1f))
+        add(content, r, 12)
+        add(content, tv(if (letterOrderFreq())
+            "First letters already read: من · ما · لا · هل · هي · لم"
+            else "ا ب ت order unlocks fewer real words early: باب · تاب · حج",
+            12f, false, MUTED), 8)
+    }
+    fun studyPlanCard() {
+        if (planDraftMin < 0) { planDraftMin = planMinutes(); planDraftHour = planHour(); planDraftMinute = planMinute() }
+        val c = card(SURFACE, 22, 16)
+        c.addView(tv("Study plan", 15f, true))
+        c.addView(tv("Minutes a day + reminder time. Finish date recalculates from your real progress — miss a day, it moves.", 12f, false, MUTED), lp(4))
+        val chips = row()
+        for (m in listOf(5, 10, 20)) chips.addView(chip("$m min", planDraftMin == m) {
+            planDraftMin = m; show("learn") },
+            LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(8) })
+        c.addView(chips, lp(10))
+        val tr = row()
+        tr.addView(tv("Reminder ${planTimeLabel(planDraftHour, planDraftMinute)} daily", 13f, true, GREEN),
+            LinearLayout.LayoutParams(0, -2, 1f))
+        tr.addView(btn("Change time", SURFACE, GREEN, 48) {
+            android.app.TimePickerDialog(this, { _, h, min ->
+                planDraftHour = h; planDraftMinute = min; show("learn") },
+                planDraftHour, planDraftMinute, true).show() },
+            LinearLayout.LayoutParams(dp(130), dp(48)))
+        c.addView(tr, lp(10))
+        val fin = card(SANDSOFT, 16, 12)
+        fin.addView(tv(finishDateLabel(planDraftMin), 13f, true, GREEN).apply { gravity = Gravity.CENTER })
+        c.addView(fin, lp(10))
+        c.addView(btn("Save plan", GREEN, WHITE, 50) {
+            store.put("planMinutes", planDraftMin); store.put("planHour", planDraftHour)
+            store.put("planMinute", planDraftMinute); save()
+            if (store.optBoolean("reminder", false)) scheduleReminder()
+            toast("Plan saved: $planDraftMin min/day, reminder ${planTimeLabel(planDraftHour, planDraftMinute)}")
+            show("learn") }, lp(10))
+        add(content, c, 14)
+    }
+    fun onboardingScreen() {
+        screenHeader("Arabic Path · अरबी बाटो", "3 questions · तपाईंको plan बनाऔं", "book")
+        add(content, thinProgress(obStep + 1, 3), 16)
+        fun option(label: String, sub: String, sel: Boolean, click: () -> Unit) {
+            val c = card(if (sel) GREENSOFT else SURFACE, 20, 16)
+            c.addView(tv(label, 16f, true, if (sel) GREEN else INK))
+            c.addView(tv(sub, 12f, false, MUTED), lp(2))
+            c.setOnClickListener { click() }
+            add(content, c, 10)
+        }
+        when (obStep) {
+            0 -> { add(content, tv("Arabic script चिन्नुहुन्छ?", 20f, true), 18)
+                option("No, not yet", "Start from Letter 1 in Basics — reading first", obScript == "no") {
+                    obScript = "no"; obStep = 1; show("onboarding") }
+                option("A little", "Quick joining check, then words", obScript == "little") {
+                    obScript = "little"; obStep = 1; show("onboarding") }
+                option("I can read", "Straight to Lesson 1 words", obScript == "read") {
+                    obScript = "read"; obStep = 1; show("onboarding") } }
+            1 -> { add(content, tv("Main goal के हो?", 20f, true), 18)
+                option("Work in the Gulf", "Boss, salary, safety phrases first", obGoal == "work") {
+                    obGoal = "work"; obStep = 2; show("onboarding") }
+                option("Daily life", "Shop, food, room phrases first", obGoal == "daily") {
+                    obGoal = "daily"; obStep = 2; show("onboarding") }
+                option("Travel", "Taxi, street, directions first", obGoal == "travel") {
+                    obGoal = "travel"; obStep = 2; show("onboarding") } }
+            2 -> { add(content, tv("Day मा कति minutes?", 20f, true), 18)
+                for (m in listOf(5, 10, 20)) option("$m min/day",
+                    if (m == 5) "Small and daily beats long and rare" else "Faster finish, same plan card on Today",
+                    obMinutes == m) { obMinutes = m; obStep = 3; show("onboarding") } }
+            else -> { add(content, tv("Your plan is ready", 20f, true), 18)
+                val firstLesson = when (obScript) {
+                    "little" -> "Joining letters check in Basics"
+                    "read" -> "Lesson 1 · ${LESSONS[0].title}"
+                    else -> "Basics Letter 1 · ${LETTERS[letterOrderIndices()[0]].glyph} ${LETTERS[letterOrderIndices()[0]].name}" }
+                val pack = when (obGoal) {
+                    "daily" -> "Shop phrases (Conversation Audio + Talk: At the shop)"
+                    "travel" -> "Taxi / street phrases (Conversation Audio + Talk: Taxi)"
+                    else -> "Boss & salary phrases (Conversation Audio + Talk: Boss at work)" }
+                val c = card(SANDSOFT, 20, 16)
+                c.addView(tv("First step: $firstLesson", 14f, true))
+                c.addView(tv("First phrase pack: $pack", 13f, false, MUTED), lp(6))
+                c.addView(tv(finishDateLabel(obMinutes), 13f, true, GREEN), lp(6))
+                add(content, c, 12)
+                add(content, btn("Start learning ›", GREEN, WHITE, 54) {
+                    store.put("onboarded", true); store.put("obScript", obScript)
+                    store.put("obGoal", obGoal); store.put("planMinutes", obMinutes); save()
+                    planDraftMin = -1
+                    convCat = when (obGoal) { "daily" -> "Shop — Shopkeeper & Customer"
+                        "travel" -> "Outside / Street People" else -> "Office (Boss / Supervisor)" }
+                    talkScenarioIdx = when (obGoal) { "daily" -> 2; "travel" -> 4; else -> 0 }
+                    history.clear()
+                    when (obScript) {
+                        "little" -> show("joining")
+                        "read" -> { lessonIdx = 0; itemIdx = 0; selected = -1; answered = false; show("lesson") }
+                        else -> { letterIdx = letterOrderIndices()[0]; show("letter") } }
+                }, 14)
+                add(content, btn("Change answers", SURFACE, GREEN, 48) { obStep = 0; show("onboarding") }, 10) }
+        }
+        if (obStep in 1..2) add(content, btn("‹ Back", SURFACE, GREEN, 48) {
+            obStep--; show("onboarding") }, 14)
+    }
     fun scheduleReminder() {
         if (!store.optBoolean("reminder", false)) return
         try { val intent = Intent(this, ReminderReceiver::class.java)
             val pi = android.app.PendingIntent.getBroadcast(this, 77, intent,
                 android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
-            val cal = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 19); set(Calendar.MINUTE, 0)
+            val cal = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, planHour()); set(Calendar.MINUTE, planMinute())
                 set(Calendar.SECOND, 0); if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1) }
             val am = getSystemService(ALARM_SERVICE) as android.app.AlarmManager
             am.setAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
@@ -690,6 +828,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         tts = TextToSpeech(this, this)
         scheduleReminder(); if (store.optBoolean("autoUpdate", true)) checkForUpdate(false)
         var startScreen = "learn"
+        // Onboarding only for a truly new user. Existing progress is
+        // never forced through it (Settings can redo it any time).
+        if (!store.optBoolean("onboarded", false)) {
+            if (hasProgress()) { store.put("onboarded", true); save() }
+            else if (b == null) startScreen = "onboarding"
+        }
         if (b != null) {
             startScreen = b.getString("screen", "learn") ?: "learn"
             lessonIdx = b.getInt("lessonIdx", 0).coerceIn(0, LESSONS.size - 1)
@@ -1084,6 +1228,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 "basics" -> basicsScreen(); "letters" -> lettersScreen(); "letter" -> letterScreen()
                 "vowels" -> vowelsScreen(); "joining" -> joiningScreen(); "grammar" -> grammarScreen()
                 "reading" -> readingScreen(); "quiz" -> quizScreen(); "review" -> reviewScreen()
+                "onboarding" -> onboardingScreen()
                 "games" -> gamesScreen(); "game" -> gameScreen(); "whiteboard" -> whiteboardScreen()
                 else -> learnScreen()
             }
@@ -1118,7 +1263,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             }
         }
         val nav = bottomNav(); bottomNavView = nav
-        nav.visibility = if (imeBottom > dp(80)) View.GONE else View.VISIBLE
+        nav.visibility = if (imeBottom > dp(80) || s == "onboarding") View.GONE else View.VISIBLE
         root.addView(nav, FrameLayout.LayoutParams(-1, -2).apply { gravity = Gravity.BOTTOM })
         if (spatial && oldScroll != null && oldScroll !== scroll) {
             val w = resources.displayMetrics.widthPixels.toFloat()
@@ -1139,6 +1284,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         pendingShow?.let { p -> pendingShow = null; if (p != s) handler.post { show(p) } }
     }
     fun goBack() {
+        if (screen == "onboarding" && obStep > 0) { obStep--; show("onboarding"); return }
         if (sheetOverlay != null) { dismissSheet(); return } // Back closes sheet = one step
         if (history.isEmpty()) { if (screen != "learn") { navigatingBack = true; show("learn") } else finish(); return }
         navigatingBack = true; show(history.removeAt(history.size - 1))
@@ -1228,9 +1374,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         // Daily goal + streak + 7-day graph
         val goal = card(SURFACE, 22, 16)
         val gr = row()
-        gr.addView(tv("Daily goal · 5 min", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
-        gr.addView(tv("${minOf(goalToday(), 5)} / 5 min", 13f, true, GREEN))
-        goal.addView(gr); goal.addView(thinProgress(goalToday(), 5), lp(10))
+        gr.addView(tv("Daily goal · ${planMinutes()} min", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
+        gr.addView(tv("${minOf(goalToday(), planMinutes())} / ${planMinutes()} min", 13f, true, GREEN))
+        goal.addView(gr); goal.addView(thinProgress(goalToday(), planMinutes()), lp(10))
         val sr = row()
         sr.addView(icon3("flame", 22, ""))
         sr.addView(tv("${store.optInt("streak")}-day streak · ${freezeLeft()} freeze left this week", 12f, false, MUTED)
@@ -1248,13 +1394,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
             col.addView(tv(if (isFuture) "" else "$mins", 10f, isToday, if (isToday) GREEN else MUTED))
             col.addView(View(this).apply { background = bg(when {
-                isFuture -> BORDER; mins >= 5 -> GREEN; mins > 0 -> SAND; else -> BORDER }, 6) },
-                LinearLayout.LayoutParams(dp(18), dp(8 + minOf(mins, 5) * 7)))
+                isFuture -> BORDER; mins >= planMinutes() -> GREEN; mins > 0 -> SAND; else -> BORDER }, 6) },
+                LinearLayout.LayoutParams(dp(18), dp(8 + minOf(mins, planMinutes()) * 35 / planMinutes())))
             col.addView(tv(SimpleDateFormat("EEE", Locale.US).format(c2.time).take(2), 10f, isToday,
                 if (isToday) GREEN else MUTED), lp(4))
             bars.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
         }
         goal.addView(bars, lp(12)); add(content, goal, 14)
+        studyPlanCard()
         // Continue lesson
         val cont = card(SURFACE, 22, 16)
         val badge = tv(if (current >= 12) "LEVEL 2 · A2" else LESSONS[current].unit.uppercase(), 11f, true, INK)
@@ -1272,7 +1419,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, cont, 14)
         add(content, btn("All lessons ›", SURFACE, GREEN, 46) { show("lessons") }, 10)
         // Reading progress
-        val learned = lettersLearned(); val nextLetter = (0 until 28).firstOrNull { !learned.contains(it) } ?: 27
+        val learned = lettersLearned(); val nextLetter = letterOrderIndices().firstOrNull { !learned.contains(it) } ?: 27
         val read = card(SURFACE, 22, 16)
         val rd = row()
         rd.addView(tv("Reading · Basics", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
@@ -1350,14 +1497,15 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun basicsScreen() {
         screenHeader("Basics", "आधारभूत · learn to read, step by step", "book")
         val learned = lettersLearned()
+        letterOrderToggle()
         val strip = card(GREEN, 22, 16)
         val sr = row()
         sr.addView(tv("YOUR LETTERS", 11f, true, SANDSOFT), LinearLayout.LayoutParams(0, -2, 1f))
         sr.addView(tv("${learned.size} / 28 learned", 12f, true, WHITE))
         strip.addView(sr)
         var lrow = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }
-        for ((i, l) in LETTERS.withIndex()) {
-            if (i > 0 && i % 10 == 0) { strip.addView(lrow, lp(8))
+        for ((pos, i) in letterOrderIndices().withIndex()) { val l = LETTERS[i]
+            if (pos > 0 && pos % 10 == 0) { strip.addView(lrow, lp(8))
                 lrow = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL } }
             val isLearned = learned.contains(i)
             val t = tv(if (isLearned) "${l.glyph} ✓" else l.glyph, 17f, true,
@@ -1381,15 +1529,16 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun lettersScreen() {
         screenHeader("Letters · अक्षरहरू", "28 letters · tap a letter to learn it", "book", back = true)
         val learned = lettersLearned()
+        letterOrderToggle()
         add(content, tv("Similar shapes together: ب ت ث · ج ح خ · د ذ · ر ز · س ش · ص ض · ط ظ · ع غ · ف ق", 12f, false, MUTED), 12)
         var r = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }; var count = 0
-        for ((i, l) in LETTERS.withIndex()) {
+        for ((pos, i) in letterOrderIndices().withIndex()) { val l = LETTERS[i]
             if (count == 4) { add(content, r, 10)
                 r = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }; count = 0 }
             val isLearned = learned.contains(i)
             val c = card(if (isLearned) GREENSOFT else SURFACE, 18, 10)
             c.addView(tv(l.glyph, 34f, true, GREEN).apply { gravity = Gravity.CENTER })
-            c.addView(tv("${l.name} · ${l.ne}${if (isLearned) " ✓" else ""}", 11f, true,
+            c.addView(tv("${pos + 1}. ${l.name} · ${l.ne}${if (isLearned) " ✓" else ""}", 11f, true,
                 if (isLearned) GREEN else INK).apply { gravity = Gravity.CENTER }, lp(4))
             c.setOnClickListener { letterIdx = i; show("letter") }
             r.addView(c, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) }); count++
@@ -1437,7 +1586,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val head = row()
         head.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
             setOnClickListener { goBack() } }, LinearLayout.LayoutParams(dp(48), dp(48)))
-        head.addView(tv("Letter ${letterIdx + 1} of 28", 20f, true), LinearLayout.LayoutParams(0, -2, 1f))
+        head.addView(tv("Letter ${letterOrderIndices().indexOf(letterIdx) + 1} of 28", 20f, true), LinearLayout.LayoutParams(0, -2, 1f))
         head.addView(tv(LETTERS.filter { it.glyph in listOf("ب", "ت", "ث") }.joinToString(" ") { it.glyph }, 16f, false, MUTED))
         add(content, head)
         val hero = card(SURFACE, 24, 18); val hr = row()
@@ -1486,9 +1635,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         br.addView(btn("Letter quiz", SURFACE, GREEN, 50) { quizType = "letters"; quizIdx = 0
             quizAnswered = false; quizSelected = -1; show("quiz") },
             LinearLayout.LayoutParams(0, dp(50), 1f).apply { rightMargin = dp(8) })
-        val next = LETTERS[(letterIdx + 1) % 28]
+        val order = letterOrderIndices()
+        val nextIdx = order[(order.indexOf(letterIdx) + 1).mod(28)]
+        val next = LETTERS[nextIdx]
         br.addView(btn("Next letter ${next.glyph} ›", GREEN, WHITE, 50) {
-            markLetter(letterIdx); letterIdx = (letterIdx + 1) % 28; joinDone = false
+            markLetter(letterIdx); letterIdx = nextIdx; joinDone = false
             joinWordIdx++; show("letter") }, LinearLayout.LayoutParams(0, dp(50), 1f))
         add(content, br, 14)
         add(content, btn("Whiteboard — write this letter", SURFACE, GREEN, 50) {
@@ -3538,7 +3689,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         screenHeader("Settings", "Arabic Path v$appVersion", "gear", back = true)
         add(content, tv("Progress: lessons ${doneSet().size}/${LESSONS.size} · letters ${lettersLearned().size}/28 · streak ${store.optInt("streak")} days · XP ${store.optInt("xp")}",
             12f, false, MUTED), 14)
-        settingRow("Daily reminder", "19:00 · 5-minute Arabic reminder",
+        settingRow("Daily reminder", "${planTimeLabel()} · ${planMinutes()}-minute Arabic reminder (change on Today study plan)",
             Switch(this).apply { isChecked = store.optBoolean("reminder", false)
                 contentDescription = "Daily reminder"
                 setOnCheckedChangeListener { _, v ->
@@ -3547,7 +3698,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
                             android.content.pm.PackageManager.PERMISSION_GRANTED)
                             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 88)
-                        scheduleReminder(); toast("Reminder on: daily 19:00") }
+                        scheduleReminder(); toast("Reminder on: daily ${planTimeLabel()}") }
                     else toast("Reminder off") } })
         settingRow("Check for updates on open", "Popup only if a new version exists",
             Switch(this).apply { isChecked = store.optBoolean("autoUpdate", true)
@@ -3569,7 +3720,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             repeatCount = n; store.put("repeatCount", n); save(); show("more") },
             LinearLayout.LayoutParams(dp(48), dp(40)).apply { leftMargin = dp(6) })
         settingRow("Repeat Arabic", "Before Nepali meaning", rep)
-        add(content, btn("Conversation AI settings", SURFACE, GREEN, 48) { show("aisettings") }, 18)
+        add(content, btn("Redo setup questions", SURFACE, GREEN, 48) {
+            obStep = 0; obScript = store.optString("obScript", ""); obGoal = store.optString("obGoal", "")
+            obMinutes = planMinutes(); show("onboarding") }, 18)
+        add(content, btn("Conversation AI settings", SURFACE, GREEN, 48) { show("aisettings") }, 10)
         add(content, btn("Check for updates now", GREEN, WHITE, 50) {
             toast("Checking GitHub…"); checkForUpdate(true) }, 10)
         add(content, tv("Updates come from GitHub (arybishal/ArabicPath). Internet is used only for update check/download, Conversation AI with your own key, and optional speech recognition. Lessons, progress and favourites stay on this device.",
