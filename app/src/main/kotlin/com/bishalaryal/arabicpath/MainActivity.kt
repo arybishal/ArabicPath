@@ -21,6 +21,10 @@ import android.view.Choreographer
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.VelocityTracker
+import android.view.HapticFeedbackConstants
+import android.animation.ValueAnimator
+import android.animation.Keyframe
+import android.animation.PropertyValuesHolder
 import android.view.animation.PathInterpolator
 import android.view.View
 import android.view.ViewGroup
@@ -385,8 +389,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // string: v0.5.4 shipped with appVersion="0.5.3", so the updater thought
     // 0.5.4 was always newer and re-prompted on every open (updater loop).
     val appVersion: String by lazy {
-        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.5.8" }
-        catch (e: Exception) { "0.5.8" } }
+        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.5.9" }
+        catch (e: Exception) { "0.5.9" } }
     var updateCardShowing = false
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
@@ -425,7 +429,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         if (text.any { it in '\u0600'..'\u06FF' } && text.none { it in 'A'..'Z' || it in 'a'..'z' })
             textDirection = View.TEXT_DIRECTION_RTL
         typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        setLineSpacing(0f, 1.18f); includeFontPadding = true; pressable(this)
+        // Tracking: titles tighter, captions airier — Latin/Nepali only.
+        // Any Arabic in the string means NO letterSpacing: it breaks joining.
+        if (text.none { it in '\u0600'..'\u06FF' }) letterSpacing = when {
+            size >= 18f -> -0.015f; size <= 12.5f -> 0.02f; else -> 0f }
+        setLineSpacing(0f, if (size >= 18f) 1.08f else 1.18f)
+        includeFontPadding = true; pressable(this)
     }
     fun materialIcon(name: String, tint: Int, sizeDp: Int = 20): android.graphics.drawable.Drawable? {
         val id = resources.getIdentifier(name, "drawable", packageName)
@@ -457,17 +466,44 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun reducedMotion(): Boolean = try {
         android.provider.Settings.Global.getFloat(contentResolver,
             android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f } catch (e: Exception) { false }
+    // Haptics: same-frame with the visual they confirm. Respects the
+    // system haptic setting and the Settings toggle; API28 fallback
+    // constants where CONFIRM/REJECT (API30) do not exist yet.
+    fun haptic(v: View?, kind: String) {
+        if (!store.optBoolean("haptics", true)) return
+        val sysOn = try { android.provider.Settings.System.getInt(contentResolver,
+            android.provider.Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) != 0 }
+            catch (e: Exception) { true }
+        if (!sysOn) return
+        val modern = android.os.Build.VERSION.SDK_INT >= 30
+        val c = when (kind) {
+            "reject" -> if (modern) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
+            "confirm" -> if (modern) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY
+            else -> HapticFeedbackConstants.CLOCK_TICK }
+        (v ?: window.decorView).performHapticFeedback(c) }
+    val feedbackAnims = java.util.WeakHashMap<View, ValueAnimator>()
+    val pressAlpha = java.util.WeakHashMap<View, Float>()
     // Press feedback lands on ACTION_DOWN (scale 0.97, 120ms strong ease-out),
     // not on release: a click-time bounce is cancelled by the screen swap it
     // triggers and never renders. Returns false so click/scroll still work;
     // only clickable views animate, so cards/rows can carry it safely.
     fun pressable(v: View): View {
         v.setOnTouchListener { view, e ->
-            if (view.isClickable && view.isEnabled && !reducedMotion()) when (e.actionMasked) {
-                MotionEvent.ACTION_DOWN -> view.animate().scaleX(0.97f).scaleY(0.97f)
-                    .setDuration(Motion.PRESS).setInterpolator(Motion.EASE_OUT).start()
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> view.animate().scaleX(1f).scaleY(1f)
-                    .setDuration(Motion.PRESS).setInterpolator(Motion.EASE_OUT).start()
+            // Logic locks (gameBusy/gameAnswered) live in click handlers,
+            // never here: press feedback renders even while input is locked.
+            if (view.isClickable && view.isEnabled) when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> if (reducedMotion()) {
+                    // Reduced motion: opacity feedback, not none.
+                    if (!pressAlpha.containsKey(view)) pressAlpha[view] = view.alpha
+                    view.animate().alpha((pressAlpha[view] ?: 1f) * 0.78f)
+                        .setDuration(Motion.PRESS).setInterpolator(Motion.EASE_OUT).start() }
+                    else view.animate().scaleX(0.97f).scaleY(0.97f)
+                        .setDuration(Motion.PRESS).setInterpolator(Motion.EASE_OUT).start()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                    if (reducedMotion()) view.animate().alpha(pressAlpha.remove(view) ?: 1f)
+                        .setDuration(Motion.PRESS).setInterpolator(Motion.EASE_OUT).start()
+                    else view.animate().scaleX(1f).scaleY(1f)
+                        .setDuration(Motion.PRESS).setInterpolator(Motion.EASE_OUT).start()
             }
             false }
         return v }
@@ -1283,7 +1319,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             .apply { gravity = Gravity.CENTER }
         c.addView(result, lp(12))
         if (!joinDone) c.addView(btn("Join them", GREEN, WHITE, 46) {
-            joinDone = true; if (!reducedMotion()) tiles.animate().scaleX(0.97f).setDuration(100)
+            joinDone = true; haptic(tiles, "confirm"); if (!reducedMotion()) tiles.animate().scaleX(0.97f).setDuration(100)
                 .setInterpolator(Motion.EASE_OUT)
                 .withEndAction { tiles.animate().scaleX(1f).setDuration(100)
                     .setInterpolator(Motion.EASE_OUT).start() }.start()
@@ -1415,7 +1451,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 background = bg(if (picked) GREENSOFT else SURFACE, 16, if (picked) GREEN else SAND)
                 setPadding(dp(8), dp(10), dp(8), dp(10)); pressable(this)
                 setOnClickListener {
-                    if (ti == joinPicked.size) { joinPicked.add(ti); pop(this); speakArabic(word.tiles[ti].first)
+                    if (gameBusy) return@setOnClickListener
+                    if (ti == joinPicked.size) { joinPicked.add(ti); pop(this); haptic(this, "tick"); speakArabic(word.tiles[ti].first)
                         if (joinPicked.size == word.tiles.size) { joinDone = true; addGoal(1) }
                         gameBusy = true
                         handler.postDelayed({ gameBusy = false; if (screen == "reading") show("reading") }, Motion.POP) }
@@ -1811,21 +1848,50 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         return if (gameUnlocked(picked)) picked else "catch" }
     fun coins(): Int = store.optInt("coins", 0)
     fun addCoins(n: Int) { store.put("coins", coins() + n); save() }
-    fun shake(v: View) { if (!reducedMotion()) v.animate().translationX(dp(6).toFloat())
-        .setDuration(Motion.SHAKE / 3).setInterpolator(Motion.EASE_OUT)
-        .withEndAction { v.animate().translationX(-dp(6).toFloat()).setDuration(Motion.SHAKE / 3)
-            .setInterpolator(Motion.EASE_OUT)
-            .withEndAction { v.animate().translationX(0f).setDuration(Motion.SHAKE / 3)
-                .setInterpolator(Motion.EASE_OUT).start() }.start() }.start() }
-    // Frequent pop: 0.92 -> 1.0, no overshoot. Overshoot is delight budget,
-    // reserved for the rare game-over check (celebrate = true).
-    fun pop(v: View, celebrate: Boolean = false) { if (!reducedMotion()) { v.scaleX = 0.92f; v.scaleY = 0.92f
-        if (celebrate) v.animate().scaleX(1.12f).scaleY(1.12f).setDuration(160)
-            .setInterpolator(Motion.EASE_OUT)
-            .withEndAction { v.animate().scaleX(1f).scaleY(1f).setDuration(Motion.PRESS)
-                .setInterpolator(Motion.EASE_OUT).start() }.start()
-        else v.animate().scaleX(1f).scaleY(1f).setDuration(Motion.POP)
-            .setInterpolator(Motion.EASE_OUT).start() } }
+    // Single retargeting animator from the current presentation value:
+    // re-tapping mid-shake/pop redirects smoothly instead of jumping,
+    // and the last keyframe is exactly rest (translation 0 / scale 1).
+    fun shake(v: View) {
+        haptic(v, "reject") // same frame as the shake it confirms
+        if (reducedMotion()) return
+        feedbackAnims.remove(v)?.cancel()
+        val amp = dp(6).toFloat()
+        val anim = ValueAnimator.ofPropertyValuesHolder(
+            PropertyValuesHolder.ofKeyframe("x",
+                Keyframe.ofFloat(0f, v.translationX), Keyframe.ofFloat(0.33f, amp),
+                Keyframe.ofFloat(0.66f, -amp), Keyframe.ofFloat(1f, 0f)))
+        anim.duration = Motion.SHAKE; anim.interpolator = Motion.EASE_OUT
+        anim.addUpdateListener { v.translationX = it.getAnimatedValue("x") as Float }
+        anim.addListener(object : android.animation.AnimatorListenerAdapter() {
+            override fun onAnimationEnd(a: android.animation.Animator) { v.translationX = 0f } })
+        feedbackAnims[v] = anim; anim.start() }
+    // Frequent pop: dip to 0.92, back to 1.0, no overshoot. Overshoot is
+    // delight budget, reserved for the rare game-over check.
+    fun pop(v: View, celebrate: Boolean = false) {
+        if (reducedMotion()) return
+        feedbackAnims.remove(v)?.cancel()
+        val from = v.scaleX
+        val frames = if (celebrate) arrayOf(Keyframe.ofFloat(0f, from),
+                Keyframe.ofFloat(0.55f, 1.12f), Keyframe.ofFloat(1f, 1f))
+            else arrayOf(Keyframe.ofFloat(0f, from),
+                Keyframe.ofFloat(0.4f, 0.92f), Keyframe.ofFloat(1f, 1f))
+        val anim = ValueAnimator.ofPropertyValuesHolder(
+            PropertyValuesHolder.ofKeyframe("s", *frames))
+        anim.duration = if (celebrate) 280 else Motion.POP
+        anim.interpolator = Motion.EASE_OUT
+        anim.addUpdateListener { val sc = it.getAnimatedValue("s") as Float
+            v.scaleX = sc; v.scaleY = sc }
+        anim.addListener(object : android.animation.AnimatorListenerAdapter() {
+            override fun onAnimationEnd(a: android.animation.Animator) { v.scaleX = 1f; v.scaleY = 1f } })
+        feedbackAnims[v] = anim; anim.start() }
+    // Game-over entrance stagger: check 0, title 60, score 110,
+    // mistakes 150ms; buttons are never staggered (tappable at once).
+    fun staggerIn(v: View, delayMs: Long) {
+        if (delayMs == 0L) return
+        v.alpha = 0f
+        if (!reducedMotion()) v.translationY = dp(8).toFloat()
+        v.animate().alpha(1f).translationY(0f).setStartDelay(delayMs)
+            .setDuration(Motion.POP).setInterpolator(Motion.EASE_OUT).start() }
     // Let feedback render before the rebuild that would cancel it.
     fun showGameAfter(delayMs: Long) {
         gameBusy = true
@@ -1854,12 +1920,15 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         addGoal(2)
         val c = card(GREENSOFT, 24, 20)
         val check = tv("✓", 54f, true, GREEN).apply { gravity = Gravity.CENTER }
-        c.addView(check); pop(check, celebrate = true)
-        c.addView(tv("$title finished!", 20f, true).apply { gravity = Gravity.CENTER }, lp(8))
-        c.addView(tv("Score ${fmt(gameScore)} · Best ${fmt(gameBest(gameId))} · Coins ${fmt(coins())}${if (bonus > 0) " · Daily challenge +20 coins" else ""}",
-            14f, true, GREEN).apply { gravity = Gravity.CENTER }, lp(6))
-        c.addView(tv("Mistakes will return in Smart review after 1, 3, then 7 days.", 12f, false, MUTED)
-            .apply { gravity = Gravity.CENTER }, lp(6))
+        c.addView(check); pop(check, celebrate = true); haptic(check, "confirm")
+        val goTitle = tv("$title finished!", 20f, true).apply { gravity = Gravity.CENTER }
+        c.addView(goTitle, lp(8)); staggerIn(goTitle, 60)
+        val goScore = tv("Score ${fmt(gameScore)} · Best ${fmt(gameBest(gameId))} · Coins ${fmt(coins())}${if (bonus > 0) " · Daily challenge +20 coins" else ""}",
+            14f, true, GREEN).apply { gravity = Gravity.CENTER }
+        c.addView(goScore, lp(6)); staggerIn(goScore, 110)
+        val goMistakes = tv("Mistakes will return in Smart review after 1, 3, then 7 days.", 12f, false, MUTED)
+            .apply { gravity = Gravity.CENTER }
+        c.addView(goMistakes, lp(6)); staggerIn(goMistakes, 150)
         add(content, c, 18)
         add(content, btn("Play again", GREEN, WHITE, 52) { startGame(gameId) }, 14)
         add(content, btn("Games hub", SURFACE, GREEN, 50) { show("games") }, 10)
@@ -1985,7 +2054,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 if (gameAnswered) return@setOnClickListener
                 if (li == target) { gameAnswered = true; gameScore += 10 + gameStreak * 2; gameStreak++
                     addCoins(2); markLetter(li); pop(tile); speakArabic(l.glyph)
-                    handler.postDelayed({ if (gen == gameGen) { gameRound++; show("game") } }, 650) }
+                    handler.postDelayed({ if (gen == gameGen) { gameRound++; show("game") } }, 320) }
                 else { shake(tile); gameStreak = 0; toast("That is ${LETTERS[li].name}. Listen again.")
                     speakArabic(l.glyph) } }
         }
@@ -2017,7 +2086,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 elevation = dp(3).toFloat(); setPadding(dp(8), dp(12), dp(8), dp(12)); pressable(this)
                 setOnClickListener {
                     if (gameBusy) return@setOnClickListener
-                    if (ti == joinPicked.size) { joinPicked.add(ti); pop(this); speakArabic(word.tiles[ti].first)
+                    if (ti == joinPicked.size) { joinPicked.add(ti); pop(this); haptic(this, "tick"); speakArabic(word.tiles[ti].first)
                         if (joinPicked.size == word.tiles.size) { joinDone = true
                             gameScore += 10 + left / 3; gameStreak++; addCoins(3) }
                         showGameAfter(Motion.POP) }
@@ -2062,7 +2131,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     if (opt == p.ne) { gameScore += 10 + gameStreak * 2; gameStreak++; addCoins(2)
                         scheduleReview("$li:$ii", true); show("game") }
                     else { gameLives--; gameStreak = 0; shake(b); scheduleReview("$li:$ii", false)
-                        showGameAfter(Motion.SHAKE + 20) } } }
+                        showGameAfter(Motion.SHAKE) } } }
             b.gravity = Gravity.CENTER_VERTICAL or Gravity.START; b.setPadding(dp(18), 0, dp(18), 0)
             add(content, b, 10)
         }
@@ -2110,10 +2179,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                         memMatched.add(a.first); gameScore += 15; gameStreak++; addCoins(3)
                         speakArabic(pairs[a.first].ar)
                         handler.postDelayed({ memFlipped = mutableListOf(); gameBusy = false
-                            if (screen == "game") show("game") }, 650)
+                            if (screen == "game") show("game") }, 450)
                     } else { gameStreak = 0
                         handler.postDelayed({ memFlipped = mutableListOf(); gameBusy = false
-                            if (screen == "game") show("game") }, 1200) }
+                            if (screen == "game") show("game") }, 750) }
                     handler.postDelayed({ if (screen == "game") show("game") }, 300)
                 } else showGameAfter(300)
             }
@@ -2152,7 +2221,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 if (!gameAnswered && !gameBusy) { gameAnswered = true
                     if (isCorrect) { gameScore += 15 + gameStreak * 2; gameStreak++; addCoins(3)
                         speakArabic(correct.optString("ar")); show("game") }
-                    else { gameLives--; gameStreak = 0; shake(b); showGameAfter(Motion.SHAKE + 20) } } }
+                    else { gameLives--; gameStreak = 0; shake(b); showGameAfter(Motion.SHAKE) } } }
             add(content, b, 10)
         }
         if (gameAnswered) {
@@ -2193,7 +2262,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             lateinit var b: Button; b = btn("$opt", fill, INK, 72) {
                 if (!gameAnswered && !gameBusy) { gameAnswered = true
                     if (opt == n) { gameScore += 10 + gameStreak * 2; gameStreak++; addCoins(2); show("game") }
-                    else { gameLives--; gameStreak = 0; shake(b); showGameAfter(Motion.SHAKE + 20) } } }
+                    else { gameLives--; gameStreak = 0; shake(b); showGameAfter(Motion.SHAKE) } } }
             b.textSize = 24f
             orow.addView(b, LinearLayout.LayoutParams(0, dp(72), 1f).apply { rightMargin = dp(10) }); count++
         }
@@ -2256,6 +2325,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val actions = row()
         actions.addView(btn("Check my writing", GREEN, WHITE, 52) {
             wbScore = board.scorePercent()
+            haptic(board, if (wbScore >= 60) "confirm" else "reject")
             val coinKey = "$wbLevel:$wbIdx:${target.first}"
             if (wbScore >= 60 && wbCoinAwarded.add(coinKey)) { addCoins(3); addGoal(1)
                 if (wbLevel == 0) markLetter(wbIdx % 28) }
@@ -3190,6 +3260,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             Switch(this).apply { isChecked = store.optBoolean("autoUpdate", true)
                 contentDescription = "Check for updates on app open"
                 setOnCheckedChangeListener { _, v -> store.put("autoUpdate", v); save() } })
+        settingRow("Haptic feedback", "Small vibration on right and wrong answers",
+            Switch(this).apply { isChecked = store.optBoolean("haptics", true)
+                contentDescription = "Haptic feedback"
+                setOnCheckedChangeListener { _, v -> store.put("haptics", v); save()
+                    if (v) haptic(this, "tick") } })
         val spd = row()
         for ((label, v) in listOf("0.75" to 0.75f, "1.0" to 1.0f, "1.15" to 1.15f))
             spd.addView(chip(label, audioSpeed == v) { audioSpeed = v
@@ -3278,15 +3353,20 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         // 1:1 finger tracking + velocity-aware page change, 200ms slide.
         fun goPage(dir: Int) {
             val next = page + dir
+            // Snap duration scales with distance still to travel.
+            val dist = kotlin.math.abs(featureTv.translationX)
+            val snapMs = (90 + dist / resources.displayMetrics.density * 1.2f)
+                .toLong().coerceIn(90, 240)
             if (next !in features.indices || reducedMotion()) {
-                if (next in features.indices) { page = next; renderPage() }
-                featureTv.animate().translationX(0f).alpha(1f).setDuration(Motion.SLIDE / 2)
+                if (next in features.indices) { page = next; renderPage(); haptic(featureTv, "tick") }
+                featureTv.animate().translationX(0f).alpha(1f).setDuration(snapMs)
                     .setInterpolator(Motion.EASE_OUT).start(); return }
+            haptic(featureTv, "tick")
             featureTv.animate().translationX(-dir * dp(40).toFloat()).alpha(0.25f)
-                .setDuration(Motion.SLIDE / 2).setInterpolator(Motion.EASE_OUT)
+                .setDuration(snapMs / 2).setInterpolator(Motion.EASE_OUT)
                 .withEndAction { page = next; renderPage()
                     featureTv.translationX = dir * dp(40).toFloat()
-                    featureTv.animate().translationX(0f).alpha(1f).setDuration(Motion.SLIDE / 2)
+                    featureTv.animate().translationX(0f).alpha(1f).setDuration(snapMs / 2)
                         .setInterpolator(Motion.EASE_OUT).start() }.start() }
         var downX = 0f; var downY = 0f; var tracker: VelocityTracker? = null
         featureScroll.setOnTouchListener { _, e ->
@@ -3297,7 +3377,15 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 MotionEvent.ACTION_MOVE -> { tracker?.addMovement(e)
                     if (kotlin.math.abs(e.x - downX) > kotlin.math.abs(e.y - downY)) {
                         featureScroll.requestDisallowInterceptTouchEvent(true)
-                        featureTv.translationX = (e.x - downX).coerceIn(-dp(90).toFloat(), dp(90).toFloat()) } }
+                        // 1:1 to 48dp, then rubber-band; stronger at the
+                        // first/last page where there is nowhere to go.
+                        val dx = e.x - downX; val lim = dp(48).toFloat()
+                        val atEnd = (page == 0 && dx > 0) ||
+                            (page == features.lastIndex && dx < 0)
+                        val over = kotlin.math.abs(dx) - lim
+                        featureTv.translationX = if (over <= 0) dx else
+                            kotlin.math.sign(dx) * (lim + over * if (atEnd) 0.22f else 0.5f)
+                                .coerceAtMost(dp(90).toFloat()) } }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     tracker?.addMovement(e); tracker?.computeCurrentVelocity(1000)
                     val vx = tracker?.xVelocity ?: 0f; tracker?.recycle(); tracker = null
