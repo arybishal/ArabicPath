@@ -45,14 +45,36 @@ import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.*
 
-val PAPER = Color.parseColor("#FAF6EF"); val SURFACE = Color.parseColor("#FFFDF8")
-val GREEN = Color.parseColor("#0E5F56"); val GREENDARK = Color.parseColor("#0A4740")
-val GREENSOFT = Color.parseColor("#DCECE7"); val INK = Color.parseColor("#1E2A26")
-val MUTED = Color.parseColor("#4E5D54"); val BORDER = Color.parseColor("#E7DECF")
-val SAND = Color.parseColor("#C9964A"); val SANDSOFT = Color.parseColor("#F3E5CC")
-val CLAY = Color.parseColor("#C4573B"); val TEAL = GREEN
-// SAND is a fill/badge colour only (2.45:1 as text); SANDINK is the AA text version (5.27:1 on PAPER).
-val SANDINK = Color.parseColor("#8A5E1F"); val WHITE = Color.WHITE
+// Option B (Bishal approved 1 Jan 2027): full Apple system palette, semantic
+// tokens, light + dark following system night mode. Names kept from the
+// prototype era so call sites stay readable: PAPER=systemGroupedBackground,
+// SURFACE=secondarySystemGroupedBackground, GREEN=systemBlue (primary fill),
+// INK=label, MUTED=secondaryLabel (solid), BORDER=separator,
+// SAND=systemOrange fill, CLAY=accessible red text, LINK=blue text variant.
+// Accent fills are never small text: LINK/SANDINK/CLAY are the AA text forms.
+var PAPER = 0; var SURFACE = 0; var GREEN = 0; var GREENDARK = 0
+var GREENSOFT = 0; var INK = 0; var MUTED = 0; var BORDER = 0
+var SAND = 0; var SANDSOFT = 0; var CLAY = 0; var TEAL = 0
+var SANDINK = 0; var LINK = 0; var REDSOFT = 0; val WHITE = Color.WHITE
+var darkMode = false
+fun applyPalette(dark: Boolean) {
+    darkMode = dark
+    fun c(h: String) = Color.parseColor(h)
+    if (!dark) { // Apple light
+        PAPER = c("#F2F2F7"); SURFACE = c("#FFFFFF"); GREEN = c("#007AFF")
+        GREENDARK = c("#0055B8"); GREENSOFT = c("#E3F0FF"); INK = c("#000000")
+        MUTED = c("#6E6E73"); BORDER = c("#C6C6C8"); SAND = c("#FF9500")
+        SANDSOFT = c("#FFF2E0"); CLAY = c("#D70015"); SANDINK = c("#A85600")
+        LINK = c("#0066D6"); REDSOFT = c("#FFE9E8")
+    } else { // Apple dark
+        PAPER = c("#000000"); SURFACE = c("#1C1C1E"); GREEN = c("#0A84FF")
+        GREENDARK = c("#0066D6"); GREENSOFT = c("#0A2A4A"); INK = c("#FFFFFF")
+        MUTED = c("#98989F"); BORDER = c("#38383A"); SAND = c("#FF9F0A")
+        SANDSOFT = c("#3A2A10"); CLAY = c("#FF6961"); SANDINK = c("#FFB340")
+        LINK = c("#409CFF"); REDSOFT = c("#3A1512")
+    }
+    TEAL = GREEN
+}
 
 // Motion tokens (Emil design-eng): strong ease-out for entrances/press/pop,
 // ease-in-out only for on-screen morphs/pulse. UI durations stay under 300ms.
@@ -259,15 +281,15 @@ class WhiteboardView(ctx: android.content.Context) : View(ctx) {
     private var lastX = 0f; private var lastY = 0f; private var midX = 0f; private var midY = 0f
     private var lastTime = 0L; var demoProgress = 1f
     private val guidePaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.argb(46, 14, 95, 86); textAlign = android.graphics.Paint.Align.CENTER
+        color = Color.argb(46, Color.red(GREEN), Color.green(GREEN), Color.blue(GREEN)); textAlign = android.graphics.Paint.Align.CENTER
         typeface = Typeface.DEFAULT_BOLD }
     private val strokePaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#0E5F56"); style = android.graphics.Paint.Style.STROKE
+        color = GREEN; style = android.graphics.Paint.Style.STROKE
         strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND }
     private val dotPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#C9964A") }
+        color = SAND }
     private val bgPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#FFFDF8") }
+        color = SURFACE }
     private var activePointerId = MotionEvent.INVALID_POINTER_ID
     override fun onDraw(c: android.graphics.Canvas) {
         super.onDraw(c)
@@ -280,10 +302,10 @@ class WhiteboardView(ctx: android.content.Context) : View(ctx) {
             c.save()
             // Animated instruction: letter reveals right-to-left (Arabic writing direction)
             c.clipRect(width * (1f - demoProgress), 0f, width.toFloat(), height.toFloat())
-            guidePaint.color = Color.argb(120, 14, 95, 86)
+            guidePaint.color = Color.argb(120, Color.red(GREEN), Color.green(GREEN), Color.blue(GREEN))
             c.drawText(guide, width / 2f, cy, guidePaint)
             c.restore()
-            guidePaint.color = Color.argb(46, 14, 95, 86)
+            guidePaint.color = Color.argb(46, Color.red(GREEN), Color.green(GREEN), Color.blue(GREEN))
             val dotX = width * (1f - demoProgress)
             c.drawCircle(dotX, height * 0.32f, 10f * resources.displayMetrics.density, dotPaint)
         }
@@ -391,8 +413,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // string: v0.5.4 shipped with appVersion="0.5.3", so the updater thought
     // 0.5.4 was always newer and re-prompted on every open (updater loop).
     val appVersion: String by lazy {
-        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.6.2" }
-        catch (e: Exception) { "0.6.2" } }
+        try { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.7.0" }
+        catch (e: Exception) { "0.7.0" } }
     var updateCardShowing = false
     var recorder: MediaRecorder? = null; var recordFile: File? = null; var recording = false
     var letterIdx = 1; var joinWordIdx = 0; var joinPicked = mutableListOf<Int>(); var joinDone = false
@@ -439,9 +461,20 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         // Tracking: titles tighter, captions airier — Latin/Nepali only.
         // Any Arabic in the string means NO letterSpacing: it breaks joining.
-        if (text.none { it in '\u0600'..'\u06FF' }) letterSpacing = when {
-            size >= 18f -> -0.015f; size <= 12.5f -> 0.02f; else -> 0f }
-        setLineSpacing(0f, if (size >= 18f) 1.08f else 1.18f)
+        val hasArabic = text.any { it in '\u0600'..'\u06FF' }
+        val hasDevanagari = text.any { it in '\u0900'..'\u097F' }
+        // Apple tracking: tighten large, airy captions. Never Arabic (joining),
+        // never negative on Devanagari.
+        if (!hasArabic) letterSpacing = when {
+            hasDevanagari -> if (size <= 12.5f) 0.01f else 0f
+            size >= 28f -> -0.02f; size >= 20f -> -0.015f
+            size <= 12.5f -> 0.02f; else -> 0f }
+        // Apple leading, script-aware: Arabic >=1.3 (diacritics),
+        // Devanagari 1.4 body, Latin titles tight / body loose.
+        setLineSpacing(0f, when {
+            hasArabic -> 1.3f
+            hasDevanagari -> if (size >= 20f) 1.3f else 1.4f
+            size >= 28f -> 1.15f; size >= 18f -> 1.2f; else -> 1.3f })
         includeFontPadding = true; pressable(this)
     }
     fun materialIcon(name: String, tint: Int, sizeDp: Int = 20): android.graphics.drawable.Drawable? {
@@ -557,7 +590,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun screenHeader(title: String, sub: String, icon: String? = null, back: Boolean = false,
                      iconClick: (() -> Unit)? = null, large: Boolean = false) {
         val r = row()
-        if (back) r.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
+        if (back) r.addView(tv("‹", 30f, true, LINK).apply { gravity = Gravity.CENTER
             contentDescription = "Back"; setOnClickListener { goBack() } },
             LinearLayout.LayoutParams(dp(48), dp(48)))
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -708,7 +741,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             LinearLayout.LayoutParams(0, dp(48), 1f).apply { rightMargin = dp(8) })
         c.addView(chips, lp(10))
         val tr = row()
-        tr.addView(tv("Reminder ${planTimeLabel(planDraftHour, planDraftMinute)} daily", 13f, true, GREEN),
+        tr.addView(tv("Reminder ${planTimeLabel(planDraftHour, planDraftMinute)} daily", 13f, true, LINK),
             LinearLayout.LayoutParams(0, -2, 1f))
         tr.addView(btn("Change time", SURFACE, GREEN, 48) {
             android.app.TimePickerDialog(this, { _, h, min ->
@@ -717,7 +750,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             LinearLayout.LayoutParams(dp(130), dp(48)))
         c.addView(tr, lp(10))
         val fin = card(SANDSOFT, 16, 12)
-        fin.addView(tv(finishDateLabel(planDraftMin), 13f, true, GREEN).apply { gravity = Gravity.CENTER })
+        fin.addView(tv(finishDateLabel(planDraftMin), 13f, true, LINK).apply { gravity = Gravity.CENTER })
         c.addView(fin, lp(10))
         c.addView(btn("Save plan", GREEN, WHITE, 50) {
             store.put("planMinutes", planDraftMin); store.put("planHour", planDraftHour)
@@ -768,7 +801,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 val c = card(SANDSOFT, 20, 16)
                 c.addView(tv("First step: $firstLesson", 14f, true))
                 c.addView(tv("First phrase pack: $pack", 13f, false, MUTED), lp(6))
-                c.addView(tv(finishDateLabel(obMinutes), 13f, true, GREEN), lp(6))
+                c.addView(tv(finishDateLabel(obMinutes), 13f, true, LINK), lp(6))
                 add(content, c, 12)
                 add(content, btn("Start learning ›", GREEN, WHITE, 54) {
                     store.put("onboarded", true); store.put("obScript", obScript)
@@ -800,7 +833,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         } catch (e: Exception) {} }
 
     override fun onCreate(b: Bundle?) {
-        super.onCreate(b); load(); repeatCount = store.optInt("repeatCount", 2).coerceIn(1, 3); audioSpeed = store.optDouble("audioSpeed", 1.0).toFloat(); convMode = store.optString("convMode", "bilingual"); shadowGap = store.optBoolean("shadowGap", false)
+        super.onCreate(b); applyPalette(isNight()); applyBars(); load(); repeatCount = store.optInt("repeatCount", 2).coerceIn(1, 3); audioSpeed = store.optDouble("audioSpeed", 1.0).toFloat(); convMode = store.optString("convMode", "bilingual"); shadowGap = store.optBoolean("shadowGap", false)
         root = FrameLayout(this); root.setBackgroundColor(PAPER); setContentView(root)
         root.setOnApplyWindowInsetsListener { v, insets ->
             // adjustResize already shrinks the window for the keyboard, so pad
@@ -883,11 +916,22 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         out.putStringArrayList("history", ArrayList(history))
         out.putStringArrayList("wbCoins", ArrayList(wbCoinAwarded))
     }
+    fun isNight(): Boolean =
+        (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+    fun applyBars() {
+        window.statusBarColor = PAPER; window.navigationBarColor = PAPER
+        var flags = window.decorView.systemUiVisibility
+        val light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        flags = if (darkMode) flags and light.inv() else flags or light
+        window.decorView.systemUiVisibility = flags
+    }
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
-        // Rotation / font-scale / density: rebuild same screen in place,
-        // scroll position preserved by show(), indices live in fields.
-        if (::root.isInitialized) show(screen)
+        // Rotation / font-scale / night mode: re-apply palette, rebuild
+        // same screen in place, scroll preserved by show().
+        applyPalette(isNight()); applyBars()
+        if (::root.isInitialized) { root.setBackgroundColor(PAPER); show(screen) }
     }
 
     fun load() {
@@ -1293,7 +1337,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun bottomNav(): LinearLayout {
         val nav = row().apply {
             background = GradientDrawable().apply { shape = GradientDrawable.RECTANGLE
-                setColor(if (reducedMotion()) SURFACE else Color.argb(216, 255, 253, 248))
+                setColor(if (reducedMotion()) SURFACE else Color.argb(216, Color.red(SURFACE), Color.green(SURFACE), Color.blue(SURFACE)))
                 setStroke(dp(1), Color.argb(160, 255, 255, 255)) }
             setPadding(dp(8), dp(6), dp(8), dp(6))
             minimumHeight = dp(68); elevation = dp(6).toFloat() }
@@ -1363,7 +1407,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val hero = card(GREEN, 24, 18)
         val hr = row()
         val hleft = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        hleft.addView(tv("TODAY'S WORD", 11f, true, SANDSOFT))
+        hleft.addView(tv("TODAY'S WORD", 11f, true, WHITE))
         hleft.addView(tv("Sabah", 22f, true, WHITE), lp(6))
         hleft.addView(tv("बिहान · morning", 13f, false, WHITE), lp(2))
         val listenBtn = playTextBtn("single:" + md5Hex("صَبَاح"), "Listen", SURFACE, GREEN, 46) { toggleSingle("صَبَاح", "single:" + md5Hex("صَبَاح")) }
@@ -1375,7 +1419,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val goal = card(SURFACE, 22, 16)
         val gr = row()
         gr.addView(tv("Daily goal · ${planMinutes()} min", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
-        gr.addView(tv("${minOf(goalToday(), planMinutes())} / ${planMinutes()} min", 13f, true, GREEN))
+        gr.addView(tv("${minOf(goalToday(), planMinutes())} / ${planMinutes()} min", 13f, true, LINK))
         goal.addView(gr); goal.addView(thinProgress(goalToday(), planMinutes()), lp(10))
         val sr = row()
         sr.addView(icon3("flame", 22, ""))
@@ -1423,11 +1467,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val read = card(SURFACE, 22, 16)
         val rd = row()
         rd.addView(tv("Reading · Basics", 15f, true), LinearLayout.LayoutParams(0, -2, 1f))
-        rd.addView(tv("Letters ${learned.size} / 28", 13f, true, GREEN))
+        rd.addView(tv("Letters ${learned.size} / 28", 13f, true, LINK))
         read.addView(rd); read.addView(thinProgress(learned.size, 28), lp(10))
         val nr = row(); nr.setOnClickListener { letterIdx = nextLetter; show("letter") }
         nr.addView(tv("Next letter:", 13f, false, MUTED))
-        nr.addView(tv(" ${LETTERS[nextLetter].glyph} ", 24f, true, GREEN))
+        nr.addView(tv(" ${LETTERS[nextLetter].glyph} ", 24f, true, LINK))
         nr.addView(tv("${LETTERS[nextLetter].name} · ${LETTERS[nextLetter].ne} ›", 13f, true))
         read.addView(nr, lp(8)); add(content, read, 14)
         // Smart review
@@ -1488,7 +1532,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(tv(title, 16f, true)); col.addView(tv(sub, 13f, false, MUTED), lp(2))
         r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
-        r.addView(tv(badge, 11f, true, GREEN).apply { background = bg(GREENSOFT, 999)
+        r.addView(tv(badge, 11f, true, LINK).apply { background = bg(GREENSOFT, 999)
             setPadding(dp(10), dp(4), dp(10), dp(4)) })
         r.addView(tv("›", 22f, true, MUTED).apply { setPadding(dp(8), 0, 0, 0) })
         c.addView(r); c.setOnClickListener { show(screenName) }
@@ -1500,7 +1544,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         letterOrderToggle()
         val strip = card(GREEN, 22, 16)
         val sr = row()
-        sr.addView(tv("YOUR LETTERS", 11f, true, SANDSOFT), LinearLayout.LayoutParams(0, -2, 1f))
+        sr.addView(tv("YOUR LETTERS", 11f, true, WHITE), LinearLayout.LayoutParams(0, -2, 1f))
         sr.addView(tv("${learned.size} / 28 learned", 12f, true, WHITE))
         strip.addView(sr)
         var lrow = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }
@@ -1510,7 +1554,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val isLearned = learned.contains(i)
             val t = tv(if (isLearned) "${l.glyph} ✓" else l.glyph, 17f, true,
                 if (isLearned) WHITE else INK).apply {
-                gravity = Gravity.CENTER; background = bg(if (isLearned) SAND else WHITE, 12)
+                gravity = Gravity.CENTER; background = bg(if (isLearned) SAND else SURFACE, 12)
                 setOnClickListener { letterIdx = i; show("letter") } }
             lrow.addView(t, LinearLayout.LayoutParams(0, dp(42), 1f).apply { rightMargin = dp(5) })
         }
@@ -1537,7 +1581,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 r = row().apply { layoutDirection = View.LAYOUT_DIRECTION_RTL }; count = 0 }
             val isLearned = learned.contains(i)
             val c = card(if (isLearned) GREENSOFT else SURFACE, 18, 10)
-            c.addView(tv(l.glyph, 34f, true, GREEN).apply { gravity = Gravity.CENTER })
+            c.addView(tv(l.glyph, 34f, true, LINK).apply { gravity = Gravity.CENTER })
             c.addView(tv("${pos + 1}. ${l.name} · ${l.ne}${if (isLearned) " ✓" else ""}", 11f, true,
                 if (isLearned) GREEN else INK).apply { gravity = Gravity.CENTER }, lp(4))
             c.setOnClickListener { letterIdx = i; show("letter") }
@@ -1554,7 +1598,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         for ((tile, sound) in word.tiles) {
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
                 background = bg(SURFACE, 16, SAND); setPadding(dp(8), dp(8), dp(8), dp(8)) }
-            col.addView(tv(tile, 30f, true, GREEN).apply { gravity = Gravity.CENTER })
+            col.addView(tv(tile, 30f, true, LINK).apply { gravity = Gravity.CENTER })
             col.addView(tv(sound, 11f, false, MUTED).apply { gravity = Gravity.CENTER })
             tiles.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(6); rightMargin = dp(6) })
             if (tile != word.tiles.last().first) tiles.addView(tv("+", 18f, true, SANDINK))
@@ -1584,13 +1628,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun letterScreen() {
         val l = LETTERS[letterIdx.coerceIn(0, 27)]
         val head = row()
-        head.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
+        head.addView(tv("‹", 30f, true, LINK).apply { gravity = Gravity.CENTER
             setOnClickListener { goBack() } }, LinearLayout.LayoutParams(dp(48), dp(48)))
         head.addView(tv("Letter ${letterOrderIndices().indexOf(letterIdx) + 1} of 28", 20f, true), LinearLayout.LayoutParams(0, -2, 1f))
         head.addView(tv(LETTERS.filter { it.glyph in listOf("ب", "ت", "ث") }.joinToString(" ") { it.glyph }, 16f, false, MUTED))
         add(content, head)
         val hero = card(SURFACE, 24, 18); val hr = row()
-        val glyph = tv(l.glyph, 84f, true, GREEN).apply { gravity = Gravity.CENTER }
+        val glyph = tv(l.glyph, 84f, true, LINK).apply { gravity = Gravity.CENTER }
         hr.addView(glyph, LinearLayout.LayoutParams(0, -2, 1f))
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(tv(l.name, 24f, true))
@@ -1599,7 +1643,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val lr = row()
         lr.addView(playIcon("single:" + md5Hex(l.glyph), 40, "Listen") {
             toggleSingle(l.glyph, "single:" + md5Hex(l.glyph)); markLetter(letterIdx) })
-        lr.addView(tv("Listen", 14f, true, GREEN).apply { setPadding(dp(8), 0, 0, 0) })
+        lr.addView(tv("Listen", 14f, true, LINK).apply { setPadding(dp(8), 0, 0, 0) })
         col.addView(lr, lp(10))
         hr.addView(col, LinearLayout.LayoutParams(0, -2, 1f)); hero.addView(hr)
         add(content, hero, 14)
@@ -1612,7 +1656,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val frow = row()
         for ((form, label) in forms) {
             val c = card(SURFACE, 16, 10)
-            c.addView(tv(form, 30f, true, GREEN).apply { gravity = Gravity.CENTER })
+            c.addView(tv(form, 30f, true, LINK).apply { gravity = Gravity.CENTER })
             c.addView(tv(label, 10f, false, MUTED).apply { gravity = Gravity.CENTER }, lp(4))
             frow.addView(c, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) })
         }
@@ -1624,7 +1668,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         for ((form, label) in listOf("$baseَ" to "${l.sound}a · ${l.ne}", "$baseِ" to "${l.sound}i",
                 "$baseُ" to "${l.sound}u", "$baseْ" to l.sound)) {
             val c = card(GREENSOFT, 16, 10)
-            c.addView(tv(form, 28f, true, GREEN).apply { gravity = Gravity.CENTER })
+            c.addView(tv(form, 28f, true, LINK).apply { gravity = Gravity.CENTER })
             c.addView(tv(label, 11f, false, MUTED).apply { gravity = Gravity.CENTER }, lp(4))
             c.setOnClickListener { speakArabic(form) }
             vrow.addView(c, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) })
@@ -1651,7 +1695,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(tv(title, 16f, true)); col.addView(tv(body, 13f, false, MUTED), lp(4))
         r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
-        if (arabic.isNotEmpty()) r.addView(tv(arabic, 34f, true, GREEN))
+        if (arabic.isNotEmpty()) r.addView(tv(arabic, 34f, true, LINK))
         c.addView(r)
         if (listen.isNotEmpty()) c.addView(playTextBtn("single:" + md5Hex(listen), "Listen", GREEN, WHITE, 44) { toggleSingle(listen, "single:" + md5Hex(listen)) }, lp(10))
         add(content, c, 10)
@@ -1728,7 +1772,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
                 background = bg(if (picked) GREENSOFT else SURFACE, 16, if (picked) GREEN else SAND)
                 setPadding(dp(8), dp(10), dp(8), dp(10)); alpha = if (picked) 0.45f else 1f }
-            col.addView(tv(word.tiles[ti].first, 32f, true, GREEN).apply { gravity = Gravity.CENTER })
+            col.addView(tv(word.tiles[ti].first, 32f, true, LINK).apply { gravity = Gravity.CENTER })
             col.addView(tv(word.tiles[ti].second, 11f, false, MUTED).apply { gravity = Gravity.CENTER })
             if (!picked) {
                 // 1:1 drag with scroll disambiguation; a small movement is a
@@ -1792,7 +1836,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, trow, 14)
         if (joinDone) {
             val c = card(GREENSOFT, 20, 16)
-            c.addView(tv(word.ar, 44f, true, GREEN).apply { gravity = Gravity.CENTER })
+            c.addView(tv(word.ar, 44f, true, LINK).apply { gravity = Gravity.CENTER })
             c.addView(tv("${word.roman} · ${word.ne}", 15f, true).apply { gravity = Gravity.CENTER }, lp(4))
             c.addView(playTextBtn("single:" + md5Hex(word.ar), "Listen", GREEN, WHITE, 46) { toggleSingle(word.ar, "single:" + md5Hex(word.ar)) }, lp(10))
             add(content, c, 14)
@@ -1802,7 +1846,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
     fun progressHeader() {
         val r = row()
-        r.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
+        r.addView(tv("‹", 30f, true, LINK).apply { gravity = Gravity.CENTER
             contentDescription = "Back"; setOnClickListener { goBack() } },
             LinearLayout.LayoutParams(dp(48), dp(48)))
         val bar = thinProgress(itemIdx, LESSONS[lessonIdx].items.size)
@@ -1822,7 +1866,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     fun lessonScreen() {
         val lesson = LESSONS[lessonIdx]; val p = lesson.items[itemIdx]
         val head = row()
-        head.addView(tv("‹", 30f, true, GREEN).apply { gravity = Gravity.CENTER
+        head.addView(tv("‹", 30f, true, LINK).apply { gravity = Gravity.CENTER
             setOnClickListener { goBack() } }, LinearLayout.LayoutParams(dp(48), dp(48)))
         head.addView(tv("Lesson ${lessonIdx + 1}", 20f, true), LinearLayout.LayoutParams(0, -2, 1f))
         head.addView(tv(if (favSet().contains("$lessonIdx:$itemIdx")) "Saved" else "Save", 12f, true, SANDINK))
@@ -1865,14 +1909,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         if (answered) {
             val correct = selected >= 0 && shuffled[selected] == p.ne
-            val fb = card(if (correct) SANDSOFT else Color.parseColor("#F6E3DC"), 20, 16)
+            val fb = card(if (correct) SANDSOFT else REDSOFT, 20, 16)
             fb.addView(tv(if (correct) "Correct!" else "Not quite — correct meaning below", 16f, true,
                 if (correct) GREEN else CLAY))
             val fr = row()
-            fr.addView(tv(p.ar, 30f, true, GREEN))
+            fr.addView(tv(p.ar, 30f, true, LINK))
             fr.addView(tv("  ${p.roman} · ${p.ne}", 13f, true), LinearLayout.LayoutParams(0, -2, 1f))
             fb.addView(fr, lp(6))
-            fb.addView(tv("Break it into letters ›", 13f, true, GREEN).apply {
+            fb.addView(tv("Break it into letters ›", 13f, true, LINK).apply {
                 setOnClickListener { show("joining") } }, lp(6))
             if (p.tip.isNotEmpty()) fb.addView(tv("Tip: ${p.tip}", 12f, false, MUTED), lp(6))
             add(content, fb, 16)
@@ -1944,7 +1988,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val c = card(GREENSOFT, 20, 16)
             val r = row()
             r.addView(tv("Words matched", 14f, true), LinearLayout.LayoutParams(0, -2, 1f))
-            r.addView(tv("$speakScore%", 24f, true, GREEN))
+            r.addView(tv("$speakScore%", 24f, true, LINK))
             c.addView(r); c.addView(thinProgress(speakScore, 100), lp(8))
             val why = when { speakScore >= 80 -> "Great — sounds clear. Keep this speed."
                 speakScore >= 50 -> "Close. Slow down and finish every sound: ${p.tip}"
@@ -2025,7 +2069,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 }
                 add(content, trow, 14)
                 if (buildPicked.size == words.size) {
-                    add(content, tv("✓ ${target.ar} — ${target.roman}", 18f, true, GREEN).apply { gravity = Gravity.CENTER }, 14)
+                    add(content, tv("✓ ${target.ar} — ${target.roman}", 18f, true, LINK).apply { gravity = Gravity.CENTER }, 14)
                     add(content, playTextBtn("single:" + md5Hex(target.ar), "Listen full sentence", GREEN, WHITE, 50) { toggleSingle(target.ar, "single:" + md5Hex(target.ar)) }, 10)
                     add(content, btn("Next sentence", SURFACE, GREEN, 50) { quizIdx++; buildPicked = mutableListOf(); show("quiz") }, 10)
                 }
@@ -2263,7 +2307,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         r.addView(icon3("heart", 22, "Lives").apply { setPadding(dp(6), dp(2), dp(2), dp(2)) })
         r.addView(tv("$gameLives", 14f, true, WHITE))
         r.addView(icon3("coin", 22, "Coins").apply { setPadding(dp(6), dp(2), dp(2), dp(2)) })
-        r.addView(tv(fmt(coins()), 14f, true, SANDSOFT).tabular())
+        r.addView(tv(fmt(coins()), 14f, true, WHITE).tabular())
         hud.addView(r); hud.addView(thinProgress(gameRound, totalRounds), lp(8))
         add(content, hud, 14)
     }
@@ -2277,7 +2321,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             bonus = 20; addCoins(20); store.put("dailyGameDone", todayKey()); save() }
         addGoal(2)
         val c = card(GREENSOFT, 24, 20)
-        val check = tv("✓", 54f, true, GREEN).apply { gravity = Gravity.CENTER }
+        val check = tv("✓", 54f, true, LINK).apply { gravity = Gravity.CENTER }
         c.addView(check); pop(check, celebrate = true); haptic(check, "confirm")
         val goTitle = tv("$title finished!", 20f, true).apply { gravity = Gravity.CENTER }
         c.addView(goTitle, lp(8)); staggerIn(goTitle, 60)
@@ -2305,7 +2349,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val daily = card(GREEN, 24, 18)
         val dr = row()
         val dcol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        dcol.addView(tv("DAILY CHALLENGE", 11f, true, SANDSOFT))
+        dcol.addView(tv("DAILY CHALLENGE", 11f, true, WHITE))
         dcol.addView(tv(dailyNames[dailyId] ?: "Letter Catch", 20f, true, WHITE), lp(4))
         dcol.addView(tv(if (store.optString("dailyGameDone") == todayKey()) "Done today · +20 coins earned"
             else "Finish it today for +20 bonus coins", 12.5f, false, WHITE), lp(2))
@@ -2394,7 +2438,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val widthPx = resources.displayMetrics.widthPixels - dp(40)
         speakArabic(l.glyph)
         for ((oi, li) in opts.withIndex()) {
-            val tile = tv(LETTERS[li].glyph, 40f, true, GREEN).apply {
+            val tile = tv(LETTERS[li].glyph, 40f, true, LINK).apply {
                 gravity = Gravity.CENTER; background = bg(SURFACE, 20, SAND); elevation = dp(4).toFloat() }
             // Wrapper falls (gravity); inner tile shakes/pops — separate
             // animators, so feedback never retimes or cancels the fall.
@@ -2449,14 +2493,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                             gameScore += 10 + left / 3; gameStreak++; addCoins(3) }
                         showGameAfter(Motion.POP) }
                     else { shake(this); gameStreak = 0 } } }
-            col.addView(tv(word.tiles[ti].first, 36f, true, GREEN).apply { gravity = Gravity.CENTER })
+            col.addView(tv(word.tiles[ti].first, 36f, true, LINK).apply { gravity = Gravity.CENTER })
             col.addView(tv(word.tiles[ti].second, 11f, false, MUTED).apply { gravity = Gravity.CENTER })
             trow.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) })
         }
         add(content, trow, 16)
         if (joinDone) {
             val c = card(GREENSOFT, 20, 16)
-            val big = tv(word.ar, 46f, true, GREEN).apply { gravity = Gravity.CENTER }
+            val big = tv(word.ar, 46f, true, LINK).apply { gravity = Gravity.CENTER }
             c.addView(big); pop(big)
             c.addView(tv("${word.roman} · ${word.ne} · +${10 + left / 3} points", 14f, true)
                 .apply { gravity = Gravity.CENTER }, lp(4))
@@ -2494,7 +2538,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             add(content, b, 10)
         }
         if (gameAnswered) {
-            add(content, tv("${p.ar} · ${p.roman} · ${p.ne}", 15f, true, GREEN).apply { gravity = Gravity.CENTER }, 14)
+            add(content, tv("${p.ar} · ${p.roman} · ${p.ne}", 15f, true, LINK).apply { gravity = Gravity.CENTER }, 14)
             add(content, btn("Next", GREEN, WHITE, 50) { gameRound++; gameAnswered = false; show("game") }, 12)
         }
     }
@@ -2649,7 +2693,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             else -> LETTERS.map { Triple(it.glyph, "${it.name} · ${it.sound}", it.ne) }
         }
         val target = targets[wbIdx % targets.size]
-        add(content, tv("${target.first}  ·  ${target.second} · ${target.third}", 17f, true, GREEN)
+        add(content, tv("${target.first}  ·  ${target.second} · ${target.third}", 17f, true, LINK)
             .apply { gravity = Gravity.CENTER }, 14)
         add(content, tv("Gold dot = start here. Arabic writes right to left.", 12f, false, MUTED)
             .apply { gravity = Gravity.CENTER }, 4)
@@ -2690,7 +2734,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             speakArabic(target.first)
             resultHolder.removeAllViews()
             val c = card(if (wbScore >= 60) GREENSOFT else SANDSOFT, 20, 16)
-            val scoreTv = tv("$wbScore% matched", 26f, true, GREEN).apply { gravity = Gravity.CENTER }
+            val scoreTv = tv("$wbScore% matched", 26f, true, LINK).apply { gravity = Gravity.CENTER }
             c.addView(scoreTv); pop(scoreTv)
             c.addView(tv(when { wbScore >= 85 -> "Beautiful writing! Next one."
                 wbScore >= 60 -> "Good tracing. Cover the faint letter fully."
@@ -2870,7 +2914,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         buildUpNext(upNextHolder!!)
         // Source pickers (dropdowns)
         add(content, tv("Choose class", 15f, true), 20)
-        add(content, tv("Conversation Audio — two people, Arabic then Nepali line by line", 12f, true, GREEN), 8)
+        add(content, tv("Conversation Audio — two people, Arabic then Nepali line by line", 12f, true, LINK), 8)
         val scenes = roleplayScenes()
         val cats = scenes.map { it.optString("category").ifEmpty { "Outside / Street People" } }.distinct()
         if (convCat !in cats) convCat = cats.firstOrNull() ?: ""
@@ -2888,14 +2932,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         add(content, btn("Play Conversation Audio", GREEN, WHITE, 50) {
             if (audioLesson > -2) { val first = roleplayScenes().indexOfFirst { it.optString("category") == convCat }; audioLesson = -(if (first >= 0) first else 0) - 2; audioItem = 0; chunkIdx = 0 }
             toggleSteps({ fullSteps(0) }, selectionKey()); show("audio") }, 8)
-        add(content, tv("Numbers", 12f, true, GREEN), 14)
+        add(content, tv("Numbers", 12f, true, LINK), 14)
         add(content, spinner(NUMBER_CATS.map { "Numbers ${it.first}" }, numberCat, "Numbers class") { pos ->
             if (!(audioLesson == -1 && numberCat == pos)) { stopAudio(); audioLesson = -1; numberCat = pos
                 audioItem = 0; chunkIdx = 0; show("audio") } }, 6)
         add(content, btn("Play numbers class", SURFACE, GREEN, 48) {
             if (audioLesson != -1) { audioLesson = -1; audioItem = 0; chunkIdx = 0 }
             toggleSteps({ fullSteps(0) }, selectionKey()); show("audio") }, 8)
-        add(content, tv("Lessons", 12f, true, GREEN), 14)
+        add(content, tv("Lessons", 12f, true, LINK), 14)
         add(content, spinner(LESSONS.mapIndexed { i, l -> "Lesson ${i + 1} · ${l.title}" },
             if (audioLesson >= 0) audioLesson else 0, "Lesson class") { pos ->
             if (audioLesson != pos) { stopAudio(); audioLesson = pos; audioItem = 0; chunkIdx = 0; show("audio") } }, 6)
@@ -2912,7 +2956,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             r.background = bg(if (i == audioItem) GREENSOFT else SURFACE, 16)
             audioRowViews[i] = r
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-            if (item.tip.isNotEmpty()) col.addView(tv(item.tip, 11f, true, GREEN))
+            if (item.tip.isNotEmpty()) col.addView(tv(item.tip, 11f, true, LINK))
             col.addView(tv(item.ar, 22f, true))
             col.addView(tv("${item.roman} · ${item.ne}", 13f, false, INK))
             r.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
@@ -2946,7 +2990,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val savedRow = row(); savedRow.background = bg(SURFACE, 999, BORDER)
         savedRow.setPadding(dp(16), dp(6), dp(16), dp(6))
         savedRow.addView(icon3("heart", 30, "Saved words"))
-        savedRow.addView(tv("Saved words · ${favSet().size}", 14f, true, GREEN).apply {
+        savedRow.addView(tv("Saved words · ${favSet().size}", 14f, true, LINK).apply {
             setPadding(dp(8), 0, 0, 0) }, LinearLayout.LayoutParams(0, -2, 1f))
         savedRow.addView(tv("›", 20f, true, MUTED))
         savedRow.setOnClickListener { show("saved") }
@@ -3000,7 +3044,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val reviewLabels = reviewDueByArabic()
         for (w in filtered.take(vocabLimit)) {
             val c = card(SURFACE, 18, 10); val r = row()
-            r.addView(tv(w.optString("ar").take(1), 22f, true, GREEN).apply {
+            r.addView(tv(w.optString("ar").take(1), 22f, true, LINK).apply {
                 gravity = Gravity.CENTER; background = bg(SANDSOFT, 16) },
                 LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(8) })
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
@@ -3008,7 +3052,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END })
             col.addView(tv("${w.optString("roman")} · ${w.optString("en")} · ${w.optString("ne")}", 13f, false, INK).apply {
                 maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END })
-            if (vocabCat == "All") col.addView(tv(w.optString("category"), 11f, true, GREEN))
+            if (vocabCat == "All") col.addView(tv(w.optString("category"), 11f, true, LINK))
             reviewLabels[w.optString("ar")]?.let { col.addView(tv(it, 11f, true, SANDINK)) }
             r.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) })
             val vKey = "vocab:" + w.optString("ar")
@@ -3184,13 +3228,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             pressable(this); setOnClickListener { openSheet(title, items, sel, onPick) } }
         field.addView(tv(items.getOrNull(sel) ?: "", 15f, true),
             LinearLayout.LayoutParams(0, -2, 1f))
-        field.addView(tv("⌄", 20f, true, GREEN))
+        field.addView(tv("⌄", 20f, true, LINK))
         return field
     }
     fun openSheet(title: String, items: List<String>, selected: Int, onPick: (Int) -> Unit) {
         if (sheetOverlay != null || items.isEmpty()) return
         val overlay = FrameLayout(this)
-        val scrim = View(this).apply { setBackgroundColor(Color.argb(115, 20, 30, 26)); alpha = 0f
+        val scrim = View(this).apply { setBackgroundColor(Color.argb(115, 0, 0, 0)); alpha = 0f
             setOnClickListener { dismissSheet() } }
         overlay.addView(scrim, FrameLayout.LayoutParams(-1, -1))
         val panel = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
@@ -3213,7 +3257,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     dismissSheet { if (changed) handler.post { onPick(i) } } } }
             r.addView(tv(item, 15f, i == selected, if (i == selected) GREEN else INK),
                 LinearLayout.LayoutParams(0, -2, 1f))
-            if (i == selected) r.addView(tv("✓", 16f, true, GREEN))
+            if (i == selected) r.addView(tv("✓", 16f, true, LINK))
             opts.addView(r, lp(4))
         }
         val optScroll = ScrollView(this).apply { addView(opts)
@@ -3521,7 +3565,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         if (talkEnded) {
             val c = card(GREENSOFT, 22, 16)
-            c.addView(tv("Session report", 17f, true, GREEN))
+            c.addView(tv("Session report", 17f, true, LINK))
             c.addView(tv("Tasks done: ${talkTasksDone.size} of ${sc.tasks.size} · You spoke ${talkTurns.count { it.first }} lines",
                 13.5f, true), lp(6))
             if (talkMistakes.isNotEmpty()) {
@@ -3543,7 +3587,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val stateText = when (talkState) { "listening" -> "Listening… speak Arabic now"
             "thinking" -> "AI is thinking…"; "speaking" -> "AI is speaking… listen"
             else -> "Tap the mic and answer in Arabic" }
-        add(content, tv(stateText, 13f, true, GREEN).apply { gravity = Gravity.CENTER }, 16)
+        add(content, tv(stateText, 13f, true, LINK).apply { gravity = Gravity.CENTER }, 16)
         val micWrap = row().apply { gravity = Gravity.CENTER }
         val mic = icon3("mic", 104, "Speak Arabic").apply {
             alpha = if (talkState == "thinking") 0.45f else 1f
@@ -3777,12 +3821,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             store.put("updateLaterAt", System.currentTimeMillis()); save() }
         d.setOnDismissListener { updateCardShowing = false; if (!acted) snooze() }
         val glass = GradientDrawable().apply { shape = GradientDrawable.RECTANGLE
-            setColor(Color.argb(242, 255, 253, 248)); cornerRadius = dp(28).toFloat()
+            setColor(Color.argb(242, Color.red(SURFACE), Color.green(SURFACE), Color.blue(SURFACE))); cornerRadius = dp(28).toFloat()
             setStroke(dp(1), BORDER) }
         d.window?.setBackgroundDrawable(glass)
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
             background = glass; setPadding(dp(24), dp(24), dp(24), dp(24)) }
-        col.addView(tv("UPDATE AVAILABLE", 11f, true, GREEN))
+        col.addView(tv("UPDATE AVAILABLE", 11f, true, LINK))
         col.addView(tv("Arabic Path $tag", 22f, true), lp(6))
         col.addView(tv("You have v$appVersion. What's new — swipe:", 12f, false, MUTED), lp(4))
         val features = notes.lines().map { it.trim().trimStart('-', '*', '•', ' ') }
@@ -3793,7 +3837,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val featureScroll = ScrollView(this).apply { isVerticalScrollBarEnabled = true
             addView(featureTv) }
         col.addView(featureScroll, LinearLayout.LayoutParams(-1, dp(132)).apply { topMargin = dp(14) })
-        val dots = tv("", 12f, true, GREEN).apply { gravity = Gravity.CENTER }
+        val dots = tv("", 12f, true, LINK).apply { gravity = Gravity.CENTER }
         fun renderPage() { featureTv.text = features[page]; featureScroll.scrollTo(0, 0)
             dots.text = features.indices.joinToString(" ") { if (it == page) "●" else "○" } }
         renderPage()

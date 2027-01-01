@@ -260,3 +260,35 @@ respect system reduced-motion / animator duration scale = 0.
 8. Motion purposeful and fast: press feedback on touch-down, strong ease-out, under 300ms, delight only at rare moments (game-over).
 9. Every release: GitHub push + Release with APK named AppName-vX.Y.Z.apk, in-app updater card, same signer, progress kept on install-over.
 10. Never invent a feature and call it his order; when corrected, own it, drop it, and visibly do the thing he actually ordered.
+
+## v0.7.0 identity change — Option B full Apple palette (Bishal approved 1 Jan 2027)
+Bishal chose Option B from `apple-color-typography.html` specimen over Option A
+(teal identity kept). Latest order supersedes taste rule 1's teal/blue ban
+**for this app**: prototype v2 layout/identity structure stays, colour system
+is now Apple semantic tokens, light + dark following system night mode
+(`applyPalette(isNight())`, re-applied on uiMode change, bars follow).
+Token names in code kept (PAPER/SURFACE/GREEN/INK/…) as semantic roles:
+- Light: PAPER #F2F2F7 grouped bg, SURFACE #FFFFFF, GREEN systemBlue #007AFF,
+  GREENDARK #0055B8, GREENSOFT #E3F0FF, INK label #000000, MUTED #6E6E73,
+  BORDER separator #C6C6C8, SAND systemOrange #FF9500, SANDSOFT #FFF2E0,
+  CLAY #D70015, SANDINK #A85600, LINK #0066D6, REDSOFT #FFE9E8.
+- Dark: PAPER #000000, SURFACE #1C1C1E, GREEN #0A84FF, GREENDARK #0066D6,
+  GREENSOFT #0A2A4A, INK #FFFFFF, MUTED #98989F, BORDER #38383A,
+  SAND #FF9F0A, SANDSOFT #3A2A10, CLAY #FF6961, SANDINK #FFB340,
+  LINK #409CFF, REDSOFT #3A1512.
+- Accent fills are never small text. Blue/orange/red text uses LINK/SANDINK/CLAY.
+- Contrast (WCAG, computed): light INK/PAPER 18.82, MUTED/PAPER 4.54,
+  MUTED/SURFACE 5.07, LINK/PAPER 4.86, LINK/GREENSOFT 4.69, SANDINK/PAPER 4.71,
+  SANDINK/SANDSOFT 4.76, CLAY/SURFACE 5.38, CLAY/REDSOFT 4.63,
+  white/GREENDARK 7.02; white/systemBlue 4.02 (buttons are 14sp bold = large
+  text, AA large 3:1; honest limit, Apple primary as approved).
+  Dark INK/PAPER 21.0, MUTED/PAPER 7.33, MUTED/SURFACE 5.94, LINK/PAPER 7.42,
+  LINK/GREENSOFT 5.14, SANDINK/SURFACE 9.54, CLAY/SURFACE 6.03,
+  white/GREENSOFT 14.55.
+- Typography Apple scale mapped to sp, caption floor 12sp kept. Tracking:
+  ≥28sp −0.02, ≥20sp −0.015, captions +0.02, Latin only. Arabic never
+  letter-spaced, leading 1.3. Devanagari leading 1.4 body / 1.3 headline,
+  never negative tracking. Latin leading 1.15 large / 1.2 title / 1.3 body.
+- Glass nav/sheet translucency now derives from SURFACE rgb (dark-safe);
+  whiteboard paints from tokens; scrim neutral black.
+- NOT changed: layout, 3D icons, motion, sheets, drag, haptics, features.
